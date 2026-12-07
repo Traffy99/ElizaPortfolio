@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1080">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="800" height="1080" fill="#d7a15a"/>
+  <rect y="760" width="800" height="320" fill="#8d6244"/>
+  <rect x="170" y="120" width="460" height="340" fill="#5f7e8c"/>
+  <rect x="198" y="148" width="404" height="284" fill="#9eb6c2"/>
+  <path d="M220 180 L250 400" stroke="#d5e4ea" stroke-width="6" opacity="0.7"/>
+  <path d="M320 160 L300 420" stroke="#d5e4ea" stroke-width="4" opacity="0.55"/>
+  <path d="M470 170 L520 410" stroke="#d5e4ea" stroke-width="5" opacity="0.6"/>
+  <path d="M80 690 L720 640 L760 820 L40 860 Z" fill="#6b4634"/>
+  <rect x="250" y="600" width="46" height="70" rx="6" fill="#f4efe6"/>
+  <rect x="258" y="590" width="30" height="12" fill="#efe6d8"/>
+  <rect width="800" height="1080" filter="url(#grain)" opacity="0.3"/>
+</svg>

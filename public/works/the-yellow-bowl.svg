@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="1000" height="1000" fill="#b7b2aa"/>
+  <path d="M0 620 C200 560 400 700 700 640 C860 610 940 660 1000 640 L1000 1000 L0 1000 Z" fill="#7e7a76"/>
+  <ellipse cx="430" cy="700" rx="250" ry="48" fill="#6e6a64"/>
+  <ellipse cx="390" cy="560" rx="210" ry="150" fill="#e2b23a"/>
+  <ellipse cx="390" cy="530" rx="150" ry="70" fill="#f0cb62"/>
+  <ellipse cx="330" cy="500" rx="46" ry="22" fill="#f7e2a2" opacity="0.85"/>
+  <rect width="1000" height="1000" filter="url(#grain)" opacity="0.3"/>
+</svg>
