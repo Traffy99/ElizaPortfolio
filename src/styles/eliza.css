@@ -179,7 +179,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- header ---------- */
 .site-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:32px;padding-bottom:32px;font-size:var(--fs-small)}
 main.inner{padding-top:40px}
-.brand{font-weight:700;font-size:17px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;min-width:0}
+.brand-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nav{display:flex;flex-wrap:wrap;gap:36px}
 .nav a{position:relative}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
@@ -201,7 +202,8 @@ main.inner{padding-top:40px}
   .site-header.open .nav{display:flex}
   .menu-btn{display:block;flex:none}
   .site-header{gap:8px;min-width:0;padding-top:20px;padding-bottom:20px}
-  .brand{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .brand{min-width:0}
+  .brand .logo--mark{display:none}
   .header-tools{min-width:0;gap:6px}
   .basket-btn{padding:8px 10px}
 }
@@ -369,6 +371,7 @@ main.inner{padding-top:40px}
 .footer-cols{display:flex;flex-wrap:wrap;gap:64px}
 .footer-col{display:flex;flex-direction:column;gap:10px}
 .footer-col a{color:var(--muted)}
+.footer-col a.logo{color:var(--fg)}
 .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:64px;font-size:var(--fs-tiny);color:var(--muted)}
 
 /* ---------- gallery page ---------- */

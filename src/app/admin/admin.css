@@ -22,7 +22,8 @@ html:has(.adm) { scrollbar-gutter: stable; }
   background: #081428;
   color: #F5F1E3;
 }
-.adm-bar h1 { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: 0.02em; }
+.adm-bar h1 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 650; letter-spacing: 0.02em; }
+.adm .logo--mark { width: 26px; height: 32px; }
 .adm-bar nav { display: flex; flex-wrap: wrap; gap: 6px; }
 .adm-bar button, .adm-save, .adm-ghost, .adm-danger, .adm-file {
   border: 1px solid transparent;

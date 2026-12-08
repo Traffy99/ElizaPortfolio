@@ -10,7 +10,7 @@ export function Footer({ lang }: { lang: Lang }) {
     <footer className="site-footer container reveal">
       <div className="footer-top">
         <div className="footer-col">
-          <b>{site.artist.name}</b>
+          <Link href="/" className="logo logo--primary" aria-label={site.artist.name} />
           <span className="muted">{site.artist.email} · {site.artist.phone}</span>
         </div>
         <div className="footer-cols">

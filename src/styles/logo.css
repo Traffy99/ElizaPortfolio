@@ -1,0 +1,23 @@
+.logo {
+  display: inline-block;
+  background: currentColor;
+  flex: none;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+.logo--mark {
+  width: 34px;
+  height: 42px;
+  -webkit-mask-image: url(/logo/mark.png);
+  mask-image: url(/logo/mark.png);
+}
+.logo--primary {
+  width: min(240px, 70vw);
+  aspect-ratio: 941 / 389;
+  -webkit-mask-image: url(/logo/primary.png);
+  mask-image: url(/logo/primary.png);
+}

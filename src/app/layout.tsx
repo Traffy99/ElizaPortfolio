@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { CartProvider } from "@/components/cart-provider";
 import { SiteProvider } from "@/components/site-provider";
+import "@/styles/logo.css";
 import { readSite } from "@/lib/content";
 import { getLang } from "@/lib/lang";
 

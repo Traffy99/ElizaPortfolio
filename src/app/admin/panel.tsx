@@ -541,7 +541,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
   return (
     <>
       <header className="adm-bar">
-        <h1>Administrēšana</h1>
+        <h1><span className="logo logo--mark" aria-hidden="true" /> Administrēšana</h1>
         <nav>
           {sections.map((item) => (
             <button key={item.id} type="button" className={section === item.id ? "on" : ""} onClick={() => setSection(item.id)}>

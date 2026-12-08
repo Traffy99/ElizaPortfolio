@@ -57,7 +57,7 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
     <div className={`v2-root${open ? " open" : ""}`}>
       <div className="container header-wrap">
         <header className={`site-header${open ? " open" : ""}`}>
-          <Link href="/v2" className="brand"><span className="logo-slot">{v.logo}</span><b>{site.artist.name}</b></Link>
+          <Link href="/v2" className="brand"><span className="logo logo--mark" aria-hidden="true" /><b>{site.artist.name}</b></Link>
           <nav className="nav" aria-label={lang === "lv" ? "Galvenā navigācija" : "Main"}>
             <Link className="ver-admin" href="/admin" onClick={() => setOpen(false)}>Admin</Link>
             {links.map((link) => (
@@ -94,7 +94,7 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
       )}
       <div className="container">
         <footer className="site-footer">
-          <div><p className="name">{site.artist.name}</p><p className="contact">{site.artist.email} · {site.artist.phone}</p></div>
+          <div><Link href="/v2" className="logo logo--primary" aria-label={site.artist.name} /><p className="contact">{site.artist.email} · {site.artist.phone}</p></div>
           <div className="footer-cols">
             <div className="footer-col"><b>{t.gallery}</b>{site.categories.map((item) => <Link key={item.id} href={`/v2/galerija?kat=${item.id}`}>{categoryName(site.categories, item.id, lang)}</Link>)}</div>
             <div className="footer-col"><b>{t.info}</b><Link href="/piegade">{t.shipping}</Link><Link href="/noteikumi">{t.terms}</Link><Link href="/privatums">{t.privacy}</Link></div>
