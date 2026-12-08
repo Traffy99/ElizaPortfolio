@@ -11,12 +11,10 @@ export function ArtCard({
   work,
   lang,
   className = "",
-  onOpen,
 }: {
   work: Work;
   lang: Lang;
   className?: string;
-  onOpen?: (id: string) => void;
 }) {
   const t = copy[lang];
   const v = v2copy[lang];
@@ -26,21 +24,13 @@ export function ArtCard({
   const { has, add } = useCart();
   const pressed = has(work.id);
   const badge = work.fresh && !work.sold ? <span className="tag">{v.fresh}</span> : null;
-  const image = <img src={work.img} alt={onOpen ? "" : title} />;
 
   return (
     <article className={`art-card lift ${className}`}>
-      {onOpen ? (
-        <button className="art-frame zoom" type="button" aria-label={title} onClick={() => onOpen(work.id)}>
-          {image}
-          {badge}
-        </button>
-      ) : (
-        <Link className="art-frame" href={`/v2/darbi/${work.id}`}>
-          {image}
-          {badge}
-        </Link>
-      )}
+      <Link className="art-frame zoom" href={`/v2/darbi/${work.id}`}>
+        <img src={work.img} alt={title} />
+        {badge}
+      </Link>
       <div className="art-row">
         <div style={{ minWidth: 0 }}>
           <p className="t">{title}</p>
