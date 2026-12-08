@@ -1,10 +1,12 @@
-# Long Light
+# Elīza Skutāne
 
-A painting portfolio. Visitors browse single works and buy one through Stripe. The card payment happens on Stripe's page, and the money is paid out to the studio's own Stripe account.
+Painting portfolio and shop, built with Next.js from the v3 design ("Mierīgā pastaiga").
 
-The six paintings in the catalog are stand-ins. Replace them in `src/lib/works.ts` and add the image files under `public/works/`. A painting that has already sold keeps that status.
+The gallery, a page for each work, exhibitions, a basket, and nine colour themes are included. Latvian is the default. English is the other language, switched from the header.
 
-## Run locally
+Paintings, print prices, the biography, exhibition names, and contact details that appear in square brackets are still waiting for the artist.
+
+## Run
 
 ```bash
 npm install
@@ -13,27 +15,13 @@ npm run dev
 
 Open http://127.0.0.1:3847.
 
-Without Stripe keys, **Preview purchase** explains the payment and does not charge a card or mark the work sold.
+Add `?preview=1` to show the colour swatches. `?theme=green` (or any of the nine theme names) sets the colour for that visit.
 
-## Connect the studio's Stripe account
+## Payments
 
-The site reads two environment variables:
+Checkout uses the studio's Stripe account.
 
-- `STRIPE_SECRET_KEY` — the studio's secret key (`sk_live_...` or `sk_test_...`)
-- `STRIPE_WEBHOOK_SECRET` — the signing secret for the webhook endpoint (`whsec_...`)
+- `STRIPE_SECRET_KEY`
+- `STRIPE_WEBHOOK_SECRET`
 
-Use the Stripe account that should receive the money. A studio that already takes payments elsewhere can use that same account.
-
-After the site is hosted, add a webhook endpoint in Stripe pointing at:
-
-`https://<the-site>/api/stripe/webhook`
-
-Subscribe it to:
-
-- `checkout.session.completed`
-- `checkout.session.async_payment_succeeded`
-- `checkout.session.expired`
-
-The price is taken from the catalog. The painting is marked sold only after Stripe confirms the payment. While someone is paying, the work is held for about 35 minutes so it cannot be sold twice.
-
-Buyer email, card, and shipping address stay in Stripe. The studio reads them in the Stripe Dashboard.
+Until those are set, **Maksāt** opens a preview and does not charge a card. The webhook endpoint is `/api/stripe/webhook`, listening for `checkout.session.completed`.

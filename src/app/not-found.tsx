@@ -1,13 +1,13 @@
 import Link from "next/link";
+import { copy } from "@/lib/i18n";
+import { getLang } from "@/lib/lang";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const t = copy[await getLang()];
   return (
-    <main className="mx-auto max-w-6xl px-5 py-20 md:px-8">
-      <h1 className="text-4xl tracking-tight">That painting is not in the catalog</h1>
-      <p className="mt-4 text-muted-foreground">The link may be out of date.</p>
-      <Link href="/" className="mt-8 inline-block text-sm underline underline-offset-4">
-        Back to the paintings
-      </Link>
-    </main>
+    <section className="container plain">
+      <h1 className="display" style={{ fontSize: "var(--fs-h1-work)" }}>{t.notFound}</h1>
+      <Link href="/" className="link-u">{t.back}</Link>
+    </section>
   );
 }

@@ -1,128 +1,56 @@
-import "server-only";
-import { cache } from "react";
-import { sql } from "@/lib/db";
-import { WORKS, type Aspect, type Work } from "@/lib/works";
+export type Category = "gleznas" | "printi" | "citi";
 
-export type PaintingStatus = "available" | "reserved" | "sold";
-
-export type Painting = Work & {
-  status: PaintingStatus;
-};
-
-type PaintingRow = {
-  slug: string;
+export type Work = {
+  id: string;
   title: string;
-  year: number;
+  titleEn: string;
+  cat: Category;
   medium: string;
-  width_cm: number;
-  height_cm: number;
-  price_cents: number;
-  story: string;
-  image: string;
-  sort_index: number;
-  status: string;
+  mediumEn: string;
+  size: string;
+  price: number | null;
+  img: string;
+  ar: number;
+  sold?: boolean;
 };
 
-const IMAGE_PATH = /^\/works\/[a-z0-9-]+\.svg$/;
+export const WORKS: Work[] = [
+  { id: "stag", title: "Rudens briedis", titleEn: "Autumn stag", cat: "gleznas", medium: "[tehnika]", mediumEn: "[medium]", size: "[izmērs]", price: 150, img: "/img/stag.jpg", ar: 0.77 },
+  { id: "pelicans", title: "Pelikāni saulrietā", titleEn: "Pelicans at sunset", cat: "gleznas", medium: "[tehnika]", mediumEn: "[medium]", size: "[izmērs]", price: 140, img: "/img/pelicans.jpg", ar: 0.78 },
+  { id: "chamois", title: "Kalnu kaza", titleEn: "Chamois", cat: "gleznas", medium: "[tehnika]", mediumEn: "[medium]", size: "[izmērs]", price: 150, img: "/img/chamois.jpg", ar: 0.86 },
+  { id: "flamingo", title: "Flamingo", titleEn: "Flamingo", cat: "gleznas", medium: "[tehnika]", mediumEn: "[medium]", size: "[izmērs]", price: 130, img: "/img/flamingo.jpg", ar: 0.63 },
+  { id: "squirrel", title: "Vāvere", titleEn: "Squirrel", cat: "gleznas", medium: "[tehnika]", mediumEn: "[medium]", size: "[izmērs]", price: 110, img: "/img/squirrel.jpg", ar: 1.37 },
+  { id: "owl", title: "Guļošā pūce", titleEn: "Sleeping owl", cat: "gleznas", medium: "[tehnika]", mediumEn: "[medium]", size: "[izmērs]", price: 130, img: "/img/owl.jpg", ar: 0.78 },
+  { id: "deer", title: "Stirna", titleEn: "Roe deer", cat: "gleznas", medium: "[tehnika]", mediumEn: "[medium]", size: "[izmērs]", price: 130, img: "/img/deer.jpg", ar: 0.77 },
+  { id: "lowtide", title: "Bēgums", titleEn: "Low tide", cat: "gleznas", medium: "[tehnika]", mediumEn: "[medium]", size: "[izmērs]", price: 140, img: "/img/lowtide.jpg", ar: 0.52 },
+  { id: "dragon", title: "Bārdainā agāma", titleEn: "Bearded dragon", cat: "gleznas", medium: "[tehnika]", mediumEn: "[medium]", size: "[izmērs]", price: 120, img: "/img/dragon.jpg", ar: 1.02 },
+  { id: "cotton", title: "Spilves", titleEn: "Cottongrass", cat: "gleznas", medium: "[tehnika]", mediumEn: "[medium]", size: "[izmērs]", price: 100, img: "/img/cotton.jpg", ar: 0.76 },
+  { id: "clownfish", title: "Klaunzivs", titleEn: "Clownfish", cat: "gleznas", medium: "[tehnika]", mediumEn: "[medium]", size: "[izmērs]", price: 120, img: "/img/clownfish.jpg", ar: 1.16, sold: true },
+  { id: "p-stag", title: "Rudens briedis — prints", titleEn: "Autumn stag — print", cat: "printi", medium: "Prints", mediumEn: "Print", size: "[izmērs]", price: null, img: "/img/stag.jpg", ar: 0.77 },
+  { id: "p-pelicans", title: "Pelikāni saulrietā — prints", titleEn: "Pelicans — print", cat: "printi", medium: "Prints", mediumEn: "Print", size: "[izmērs]", price: null, img: "/img/pelicans.jpg", ar: 0.78 },
+  { id: "p-flamingo", title: "Flamingo — prints", titleEn: "Flamingo — print", cat: "printi", medium: "Prints", mediumEn: "Print", size: "[izmērs]", price: null, img: "/img/flamingo.jpg", ar: 0.63 },
+  { id: "squirrels", title: "Lidvāveres", titleEn: "Flying squirrels", cat: "citi", medium: "Tuša uz kraftpapīra", mediumEn: "Ink on kraft paper", size: "[izmērs]", price: 100, img: "/img/squirrels.jpg", ar: 0.81 },
+  { id: "gecko", title: "Gekons", titleEn: "Gecko", cat: "citi", medium: "Tuša uz kraftpapīra", mediumEn: "Ink on kraft paper", size: "[izmērs]", price: 100, img: "/img/gecko.jpg", ar: 1.21 },
+];
 
-function asStatus(value: string): PaintingStatus {
-  if (value === "available" || value === "sold" || value === "reserved") return value;
-  return "reserved";
+export const HERO_IDS = ["stag", "pelicans", "chamois", "flamingo", "owl", "deer"];
+
+export const THEMES = [
+  ["blue", "Zils", "#0C1B33", "#E98A15"],
+  ["green", "Zaļš", "#123610", "#E98A15"],
+  ["burgundy", "Bordo", "#3D0C18", "#E98A15"],
+  ["violet", "Violets", "#1F0318", "#E98A15"],
+  ["mahogany", "Mahagonijs", "#A70013", "#FAF2A1"],
+  ["deep-space", "Deep space", "#032B43", "#E98A15"],
+  ["oxford", "Oxford", "#0D2C54", "#E98A15"],
+  ["amber", "Amber", "#E98A15", "#0C1B33"],
+  ["steel", "Steel", "#759AAB", "#0C1B33"],
+] as const;
+
+export function getWork(id: string): Work | undefined {
+  return WORKS.find((work) => work.id === id);
 }
 
-function toPainting(row: PaintingRow): Painting {
-  const known = WORKS.find((work) => work.slug === row.slug);
-  const image = IMAGE_PATH.test(row.image) ? row.image : known?.image ?? "/works/thaw-on-the-river.svg";
-  return {
-    slug: row.slug,
-    title: row.title,
-    year: Number(row.year),
-    medium: row.medium,
-    widthCm: Number(row.width_cm),
-    heightCm: Number(row.height_cm),
-    priceCents: Number(row.price_cents),
-    story: row.story,
-    image,
-    aspect: known?.aspect ?? "wide",
-    status: asStatus(row.status),
-  };
-}
-
-async function syncCatalog(): Promise<void> {
-  for (const [index, work] of WORKS.entries()) {
-    await sql(
-      `insert into paintings
-        (slug, title, year, medium, width_cm, height_cm, price_cents, story, image, sort_index)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
-       on conflict (slug) do update set
-         title = excluded.title,
-         year = excluded.year,
-         medium = excluded.medium,
-         width_cm = excluded.width_cm,
-         height_cm = excluded.height_cm,
-         price_cents = excluded.price_cents,
-         story = excluded.story,
-         image = excluded.image,
-         sort_index = excluded.sort_index`,
-      [
-        work.slug,
-        work.title,
-        work.year,
-        work.medium,
-        work.widthCm,
-        work.heightCm,
-        work.priceCents,
-        work.story,
-        work.image,
-        index,
-      ],
-    );
-  }
-}
-
-async function releaseExpiredHolds(): Promise<void> {
-  await sql(
-    `update paintings
-     set status = 'available', reserved_until = null, reservation_id = null
-     where status = 'reserved' and reserved_until < now()`,
-  );
-}
-
-const prepare = cache(async () => {
-  await syncCatalog();
-  await releaseExpiredHolds();
-});
-
-export const listPaintings = cache(async (): Promise<Painting[]> => {
-  await prepare();
-  const rows = await sql<PaintingRow>(
-    `select slug, title, year, medium, width_cm, height_cm, price_cents, story, image, sort_index, status
-     from paintings
-     order by sort_index asc`,
-  );
-  return rows.map(toPainting);
-});
-
-export const getPainting = cache(async (slug: string): Promise<Painting | null> => {
-  await prepare();
-  const rows = await sql<PaintingRow>(
-    `select slug, title, year, medium, width_cm, height_cm, price_cents, story, image, sort_index, status
-     from paintings
-     where slug = $1`,
-    [slug],
-  );
-  const row = rows[0];
-  return row ? toPainting(row) : null;
-});
-
-export function statusLabel(status: PaintingStatus): string {
-  if (status === "available") return "Available";
-  if (status === "sold") return "Sold";
-  return "Held for checkout";
-}
-
-export function aspectClass(aspect: Aspect): string {
-  if (aspect === "portrait") return "aspect-[4/5]";
-  if (aspect === "square") return "aspect-square";
-  return "aspect-[3/2]";
+export function formatPrice(price: number | null): string {
+  return price == null ? "€[—]" : `€${price}`;
 }

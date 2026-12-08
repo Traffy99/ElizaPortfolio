@@ -1,44 +1,48 @@
 import type { Metadata } from "next";
-import { Fraunces, Outfit } from "next/font/google";
-import { SiteFooter, SiteHeader } from "@/components/site-frame";
-import { paymentsLive } from "@/lib/stripe";
-import "./globals.css";
-
-const sans = Outfit({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
-
-const display = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-display",
-});
+import Script from "next/script";
+import { CartProvider } from "@/components/cart-provider";
+import { CookieBanner } from "@/components/cookie-banner";
+import { Footer } from "@/components/footer";
+import { Header } from "@/components/header";
+import { ThemeSwitch } from "@/components/theme-switch";
+import { getLang } from "@/lib/lang";
+import "@/styles/eliza.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Long Light",
-    template: "%s · Long Light",
+    default: "Elīza Skutāne",
+    template: "%s — Elīza Skutāne",
   },
-  description:
-    "A studio catalog of single paintings. Buy a work and the payment is paid to the studio through Stripe.",
+  description: "Gleznas, printi un pasūtījumi.",
 };
 
 export const dynamic = "force-dynamic";
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const live = paymentsLive();
+const themeBoot = `
+try {
+  var allowed = ["blue","green","burgundy","violet","mahogany","deep-space","oxford","amber","steel"];
+  var query = new URLSearchParams(location.search).get("theme");
+  var stored = null;
+  try { stored = JSON.parse(localStorage.getItem("es-theme") || "null"); } catch (e) {}
+  var theme = query || stored || "blue";
+  if (allowed.indexOf(theme) < 0) theme = "blue";
+  document.documentElement.dataset.theme = theme;
+} catch (e) {}
+`;
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const lang = await getLang();
   return (
-    <html lang="en">
-      <body className={`${sans.variable} ${display.variable} antialiased`}>
-        <div className="flex min-h-screen flex-col">
-          <SiteHeader paymentsLive={live} />
-          <div className="flex-1">{children}</div>
-          <SiteFooter paymentsLive={live} />
-        </div>
+    <html lang={lang} data-theme="blue">
+      <body>
+        <Script id="theme-boot" strategy="beforeInteractive">{themeBoot}</Script>
+        <CartProvider>
+          <Header lang={lang} />
+          <main>{children}</main>
+          <Footer lang={lang} />
+          <ThemeSwitch />
+          <CookieBanner lang={lang} />
+        </CartProvider>
       </body>
     </html>
   );
