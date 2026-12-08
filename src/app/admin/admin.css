@@ -76,10 +76,10 @@
 .adm button.adm-danger,
 .adm button.adm-save { width: auto; justify-self: start; }
 .adm button:disabled { opacity: 0.45; cursor: not-allowed; }
-.adm-work { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid #ddd6c8; border-radius: 10px; background: #fffdf8; }
+.adm-list button.adm-work { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; }
 .adm-work.on { border-color: #1c1915; }
-.adm-work > button { border: 0; background: transparent; padding: 0; text-align: left; font: inherit; font-weight: 650; cursor: pointer; }
-.adm-work select { padding: 6px 8px; }
+.adm-work img { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; flex: none; }
+.adm-work span { font-weight: 650; text-align: left; }
 .adm label { display: grid; gap: 4px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #5c564c; }
 .adm input, .adm textarea, .adm select {
   width: 100%;

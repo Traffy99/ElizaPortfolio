@@ -376,12 +376,10 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
               </select>
             </label>
             {site.works.filter((item) => workFilter === "visi" || item.cat === workFilter).map((item) => (
-              <div key={item.id} className={item.id === workId ? "adm-work on" : "adm-work"}>
-                <button type="button" onClick={() => setWorkId(item.id)}>{item.title || item.id}</button>
-                <select aria-label="Kategorija" value={item.cat} onChange={(event) => patchWork(item.id, { cat: event.target.value })}>
-                  {site.categories.map((category) => <option key={category.id} value={category.id}>{category.lv}</option>)}
-                </select>
-              </div>
+              <button key={item.id} type="button" className={item.id === workId ? "adm-work on" : "adm-work"} onClick={() => setWorkId(item.id)}>
+                <img src={item.img} alt="" />
+                <span>{item.title || item.id}</span>
+              </button>
             ))}
           </div>
           {work ? (
@@ -389,6 +387,12 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
               <div className="adm-grid">
                 <Field label="Nosaukums" value={work.title} onChange={(title) => patchWork(work.id, { title })} />
                 <Field label="Title in English" value={work.titleEn} onChange={(titleEn) => patchWork(work.id, { titleEn })} />
+                <label>
+                  Kategorija
+                  <select value={work.cat} onChange={(event) => patchWork(work.id, { cat: event.target.value })}>
+                    {site.categories.map((item) => <option key={item.id} value={item.id}>{item.lv}</option>)}
+                  </select>
+                </label>
                 <label>
                   Cena, € (tukšs — nav cenas)
                   <input
