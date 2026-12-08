@@ -13,17 +13,17 @@ export function Footer({ lang }: { lang: Lang }) {
         </div>
         <div className="footer-cols">
           <div className="footer-col">
-            <b>{t.info}</b>
-            <Link href="/piegade">{t.shipping}</Link>
-            <Link href="/noteikumi">{t.terms}</Link>
-            <Link href="/privatums">{t.privacy}</Link>
-          </div>
-          <div className="footer-col">
             <b>{t.contactMe}</b>
             {site.artist.email ? <span>{site.artist.email}</span> : null}
             {site.artist.phone ? <span>{site.artist.phone}</span> : null}
             {site.artist.facebook.startsWith("http") ? <a href={site.artist.facebook}>Facebook</a> : null}
             {site.artist.instagram.startsWith("http") ? <a href={site.artist.instagram}>Instagram</a> : null}
+          </div>
+          <div className="footer-col">
+            <b>{t.info}</b>
+            <Link href="/piegade">{t.shipping}</Link>
+            <Link href="/noteikumi">{t.terms}</Link>
+            <Link href="/privatums">{t.privacy}</Link>
           </div>
         </div>
       </div>

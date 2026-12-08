@@ -386,13 +386,13 @@ html:has(.v2-root){scrollbar-gutter:stable}
 .v2-root .site-footer{padding:56px 8px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;font-size:var(--fs-body)}
 .v2-root .site-footer .name{margin:0;font-size:40px;font-weight:700;letter-spacing:var(--ls-tight)}
 .v2-root .site-footer .contact{margin:12px 0 0;color:var(--muted)}
-.v2-root .footer-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;flex:0 1 480px}
+.v2-root .footer-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:96px;flex:0 1 560px}
 .v2-root .footer-col{display:flex;flex-direction:column;gap:10px}
 .v2-root .footer-col a,.v2-root .footer-col span{color:var(--muted)}
 .v2-root .site-footer > a.logo{color:var(--fg)}
 .v2-root .footer-bottom{margin:0 8px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:var(--fs-meta);color:var(--muted)}
 .v2-root .footer-bottom b{color:var(--fg)}
-@media (max-width:700px){.v2-root .footer-cols{grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:700px){.v2-root .footer-cols{grid-template-columns:1fr 1fr;gap:40px}
 }
 .v2-root .gallery-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;padding-top:32px;padding-bottom:24px}
 .v2-root .gallery-head .tab{font-size:var(--fs-body);padding:12px 20px}
