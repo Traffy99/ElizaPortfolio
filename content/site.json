@@ -489,7 +489,7 @@
       "text": "Glezna pēc tava stāsta vai fotogrāfijas",
       "textEn": "A painting from your story or photograph",
       "img": "/img/squirrel.jpg",
-      "href": "/#kontakti"
+      "href": "/kontakti"
     },
     {
       "id": "business",
@@ -498,7 +498,7 @@
       "text": "Darbi birojiem, dāvanas, sadarbības",
       "textEn": "Works for offices, gifts, collaborations",
       "img": "/img/owl.jpg",
-      "href": "/#kontakti"
+      "href": "/kontakti"
     }
   ],
   "business": [

@@ -90,7 +90,7 @@ export default async function V2Page() {
             <p className="kicker">{v.orders}</p>
             {pick(site.home.commissionTitle, site.home.commissionTitleEn, lang) ? <h2 className="h2">{pick(site.home.commissionTitle, site.home.commissionTitleEn, lang)}</h2> : null}
             {pick(site.home.commissionLead, site.home.commissionLeadEn, lang) ? <p className="lead">{pick(site.home.commissionLead, site.home.commissionLeadEn, lang)}</p> : null}
-            <a href="#kontakti" className="pill pill--btn">{v.apply} →</a>
+            <Link href="/v2/kontakti" className="pill pill--btn">{v.apply} →</Link>
           </div>
           <div className="steps">
             {site.home.steps.map((step, index) => {
@@ -107,7 +107,7 @@ export default async function V2Page() {
         <div className="biz-intro">
           <p className="kicker">{t.business}</p>
           <h2 className="h2" style={{ fontSize: "clamp(30px, 3.2vw, 44px)" }}>{v.forWork}</h2>
-          <a href="#kontakti" className="more-link">{v.learn} →</a>
+          <Link href="/v2/kontakti" className="more-link">{v.learn} →</Link>
         </div>
         {site.business.map((card) => (
           <div className="biz-card lift zoom" key={card.id}><span className="ph"><img src={card.img} alt="" /></span><div className="txt">{pick(card.title, card.titleEn, lang) ? <b>{pick(card.title, card.titleEn, lang)}</b> : null}{pick(card.text, card.textEn, lang) ? <p>{pick(card.text, card.textEn, lang)}</p> : null}</div></div>
