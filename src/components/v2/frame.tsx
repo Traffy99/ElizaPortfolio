@@ -80,7 +80,7 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
             </span>
             <Link href="/v2/grozs" className="basket">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
-              {t.basket} · {ids.length}
+              <span className="basket-label">{t.basket} · </span>{ids.length}
             </Link>
             <button className="menu-btn" type="button" aria-expanded={open} aria-label={t.menu} onClick={() => setOpen((value) => !value)}>☰</button>
           </div>

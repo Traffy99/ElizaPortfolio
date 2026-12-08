@@ -194,9 +194,10 @@ html:has(.v2-root){scrollbar-gutter:stable}
 .v2-root .add-btn[aria-pressed="true"]{background:var(--bg);color:var(--fg)}
 .v2-root .header-wrap{padding-top:20px;padding-bottom:16px}
 .v2-root main.inner{padding-top:56px}
-.v2-root .site-header{background:var(--alt);border-radius:32px 32px 48px 48px;padding:16px 16px 18px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.v2-root .brand{display:flex;align-items:center;min-width:0}
-.v2-root .nav{display:flex;flex-wrap:wrap;gap:28px;font-size:var(--fs-body)}
+.v2-root .logo--header{width:118px}
+.v2-root .site-header{background:var(--alt);border-radius:22px 22px 28px 28px;padding:8px 14px 10px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.v2-root .brand{display:flex;align-items:center;flex:none}
+.v2-root .nav{display:flex;flex-wrap:wrap;align-self:center;gap:28px;margin-top:0;font-size:var(--fs-body)}
 .v2-root .nav a[aria-current="page"]{color:var(--accent)}
 .v2-root .header-tools{display:flex;align-items:center;gap:10px;font-size:var(--fs-small)}
 .v2-root .lang{padding:0 8px}
@@ -205,7 +206,12 @@ html:has(.v2-root){scrollbar-gutter:stable}
 .v2-root .basket{display:flex;align-items:center;gap:8px;background:var(--btn);color:var(--btnfg);border-radius:var(--r-pill);padding:12px 18px;font-weight:700}
 .v2-root .basket:hover{color:var(--btnfg)}
 .v2-root .menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent}
-@media (max-width:1000px){.v2-root .site-header{border-radius:24px 24px 36px 36px;padding:12px 12px 14px 16px}
+@media (max-width:1000px){.v2-root .logo--header{width:96px}
+.v2-root .site-header{flex-wrap:nowrap;border-radius:18px 18px 24px 24px;padding:8px 12px 8px 14px}
+.v2-root .site-header.open{flex-wrap:wrap}
+.v2-root .header-tools{gap:6px;min-width:0}
+.v2-root .basket{padding:8px 12px}
+.v2-root .theme-menu{margin:0 2px;padding-right:16px}
 .v2-root .nav{display:none;order:3;width:100%;flex-direction:column;gap:16px;padding:8px 0 12px}
 .v2-root .site-header.open .nav{display:flex}
 .v2-root .menu-btn{display:inline-flex;align-items:center;justify-content:center}
@@ -214,12 +220,19 @@ html:has(.v2-root){scrollbar-gutter:stable}
 .v2-root .nav .ver-admin{display:none}
 .v2-root .nav-lang a{opacity:.6}
 .v2-root .nav-lang a[aria-current="true"]{opacity:1;font-weight:700}
-@media (max-width:560px){.v2-root .lang{display:none}
+@media (max-width:560px){.v2-root .logo--header{width:74px}
+.v2-root .site-header{gap:6px}
+.v2-root .header-tools{flex:none;gap:6px}
+.v2-root .theme-menu{width:64px;max-width:64px;margin:0;padding-right:14px}
+.v2-root .basket{padding:7px 10px}
+.v2-root .basket-label{display:none}
+.v2-root .menu-btn{width:36px;height:36px}
+.v2-root .lang{display:none}
 .v2-root .nav-lang{display:block}
 .v2-root .ver-sep,.v2-root .header-tools .ver-admin{display:none}
 .v2-root .nav .ver-admin{display:inline}
 }
-.v2-root .bento{display:flex;flex-wrap:wrap;gap:var(--gap);align-items:stretch;height:min(844px, calc(100dvh - 168px))}
+.v2-root .bento{display:flex;flex-wrap:wrap;gap:var(--gap);align-items:stretch;height:min(844px, calc(100dvh - 128px))}
 .v2-root .hero-art{flex:7 1 0;min-width:0;min-height:0;height:100%;border-radius:var(--r-lg);overflow:hidden;position:relative;display:block}
 .v2-root .hero-art img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .v2-root .hero-art .bar{position:absolute;left:20px;right:20px;bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
@@ -252,7 +265,7 @@ html:has(.v2-root){scrollbar-gutter:stable}
 .v2-root .mini--show .round{position:absolute;top:14px;right:14px}
 .v2-root .mini--show .sub{opacity:.85}
 @media (max-width:900px){
-  .v2-root .bento{flex-direction:column;flex-wrap:nowrap;height:calc(100dvh - 150px)}
+  .v2-root .bento{flex-direction:column;flex-wrap:nowrap;height:calc(100dvh - 118px)}
   .v2-root .hero-art{flex:1 1 0;height:auto;min-height:0}
   .v2-root .hero-side{flex:1 1 0;height:auto}
   .v2-root .intro{padding:16px 18px;gap:8px;overflow:hidden}
@@ -273,7 +286,7 @@ html:has(.v2-root){scrollbar-gutter:stable}
   .v2-root .mini-body b a{display:block;overflow-wrap:anywhere}
 }
 @media (max-width:560px){
-  .v2-root .bento{height:calc(100dvh - 172px)}
+  .v2-root .bento{height:calc(100dvh - 136px)}
   .v2-root .hero-art{flex:0.8 1 0}
   .v2-root .hero-side{flex:1.2 1 0}
   .v2-root .intro{padding:14px 16px;gap:6px}
