@@ -20,6 +20,7 @@ export type Work = {
   img: string;
   ar: number;
   sold?: boolean;
+  fresh?: boolean;
   similar: string[];
 };
 

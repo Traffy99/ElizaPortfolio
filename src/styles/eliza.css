@@ -257,6 +257,7 @@ main.inner{padding-top:40px}
 .zoom:hover img{transform:scale(1.04)}
 .card-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .card-title{margin:0;font-size:var(--fs-body)}
+.fresh{margin-left:8px;font-size:var(--fs-tiny);letter-spacing:.06em;color:var(--muted)}
 .card-meta{margin:4px 0 0;font-size:var(--fs-meta);color:var(--muted)}
 .add-btn{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:18px;transition:transform .3s var(--ease),background-color .2s,color .2s,border-color .2s}
 .add-btn:hover{transform:scale(1.08);border-color:var(--fg)}

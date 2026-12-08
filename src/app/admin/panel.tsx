@@ -304,6 +304,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
       img: placeholder,
       ar: 1,
       sold: false,
+      fresh: true,
       similar: [],
     };
     setSite({ ...site, works: [next, ...site.works] });
@@ -636,10 +637,16 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
               </div>
               <Field label="Apraksts" value={work.text} onChange={(text) => patchWork(work.id, { text })} area />
               <Field label="Description" value={work.textEn} onChange={(textEn) => patchWork(work.id, { textEn })} area />
-              <label className="adm-check">
-                <input type="checkbox" checked={Boolean(work.sold)} onChange={(event) => patchWork(work.id, event.target.checked ? { sold: true, price: null } : { sold: false })} />
-                Pārdots
-              </label>
+              <div className="adm-actions">
+                <label className="adm-check">
+                  <input type="checkbox" checked={work.fresh === true} onChange={(event) => patchWork(work.id, { fresh: event.target.checked })} />
+                  Jauns
+                </label>
+                <label className="adm-check">
+                  <input type="checkbox" checked={Boolean(work.sold)} onChange={(event) => patchWork(work.id, event.target.checked ? { sold: true, price: null } : { sold: false })} />
+                  Pārdots
+                </label>
+              </div>
               <p style={{ margin: 0 }}>Bilde</p>
               <Pictures
                 images={pics}

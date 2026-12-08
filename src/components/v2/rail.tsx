@@ -32,8 +32,8 @@ export function WorkRail({ lang }: { lang: Lang }) {
         </div>
       </div>
       <ScrollRail count={list.length} backLabel={t.scrollBack} forwardLabel={t.scrollForward}>
-        {list.map((work, index) => (
-          <ArtCard key={work.id} work={work} lang={lang} isNew={index < 2 && !work.sold} />
+        {list.map((work) => (
+          <ArtCard key={work.id} work={work} lang={lang} />
         ))}
       </ScrollRail>
     </section>

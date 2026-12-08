@@ -73,7 +73,6 @@ export function GalleryGrid({ lang, tab: initial = "visi" }: { lang: Lang; tab?:
               work={work}
               lang={lang}
               className={span}
-              isNew={index < 2 && !work.sold && tab === "visi"}
               onOpen={setOpenId}
             />
           );

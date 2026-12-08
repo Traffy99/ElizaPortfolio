@@ -41,6 +41,7 @@ function workOf(value: unknown, categories: Set<string>): Work | null {
     img,
     ar: Number.isFinite(ar) && ar > 0.2 && ar < 4 ? ar : 0.8,
     sold,
+    ...(raw.fresh === true ? { fresh: true } : {}),
     similar: Array.isArray(raw.similar) ? raw.similar.filter((item): item is string => typeof item === "string") : [],
   };
 }

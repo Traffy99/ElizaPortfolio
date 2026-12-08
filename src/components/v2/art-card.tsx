@@ -10,13 +10,11 @@ import { v2copy } from "@/lib/v2-copy";
 export function ArtCard({
   work,
   lang,
-  isNew = false,
   className = "",
   onOpen,
 }: {
   work: Work;
   lang: Lang;
-  isNew?: boolean;
   className?: string;
   onOpen?: (id: string) => void;
 }) {
@@ -27,7 +25,7 @@ export function ArtCard({
   const meta = line([categoryName(site.categories, work.cat, lang), canBuy(work) ? formatPrice(work.price) : ""]);
   const { has, add } = useCart();
   const pressed = has(work.id);
-  const badge = isNew ? <span className="tag">{v.fresh}</span> : null;
+  const badge = work.fresh && !work.sold ? <span className="tag">{v.fresh}</span> : null;
   const image = <img src={work.img} alt={onOpen ? "" : title} />;
 
   return (

@@ -63,7 +63,7 @@ export function WorkGrid({ lang, variant, tab: initial = "visi" }: { lang: Lang;
                   </Link>
                   <div className="card-row">
                     <div>
-                      <p className="card-title">{title}</p>
+                      <p className="card-title">{title}{work.fresh && !work.sold ? <span className="fresh"> {t.fresh}</span> : null}</p>
                       {meta ? <p className="card-meta">{meta}</p> : null}
                     </div>
                     {work.sold ? (
