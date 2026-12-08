@@ -5,16 +5,15 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import type { Block, Category, Home, Show, Site, Work } from "@/lib/site";
 
-type Section = "profile" | "categories" | "works" | "shows" | "hero" | "about" | "offers";
+type Section = "hero" | "works" | "shows" | "categories" | "offers" | "about";
 
 const sections: { id: Section; label: string }[] = [
-  { id: "profile", label: "Profils" },
-  { id: "categories", label: "Kategorijas" },
+  { id: "hero", label: "Sākumlapa" },
   { id: "works", label: "Darbi" },
   { id: "shows", label: "Izstādes" },
-  { id: "hero", label: "Sākumlapa" },
-  { id: "about", label: "Par mani" },
+  { id: "categories", label: "Kategorijas" },
   { id: "offers", label: "Piedāvājums" },
+  { id: "about", label: "Par mani" },
 ];
 
 function slug(value: string): string {
@@ -146,7 +145,7 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
   const router = useRouter();
   const [site, setSite] = useState(initial);
   const [pics, setPics] = useState(images);
-  const [section, setSection] = useState<Section>("works");
+  const [section, setSection] = useState<Section>("hero");
   const [workId, setWorkId] = useState(initial.works[0]?.id ?? "");
   const [showId, setShowId] = useState(initial.shows[0]?.id ?? "");
   const [busy, setBusy] = useState(false);
@@ -364,18 +363,6 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
       </header>
       <p className="adm-note">Spied Saglabāt, lai izmaiņas parādās vietnē.</p>
       <p className={`adm-status${bad ? " bad" : ""}`}>{status}</p>
-
-      {section === "profile" ? (
-        <div className="adm-wrap" style={{ gridTemplateColumns: "1fr" }}>
-          <div className="adm-card adm-grid">
-            <Field label="Vārds" value={site.artist.name} onChange={(name) => setSite({ ...site, artist: { ...site.artist, name } })} />
-            <Field label="E-pasts" value={site.artist.email} onChange={(email) => setSite({ ...site, artist: { ...site.artist, email } })} />
-            <Field label="Tālrunis" value={site.artist.phone} onChange={(phone) => setSite({ ...site, artist: { ...site.artist, phone } })} />
-            <Field label="Instagram saite" value={site.artist.instagram} onChange={(instagram) => setSite({ ...site, artist: { ...site.artist, instagram } })} />
-            <Field label="Facebook saite" value={site.artist.facebook} onChange={(facebook) => setSite({ ...site, artist: { ...site.artist, facebook } })} />
-          </div>
-        </div>
-      ) : null}
 
       {section === "categories" ? (
         <div className="adm-wrap" style={{ gridTemplateColumns: "1fr" }}>
@@ -604,6 +591,13 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
 
       {section === "about" ? (
         <div className="adm-wrap" style={{ gridTemplateColumns: "1fr" }}>
+          <div className="adm-card adm-grid">
+            <Field label="Vārds" value={site.artist.name} onChange={(name) => setSite({ ...site, artist: { ...site.artist, name } })} />
+            <Field label="E-pasts" value={site.artist.email} onChange={(email) => setSite({ ...site, artist: { ...site.artist, email } })} />
+            <Field label="Tālrunis" value={site.artist.phone} onChange={(phone) => setSite({ ...site, artist: { ...site.artist, phone } })} />
+            <Field label="Instagram saite" value={site.artist.instagram} onChange={(instagram) => setSite({ ...site, artist: { ...site.artist, instagram } })} />
+            <Field label="Facebook saite" value={site.artist.facebook} onChange={(facebook) => setSite({ ...site, artist: { ...site.artist, facebook } })} />
+          </div>
           <div className="adm-card">
             <p className="adm-hint">Portrets blakus tekstam “Par mani”.</p>
             <Pictures
