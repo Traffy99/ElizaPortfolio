@@ -26,3 +26,5 @@ Add `?preview=1` to show the colour swatches. `?theme=green` (or any of the nine
 ## Payments
 
 Checkout will use the studio's existing EveryPay account. The account details are not connected yet, so **Maksāt** opens an order summary and does not charge a card.
+
+The contact form accepts a note and does not send email yet.
