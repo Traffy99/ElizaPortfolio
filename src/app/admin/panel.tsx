@@ -7,6 +7,8 @@ import type { Block, Category, Home, Show, Site, Work } from "@/lib/site";
 
 type Section = "hero" | "works" | "shows" | "categories" | "offers" | "about";
 
+const placeholder = "/img/placeholder.png";
+
 const sections: { id: Section; label: string }[] = [
   { id: "hero", label: "Sākumlapa" },
   { id: "works", label: "Darbi" },
@@ -271,10 +273,9 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
 
   function addWork() {
     const cat = workFilter !== "visi" ? workFilter : site.categories[0]?.id;
-    const img = pics[0];
-    if (!cat || !img) {
+    if (!cat) {
       setBad(true);
-      setStatus(cat ? "Vispirms augšupielādē bildi." : "Vispirms pievieno kategoriju.");
+      setStatus("Vispirms pievieno kategoriju.");
       return;
     }
     const id = uniqueId("darbs", new Set(site.works.map((item) => item.id)));
@@ -290,12 +291,12 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
       text: "",
       textEn: "",
       price: null,
-      img,
-      ar: 0.8,
+      img: placeholder,
+      ar: 1,
       sold: false,
       similar: [],
     };
-    setSite({ ...site, works: [...site.works, next] });
+    setSite({ ...site, works: [next, ...site.works] });
     setWorkId(id);
   }
 
@@ -314,8 +315,8 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
 
   function addCategory() {
     const id = uniqueId(catLv || catEn || "kategorija", new Set(site.categories.map((item) => item.id)));
-    const row: Category = { id, lv: catLv.trim() || id, en: catEn.trim() || catLv.trim() || id, img: "" };
-    setSite({ ...site, categories: [...site.categories, row] });
+    const row: Category = { id, lv: catLv.trim() || id, en: catEn.trim() || catLv.trim() || id, img: placeholder };
+    setSite({ ...site, categories: [row, ...site.categories] });
     setCatLv("");
     setCatEn("");
   }
@@ -340,7 +341,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
       map: "",
       current: false,
     };
-    setSite({ ...site, shows: [...site.shows, next] });
+    setSite({ ...site, shows: [next, ...site.shows] });
     setShowId(id);
   }
 
@@ -358,7 +359,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
   function toggleId(key: "hero" | "newest", id: string) {
     setSite((current) => ({
       ...current,
-      [key]: current[key].includes(id) ? current[key].filter((item) => item !== id) : [...current[key], id],
+      [key]: current[key].includes(id) ? current[key].filter((item) => item !== id) : [id, ...current[key]],
     }));
   }
 
@@ -374,15 +375,9 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
   }
 
   function addBlock(key: "offers" | "business") {
-    const img = pics[0];
-    if (!img) {
-      setBad(true);
-      setStatus("Vispirms augšupielādē bildi.");
-      return;
-    }
     const id = uniqueId(key === "offers" ? "piedavajums" : "uznemumiem", new Set(site[key].map((item) => item.id)));
-    const next: Block = { id, title: "Jauns bloks", titleEn: "New block", text: "", textEn: "", img, href: key === "offers" ? "/galerija" : "/" };
-    setSite({ ...site, [key]: [...site[key], next] });
+    const next: Block = { id, title: "Jauns bloks", titleEn: "New block", text: "", textEn: "", img: placeholder, href: key === "offers" ? "/galerija" : "/" };
+    setSite({ ...site, [key]: [next, ...site[key]] });
   }
 
   async function upload(file: File, assign: (src: string, ar?: number) => void) {
@@ -594,7 +589,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
               <AddWorks
                 title="Līdzīgi darbi"
                 works={site.works.filter((item) => item.id !== work.id && !work.similar.includes(item.id))}
-                onAdd={(id) => patchWork(work.id, { similar: [...work.similar, id] })}
+                onAdd={(id) => patchWork(work.id, { similar: [id, ...work.similar] })}
               />
               <div className="adm-actions"><button className="adm-danger" type="button" onClick={() => confirmDelete("Dzēst šo darbu?", () => removeWork(work.id))}>Dzēst darbu</button></div>
             </div>
