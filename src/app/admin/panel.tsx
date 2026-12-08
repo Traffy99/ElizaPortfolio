@@ -460,9 +460,10 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
     setSite({ ...site, [key]: [next, ...site[key]] });
   }
 
-  async function upload(file: File, assign: (src: string, ar?: number) => void) {
+  async function upload(file: File, assign: (src: string, ar?: number) => void, kind?: "show") {
     const body = new FormData();
     body.set("file", file);
+    if (kind === "show") body.set("kind", "show");
     const res = await fetch("/api/admin/upload", { method: "POST", body });
     const data = (await res.json()) as { path?: string };
     if (!res.ok || !data.path) {
@@ -712,7 +713,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
                 <Field label="Datumi" value={show.dates} onChange={(dates) => patchShow(show.id, { dates })} />
                 <Field label="Gads" value={show.year} onChange={(year) => patchShow(show.id, { year })} />
               </div>
-              <Pictures images={pics} value={show.img} onPick={(img) => patchShow(show.id, { img })} onUpload={(file) => upload(file, (img) => patchShow(show.id, { img }))} />
+              <Pictures images={pics} value={show.img} onPick={(img) => patchShow(show.id, { img })} onUpload={(file) => upload(file, (img) => patchShow(show.id, { img }), "show")} />
               <Field label="Teksts" value={show.text} onChange={(text) => patchShow(show.id, { text })} area />
               <Field label="Text" value={show.textEn} onChange={(textEn) => patchShow(show.id, { textEn })} area />
               <label className="adm-check">

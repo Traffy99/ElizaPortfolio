@@ -3,7 +3,7 @@ import { ContactBlock } from "@/components/contact-block";
 import { readSite } from "@/lib/content";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
-import { pick } from "@/lib/site";
+import { fullImage, pick } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -29,11 +29,11 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
           {title ? <h1 className="display">{title}</h1> : null}
           {story ? <p className="offer-story">{story}</p> : null}
         </div>
-        {cover ? <img className="offer-side" src={cover} alt="" /> : null}
+        {cover ? <img className="offer-side" src={fullImage(cover)} alt="" /> : null}
       </div>
       {rest.length > 0 ? (
         <div className="offer-photos">
-          {rest.map((src, index) => <img key={`${src}-${index}`} src={src} alt="" />)}
+          {rest.map((src, index) => <img key={`${src}-${index}`} src={fullImage(src)} alt="" />)}
         </div>
       ) : null}
       <ContactBlock lang={lang} line={copy[lang].contactPage} />

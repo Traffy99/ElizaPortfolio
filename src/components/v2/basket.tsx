@@ -5,7 +5,7 @@ import { useState } from "react";
 import { beginCheckout } from "@/app/actions";
 import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
-import { canBuy, formatPrice, isShown, workTitle, type Work } from "@/lib/site";
+import { canBuy, formatPrice, isShown, thumbImage, workTitle, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function V2Basket({ lang }: { lang: Lang }) {
@@ -39,7 +39,7 @@ export function V2Basket({ lang }: { lang: Lang }) {
           const title = workTitle(work, lang);
           return (
             <article className="art-card lift r2" key={work.id}>
-              <Link className="art-frame" href={`/v2/darbi/${work.id}`}><img src={work.img} alt={title} /></Link>
+              <Link className="art-frame" href={`/v2/darbi/${work.id}`}><img src={thumbImage(work.img)} alt={title} /></Link>
               <div className="art-row">
                 <div><p className="t">{title}</p>{canBuy(work) ? <p className="m">{formatPrice(work.price)}</p> : work.sold ? <p className="m">{t.sold}</p> : null}</div>
                 <button className="remove-btn" type="button" onClick={() => remove(work.id)}>{t.remove}</button>

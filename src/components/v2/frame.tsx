@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
-import { categoryName, isShown } from "@/lib/site";
+import { categoryName, isShown, thumbImage } from "@/lib/site";
 import { ContactForm } from "@/components/contact-form";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { ToTop } from "@/components/to-top";
@@ -24,7 +24,8 @@ export function ArrowIcon() {
 export function ContactBand({ lang, heading = "h2", image }: { lang: Lang; heading?: "h1" | "h2"; image?: string }) {
   const v = v2copy[lang];
   const site = useSite();
-  const photo = image || site.works.find(isShown)?.img || site.home.portrait;
+  const found = image || site.works.find(isShown)?.img;
+  const photo = found ? thumbImage(found) : site.home.portrait;
   const Title = heading;
   return (
     <div className="cta-band">

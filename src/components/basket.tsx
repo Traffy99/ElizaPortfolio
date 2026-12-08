@@ -5,7 +5,7 @@ import { useState } from "react";
 import { beginCheckout } from "@/app/actions";
 import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
-import { canBuy, formatPrice, isShown, workTitle, type Work } from "@/lib/site";
+import { canBuy, formatPrice, isShown, thumbImage, workTitle, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function Basket({ lang }: { lang: Lang }) {
@@ -37,7 +37,7 @@ export function Basket({ lang }: { lang: Lang }) {
     <div className="basket-list">
       {works.map((work) => (
         <div className="basket-line" key={work.id}>
-          <img src={work.img} alt="" />
+          <img src={thumbImage(work.img)} alt="" />
           <div style={{ flex: 1 }}>
             <Link href={`/darbi/${work.id}`}>{workTitle(work, lang)}</Link>
             {canBuy(work) ? <p className="muted" style={{ margin: "6px 0 0" }}>{formatPrice(work.price)}</p> : work.sold ? <p className="muted" style={{ margin: "6px 0 0" }}>{t.sold}</p> : null}

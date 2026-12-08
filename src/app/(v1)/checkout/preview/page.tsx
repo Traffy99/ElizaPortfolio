@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { payableWorks } from "@/lib/checkout";
 import { formatPrice } from "@/lib/catalog";
+import { thumbImage } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 
@@ -27,7 +28,7 @@ export default async function PreviewPage({ searchParams }: Props) {
       <div className="basket-list">
         {works.map((work) => (
           <div className="basket-line" key={work.id}>
-            <img src={work.img} alt="" />
+            <img src={thumbImage(work.img)} alt="" />
             <div>
               <b>{lang === "en" ? work.titleEn : work.title}</b>
               <p className="muted" style={{ margin: "6px 0 0" }}>{formatPrice(work.price)}</p>

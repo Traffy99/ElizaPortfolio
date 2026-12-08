@@ -7,7 +7,7 @@ const file = path.join(process.cwd(), "content", "site.json");
 const draftFile = path.join(process.cwd(), "content", "draft.json");
 const imageDir = path.join(process.cwd(), "public", "img");
 const idRe = /^[a-z0-9-]{1,48}$/;
-const imgRe = /^\/img\/[a-zA-Z0-9._-]+$/;
+const imgRe = /^\/img\/(?:sm\/|full\/)?[a-zA-Z0-9._-]+$/;
 
 let cache: { mtime: number; site: Site } | null = null;
 
@@ -291,18 +291,21 @@ export function listImages(): string[] {
     .map((name) => `/img/${name}`);
 }
 
-export function saveImage(name: string, bytes: Buffer): string {
+export function saveImage(name: string, bytes: Buffer, folder?: "sm"): string {
   const base = path.basename(name).toLowerCase().replace(/[^a-z0-9.]+/g, "-").replace(/-+/g, "-");
   const match = base.match(/\.(jpe?g|png|webp|gif)$/);
   if (!match) throw new Error("type");
   const stem = base.slice(0, -match[0].length).replace(/[^a-z0-9-]/g, "").slice(0, 40) || "bilde";
-  let filename = `${stem}${match[0] === ".jpeg" ? ".jpg" : match[0]}`;
-  fs.mkdirSync(imageDir, { recursive: true });
+  const ext = match[0] === ".jpeg" ? ".jpg" : match[0];
+  const dir = folder ? path.join(imageDir, folder) : imageDir;
+  let filename = `${stem}${ext}`;
+  fs.mkdirSync(dir, { recursive: true });
   let n = 2;
-  while (fs.existsSync(path.join(imageDir, filename))) {
-    filename = `${stem}-${n}${path.extname(filename)}`;
+  while (fs.existsSync(path.join(dir, filename)) || fs.existsSync(path.join(imageDir, "full", filename)) || fs.existsSync(path.join(imageDir, "sm", filename))) {
+    filename = `${stem}-${n}${ext}`;
     n += 1;
   }
-  fs.writeFileSync(path.join(imageDir, filename), bytes);
-  return `/img/${filename}`;
+  fs.writeFileSync(path.join(dir, filename), bytes);
+  return folder ? `/img/${folder}/${filename}` : `/img/${filename}`;
 }
+

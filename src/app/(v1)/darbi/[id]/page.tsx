@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { BuyBox } from "@/components/buy-box";
 import { getWork, readSite } from "@/lib/content";
 import { ScrollRail } from "@/components/v2/scroll-rail";
-import { canBuy, categoryName, formatPrice, isShown, pick, similarWorks, workTitle } from "@/lib/site";
+import { canBuy, categoryName, formatPrice, fullImage, isShown, pick, similarWorks, thumbImage, workTitle } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 
@@ -32,7 +32,7 @@ export default async function WorkPage({ params }: Props) {
     <>
       <section className="container work">
         <div className="work-stage reveal">
-          <img src={work.img} alt={title} />
+          <img src={fullImage(work.img)} alt={title} />
         </div>
         <div className="work-info reveal">
           <p className="eyebrow" style={{ margin: 0 }}>
@@ -64,7 +64,7 @@ export default async function WorkPage({ params }: Props) {
         <ScrollRail count={similar.length} backLabel={t.scrollBack} forwardLabel={t.scrollForward}>
           {similar.map((item) => (
             <Link key={item.id} href={`/darbi/${item.id}`}>
-              <img src={item.img} alt="" width={Math.round(340 * item.ar)} height={340} />
+              <img src={thumbImage(item.img)} alt="" width={Math.round(340 * item.ar)} height={340} />
               <span>{workTitle(item, lang)}{canBuy(item) ? <span className="muted"> · {formatPrice(item.price)}</span> : null}</span>
             </Link>
           ))}

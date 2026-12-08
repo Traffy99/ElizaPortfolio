@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
-import { canBuy, categoryName, formatPrice, line, workTitle, type Work } from "@/lib/site";
+import { canBuy, categoryName, formatPrice, line, thumbImage, workTitle, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 import { v2copy } from "@/lib/v2-copy";
 
@@ -29,7 +29,7 @@ export function ArtCard({
     <article className={`art-card lift zoom ${className}`}>
       <Link className="art-hit" href={`/v2/darbi/${work.id}`} aria-label={title} />
       <span className="art-frame">
-        <img src={work.img} alt="" />
+        <img src={thumbImage(work.img)} alt="" />
         {badge}
       </span>
       <div className="art-row">

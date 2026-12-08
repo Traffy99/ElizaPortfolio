@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
-import { canBuy, categoryName, formatPrice, isShown, line, orderedWorks, workTitle, type GalleryTab, type Work } from "@/lib/site";
+import { canBuy, categoryName, formatPrice, isShown, line, orderedWorks, thumbImage, workTitle, type GalleryTab, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function WorkGrid({ lang, variant, tab: initial = "visi" }: { lang: Lang; variant: "home" | "gallery"; tab?: GalleryTab }) {
@@ -60,7 +60,7 @@ export function WorkGrid({ lang, variant, tab: initial = "visi" }: { lang: Lang;
               return (
                 <article className="card reveal" key={work.id} style={{ ["--d" as string]: `${row * 70}ms` }}>
                   <Link href={`/darbi/${work.id}`} className="zoom">
-                    <img src={work.img} alt={title} width={Math.round(600 * work.ar)} height={600} />
+                    <img src={thumbImage(work.img)} alt={title} width={Math.round(600 * work.ar)} height={600} />
                   </Link>
                   <div className="card-row">
                     <div>

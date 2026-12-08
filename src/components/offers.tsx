@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSite } from "@/components/site-provider";
-import { pick } from "@/lib/site";
+import { fullImage, pick } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function Offers({ lang }: { lang: Lang }) {
@@ -22,7 +22,7 @@ export function Offers({ lang }: { lang: Lang }) {
         ))}
       </div>
       <div className="offer-img">
-        {rows.map((row, index) => <img key={row.id} src={row.img} alt="" data-offer={index} />)}
+        {rows.map((row, index) => <img key={row.id} src={fullImage(row.img)} alt="" data-offer={index} />)}
       </div>
     </section>
   );

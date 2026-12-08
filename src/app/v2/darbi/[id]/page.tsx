@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { V2Buy } from "@/components/v2/buy";
 import { ScrollRail } from "@/components/v2/scroll-rail";
 import { getWork, readSite } from "@/lib/content";
-import { canBuy, categoryName, formatPrice, isShown, pick, similarWorks, workTitle } from "@/lib/site";
+import { canBuy, categoryName, formatPrice, fullImage, isShown, pick, similarWorks, thumbImage, workTitle } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { v2copy } from "@/lib/v2-copy";
@@ -37,7 +37,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <section className="container work">
-        <div className="work-stage"><img src={work.img} alt={title} /></div>
+        <div className="work-stage"><img src={fullImage(work.img)} alt={title} /></div>
         <div className="work-side">
           <div className="work-main card-alt">
             <p className="crumb"><Link href="/v2/galerija">{t.gallery}</Link> / {categoryName(site.categories, work.cat, lang)}</p>
@@ -62,7 +62,7 @@ export default async function Page({ params }: Props) {
         <ScrollRail count={similar.length} backLabel={t.scrollBack} forwardLabel={t.scrollForward}>
           {similar.map((item) => (
             <Link className="art-card lift" key={item.id} href={`/v2/darbi/${item.id}`}>
-              <span className="art-frame"><img src={item.img} alt="" /></span>
+              <span className="art-frame"><img src={thumbImage(item.img)} alt="" /></span>
               <span className="art-row"><b style={{ fontSize: 15 }}>{workTitle(item, lang)}</b>{canBuy(item) ? <span style={{ fontSize: 15 }}>{formatPrice(item.price)}</span> : null}</span>
             </Link>
           ))}

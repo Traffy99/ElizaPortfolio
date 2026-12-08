@@ -3,7 +3,7 @@ import { PlaceLink } from "@/components/place-link";
 import { ArrowIcon } from "@/components/v2/frame";
 import { WorkRail } from "@/components/v2/rail";
 import { readSite } from "@/lib/content";
-import { canBuy, categoryName, currentShow, formatPrice, isShown, pastShows, pick, workTitle } from "@/lib/site";
+import { canBuy, categoryName, currentShow, formatPrice, fullImage, isShown, pastShows, pick, thumbImage, workTitle } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { v2copy } from "@/lib/v2-copy";
@@ -24,7 +24,7 @@ export default async function V2Page() {
       <section className="container bento" aria-label={lang === "lv" ? "Ievads" : "Introduction"}>
         {featured ? (
           <Link href={`/v2/darbi/${featured.id}`} className="hero-art zoom">
-            <img src={featured.img} alt={workTitle(featured, lang)} />
+            <img src={fullImage(featured.img)} alt={workTitle(featured, lang)} />
             <span className="bar">
               <span className="pill pill--bg"><b>{workTitle(featured, lang)}</b>{canBuy(featured) ? <>&nbsp;· {formatPrice(featured.price)}</> : null}</span>
               <span className="pill pill--btn">{v.seeWork} →</span>
@@ -67,7 +67,7 @@ export default async function V2Page() {
           if (!image) return null;
           return (
             <Link key={item.id} href={`/v2/galerija?kat=${item.id}`} className="tile zoom lift">
-              <img src={image} alt="" />
+              <img src={thumbImage(image)} alt="" />
               <span className="round"><ArrowIcon /></span>
               <span className="label"><b>{categoryName(site.categories, item.id, lang)}</b><span>{group.length}</span></span>
             </Link>
@@ -110,7 +110,7 @@ export default async function V2Page() {
               const text = pick(card.text, card.textEn, lang);
               return (
                 <div className="step step--photo" key={card.id}>
-                  <img src={card.img} alt="" />
+                  <img src={thumbImage(card.img)} alt="" />
                   <span>{title ? <b>{title}</b> : null}{text ? <span className="d">{text}</span> : null}</span>
                 </div>
               );

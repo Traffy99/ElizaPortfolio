@@ -3,7 +3,7 @@ import { ContactBand } from "@/components/v2/frame";
 import { readSite } from "@/lib/content";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
-import { pick } from "@/lib/site";
+import { fullImage, pick, thumbImage } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -26,9 +26,9 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
       {title ? <h1>{title}</h1> : null}
       {story ? <p className="offer-story">{story}</p> : null}
       <div className="offer-photos">
-        {photos.map((src, index) => <img key={`${src}-${index}`} src={src} alt="" />)}
+        {photos.map((src, index) => <img key={`${src}-${index}`} src={fullImage(src)} alt="" />)}
       </div>
-      <ContactBand lang={lang} image={photos[0]} />
+      <ContactBand lang={lang} image={photos[0] ? thumbImage(photos[0]) : undefined} />
     </article>
   );
 }

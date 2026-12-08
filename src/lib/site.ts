@@ -105,6 +105,21 @@ export function formatPrice(price: number | null): string {
   return price == null ? "" : `€${price}`;
 }
 
+function imageName(src: string): string {
+  const name = src.split("/").pop() ?? "";
+  return /^[a-zA-Z0-9._-]+$/.test(name) ? name : "";
+}
+
+export function thumbImage(src: string): string {
+  const name = imageName(src);
+  return name ? `/img/sm/${name}` : src;
+}
+
+export function fullImage(src: string): string {
+  const name = imageName(src);
+  return name ? `/img/full/${name}` : src;
+}
+
 export function isShown(work: Work): boolean {
   return work.shown !== false;
 }

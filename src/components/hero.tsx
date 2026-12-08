@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useSite } from "@/components/site-provider";
-import { canBuy, formatPrice, isShown, line, pick, workTitle, type Work } from "@/lib/site";
+import { canBuy, formatPrice, fullImage, isShown, line, pick, workTitle, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function Hero({ lang }: { lang: Lang }) {
@@ -39,7 +39,7 @@ export function Hero({ lang }: { lang: Lang }) {
         <div className="hero-track" ref={trackRef} style={{ transform: `translateX(${-shift}px)` }}>
           {works.map((work, position) => (
             <Link key={work.id} className="hero-slide" href={`/darbi/${work.id}`} style={{ opacity: position === index ? 1 : position > index ? 0.45 : 0 }}>
-              <img src={work.img} alt={lang === "en" ? work.titleEn : work.title} width={Math.round(600 * work.ar)} height={600} />
+              <img src={fullImage(work.img)} alt={lang === "en" ? work.titleEn : work.title} width={Math.round(600 * work.ar)} height={600} />
             </Link>
           ))}
         </div>
