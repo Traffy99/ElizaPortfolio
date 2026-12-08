@@ -36,10 +36,10 @@ export default async function V2Page() {
             <Link href="/v2/galerija" className="pill pill--btn">{t.toGallery} →</Link>
           </div>
           <div className="mini-row">
-            <a href="#pasutijumi" className="mini mini--badge lift">
+            <Link href="/v2/kontakti" className="mini mini--badge lift">
               <span className="round"><ArrowIcon /></span>
               <span><b>{v.commission}</b><span className="sub">{v.commissionSub}</span></span>
-            </a>
+            </Link>
             {showing ? (
               <div className="mini mini--show lift">
                 <span className="txt">
