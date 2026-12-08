@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import type { Block, Category, Home, Show, Site, Work } from "@/lib/site";
 
 type Section = "hero" | "works" | "shows" | "categories" | "offers" | "about";
@@ -26,6 +26,14 @@ function slug(value: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 40);
+}
+
+function reorder<T>(list: T[], from: number, to: number): T[] {
+  if (from === to || from < 0 || to < 0 || from >= list.length || to >= list.length) return list;
+  const next = [...list];
+  const [item] = next.splice(from, 1);
+  next.splice(to, 0, item);
+  return next;
 }
 
 function uniqueId(base: string, taken: Set<string>): string {
@@ -239,6 +247,8 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
   const savedJson = useRef(JSON.stringify(initial));
   const siteRef = useRef(site);
   siteRef.current = site;
+  const drag = useRef<{ list: string; id: string } | null>(null);
+  const [over, setOver] = useState<string | null>(null);
   const [catLv, setCatLv] = useState("");
   const [catEn, setCatEn] = useState("");
   const [workFilter, setWorkFilter] = useState("visi");
@@ -343,6 +353,68 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
     };
     setSite({ ...site, shows: [next, ...site.shows] });
     setShowId(id);
+  }
+
+  function grip(list: string, id: string) {
+    return (
+      <span
+        className="adm-grip"
+        draggable
+        aria-label="Pārvietot"
+        onDragStart={(event) => {
+          drag.current = { list, id };
+          event.dataTransfer.effectAllowed = "move";
+          event.dataTransfer.setData("text/plain", id);
+        }}
+        onDragEnd={() => {
+          drag.current = null;
+          setOver(null);
+        }}
+      >
+        ⋮⋮
+      </span>
+    );
+  }
+
+  function rowDrag(list: string, id: string, onMove: (from: string, to: string) => void) {
+    return {
+      onDragOver: (event: DragEvent) => {
+        if (drag.current?.list !== list || drag.current.id === id) return;
+        event.preventDefault();
+        setOver(`${list}:${id}`);
+      },
+      onDrop: (event: DragEvent) => {
+        event.preventDefault();
+        const from = drag.current;
+        drag.current = null;
+        setOver(null);
+        if (from && from.list === list && from.id !== id) onMove(from.id, id);
+      },
+    };
+  }
+
+  function reorderWorks(fromId: string, toId: string) {
+    setSite((current) => {
+      const visible = current.works.filter((item) => workFilter === "visi" || item.cat === workFilter);
+      const nextVisible = reorder(visible, visible.findIndex((item) => item.id === fromId), visible.findIndex((item) => item.id === toId));
+      if (nextVisible === visible) return current;
+      const ids = new Set(visible.map((item) => item.id));
+      let index = 0;
+      return { ...current, works: current.works.map((item) => (ids.has(item.id) ? nextVisible[index++] : item)) };
+    });
+  }
+
+  function reorderSimilar(fromId: string, toId: string) {
+    const current = site.works.find((item) => item.id === workId);
+    if (!current) return;
+    patchWork(current.id, { similar: reorder(current.similar, current.similar.indexOf(fromId), current.similar.indexOf(toId)) });
+  }
+
+  function reorderIds(key: "hero" | "newest", fromId: string, toId: string) {
+    setSite((current) => {
+      const next = reorder(current[key], current[key].indexOf(fromId), current[key].indexOf(toId));
+      return next === current[key] ? current : { ...current, [key]: next };
+    });
   }
 
   function moveIds(key: "hero" | "newest", id: string, dir: -1 | 1) {
@@ -526,10 +598,13 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
               </select>
             </label>
             {site.works.filter((item) => workFilter === "visi" || item.cat === workFilter).map((item) => (
-              <button key={item.id} type="button" className={item.id === workId ? "adm-work on" : "adm-work"} onClick={() => setWorkId(item.id)}>
-                <img src={item.img} alt="" />
-                <span>{item.title || item.id}</span>
-              </button>
+              <div key={item.id} className={`adm-work${item.id === workId ? " on" : ""}${over === `works:${item.id}` ? " is-over" : ""}`} {...rowDrag("works", item.id, reorderWorks)}>
+                {grip("works", item.id)}
+                <button type="button" onClick={() => setWorkId(item.id)}>
+                  <img src={item.img} alt="" />
+                  <span>{item.title || item.id}</span>
+                </button>
+              </div>
             ))}
           </div>
           {work ? (
@@ -578,7 +653,8 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
                   const item = site.works.find((row) => row.id === id);
                   if (!item) return null;
                   return (
-                    <li key={id}>
+                    <li key={id} className={over === `similar:${id}` ? "is-over" : ""} {...rowDrag("similar", id, reorderSimilar)}>
+                      {grip("similar", id)}
                       <img src={item.img} alt="" />
                       <span style={{ flex: 1 }}>{item.title || item.id}</span>
                       <button className="adm-danger" type="button" onClick={() => confirmDelete("Noņemt līdzīgo darbu?", () => patchWork(work.id, { similar: work.similar.filter((other) => other !== id) }), "Noņemt")}>Noņemt</button>
@@ -656,7 +732,8 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
             <p className="adm-hint">Izceltie darbi. Pirmais ir lielā bilde otrajā versijā. Secība ir karuselis pirmajā versijā.</p>
             <ol className="adm-hero">
               {heroWorks.map((item, index) => (
-                <li key={item.id}>
+                <li key={item.id} className={over === `hero:${item.id}` ? "is-over" : ""} {...rowDrag("hero", item.id, (from, to) => reorderIds("hero", from, to))}>
+                  {grip("hero", item.id)}
                   <img src={item.img} alt="" />
                   <span style={{ flex: 1 }}>{item.title}</span>
                   <span className="adm-actions">
@@ -677,7 +754,8 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
             <p className="adm-hint">Jaunākie darbi abās versijās. Cilnes filtrē šo sarakstu.</p>
             <ol className="adm-hero">
               {newestWorks.map((item, index) => (
-                <li key={item.id}>
+                <li key={item.id} className={over === `newest:${item.id}` ? "is-over" : ""} {...rowDrag("newest", item.id, (from, to) => reorderIds("newest", from, to))}>
+                  {grip("newest", item.id)}
                   <img src={item.img} alt="" />
                   <span style={{ flex: 1 }}>{item.title}</span>
                   <span className="adm-actions">

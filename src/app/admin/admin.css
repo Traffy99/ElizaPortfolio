@@ -87,10 +87,14 @@
 .adm button.adm-danger,
 .adm button.adm-save { width: auto; justify-self: start; }
 .adm button:disabled { opacity: 0.45; cursor: not-allowed; }
-.adm-list button.adm-work { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; }
+.adm-list .adm-work { display: flex; align-items: center; gap: 2px; width: 100%; padding: 4px 8px 4px 2px; border: 1px solid #ddd6c8; background: #fffdf8; border-radius: 10px; }
+.adm-list .adm-work > button { display: flex; align-items: center; gap: 10px; flex: 1; width: auto; padding: 4px; border: 0; background: transparent; text-align: left; }
 .adm-work.on { border-color: #1c1915; }
+.adm-work.is-over, .adm-hero li.is-over { border-color: #e98a15; }
 .adm-work img { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; flex: none; }
 .adm-work span { font-weight: 650; text-align: left; }
+.adm-grip { cursor: grab; padding: 8px 6px; color: #8a8378; line-height: 1; user-select: none; letter-spacing: -1px; }
+.adm-grip:active { cursor: grabbing; }
 .adm label { display: grid; gap: 4px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #5c564c; }
 .adm input, .adm textarea, .adm select {
   width: 100%;
