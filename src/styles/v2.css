@@ -193,6 +193,7 @@ html[data-theme="steel"] .v2-root{
 .v2-root .add-btn{width:48px;height:48px;border:0;border-radius:50%;background:var(--btn);color:var(--btnfg);font-size:22px;font-weight:700;line-height:1;flex:0 0 48px;transition:background-color .2s,color .2s}
 .v2-root .add-btn[aria-pressed="true"]{background:var(--bg);color:var(--fg)}
 .v2-root .header-wrap{padding-top:20px;padding-bottom:16px}
+.v2-root main.inner{padding-top:56px}
 .v2-root .site-header{background:var(--alt);border-radius:var(--r-pill);padding:10px 12px 10px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .v2-root .brand{display:flex;align-items:center;gap:12px}
 .v2-root .logo-slot{width:40px;height:40px;border:1.5px dashed var(--fg);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px}

@@ -178,6 +178,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ---------- header ---------- */
 .site-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:32px;padding-bottom:32px;font-size:var(--fs-small)}
+main.inner{padding-top:40px}
 .brand{font-weight:700;font-size:17px}
 .nav{display:flex;flex-wrap:wrap;gap:36px}
 .nav a{position:relative}

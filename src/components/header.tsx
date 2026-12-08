@@ -7,6 +7,11 @@ import { useCart } from "@/components/cart-provider";
 import { VersionSwitch } from "@/components/version-switch";
 import { copy, type Lang } from "@/lib/i18n";
 
+export function PageMain({ children }: { children: React.ReactNode }) {
+  const path = usePathname() || "/";
+  return <main className={path === "/" ? undefined : "inner"}>{children}</main>;
+}
+
 export function Header({ lang }: { lang: Lang }) {
   const t = copy[lang];
   const path = usePathname();

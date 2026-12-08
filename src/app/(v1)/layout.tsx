@@ -1,6 +1,6 @@
 import { CookieBanner } from "@/components/cookie-banner";
 import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
+import { Header, PageMain } from "@/components/header";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { getLang } from "@/lib/lang";
@@ -11,7 +11,7 @@ export default async function V1Layout({ children }: { children: React.ReactNode
   return (
     <>
       <Header lang={lang} />
-      <main>{children}</main>
+      <PageMain>{children}</PageMain>
       <Footer lang={lang} />
       <ScrollReveal />
       <ThemeSwitch />
