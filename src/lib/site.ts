@@ -129,9 +129,7 @@ export function pastShows(site: Site): Show[] {
 
 export function similarWorks(site: Site, work: Work): Work[] {
   const byId = new Map(site.works.map((item) => [item.id, item]));
-  const linked = work.similar.map((id) => byId.get(id)).filter((item): item is Work => Boolean(item));
-  if (linked.length > 0) return linked;
-  return site.works.filter((item) => item.id !== work.id && item.cat === work.cat).slice(0, 4);
+  return work.similar.map((id) => byId.get(id)).filter((item): item is Work => Boolean(item));
 }
 
 export function workTitle(work: Work, lang: "lv" | "en"): string {
