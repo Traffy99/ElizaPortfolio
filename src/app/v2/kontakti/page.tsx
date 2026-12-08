@@ -1,16 +1,19 @@
 import { ContactForm } from "@/components/contact-form";
-import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+import { v2copy } from "@/lib/v2-copy";
 
 export default async function V2ContactsPage() {
   const lang = await getLang();
-  const t = copy[lang];
+  const v = v2copy[lang];
   return (
-    <section className="container block contact-page">
-      <p className="kicker">{t.contact}</p>
-      <h1 className="h2">{t.writeMe}</h1>
-      <p className="lead">{t.contactLine}</p>
-      <ContactForm lang={lang} />
+    <section className="container contact-page">
+      <div className="cta-band">
+        <div>
+          <h1>{v.missed}</h1>
+          <p>{v.missedSub}</p>
+        </div>
+        <ContactForm lang={lang} />
+      </div>
     </section>
   );
 }
