@@ -82,7 +82,7 @@ function Pictures({
         ))}
       </div>
       <label className="adm-file">
-        Jauna bilde mapē public/img
+        Augšupielādēt
         <input
           type="file"
           accept="image/jpeg,image/png,image/webp,image/gif"
@@ -109,6 +109,7 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
   const [bad, setBad] = useState(false);
   const [catLv, setCatLv] = useState("");
   const [catEn, setCatEn] = useState("");
+  const [workFilter, setWorkFilter] = useState("visi");
 
   const work = site.works.find((item) => item.id === workId) ?? null;
   const show = site.shows.find((item) => item.id === showId) ?? null;
@@ -139,11 +140,11 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
   }
 
   function addWork() {
-    const cat = site.categories[0]?.id;
+    const cat = workFilter !== "visi" ? workFilter : site.categories[0]?.id;
     const img = pics[0];
     if (!cat || !img) {
       setBad(true);
-      setStatus(cat ? "Vispirms vajag vismaz vienu bildi mapē public/img." : "Vispirms pievieno kategoriju.");
+      setStatus(cat ? "Vispirms augšupielādē bildi." : "Vispirms pievieno kategoriju.");
       return;
     }
     const id = uniqueId("darbs", new Set(site.works.map((item) => item.id)));
@@ -246,7 +247,7 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
     const img = pics[0];
     if (!img) {
       setBad(true);
-      setStatus("Vispirms vajag vismaz vienu bildi mapē public/img.");
+      setStatus("Vispirms augšupielādē bildi.");
       return;
     }
     const id = uniqueId(key === "offers" ? "piedavajums" : "uznemumiem", new Set(site[key].map((item) => item.id)));
@@ -311,9 +312,7 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
         <Link href="/">Uz vietni</Link>
         <button className="adm-save" type="button" disabled={busy} onClick={save}>{busy ? "Saglabā…" : "Saglabāt"}</button>
       </header>
-      <p className="adm-note">
-        Izmaiņas raksta failā <code>content/site.json</code>. Bildes ir mapē <code>public/img</code>. Datu bāzes nav.
-      </p>
+      <p className="adm-note">Spied Saglabāt, lai izmaiņas parādās vietnē.</p>
       <p className={`adm-status${bad ? " bad" : ""}`}>{status}</p>
 
       {section === "profile" ? (
@@ -334,23 +333,24 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
             {site.categories.map((item) => {
               const used = site.works.some((workItem) => workItem.cat === item.id);
               return (
-                <div key={item.id} className="adm-grid">
-                  <Field label={`Latviski · ${item.id}`} value={item.lv} onChange={(lv) => setSite({ ...site, categories: site.categories.map((row) => row.id === item.id ? { ...row, lv } : row) })} />
-                  <Field label="English" value={item.en} onChange={(en) => setSite({ ...site, categories: site.categories.map((row) => row.id === item.id ? { ...row, en } : row) })} />
-                  <div style={{ gridColumn: "1 / -1" }}>
-                    <p style={{ margin: "4px 0" }}>Sākumlapas kartītes bilde. Ja nav izvēlēta, rāda pirmo darbu šajā kategorijā.</p>
+                <div key={item.id} className="adm-block">
+                  <div className="adm-grid">
+                    <Field label="Latviski" value={item.lv} onChange={(lv) => setSite({ ...site, categories: site.categories.map((row) => row.id === item.id ? { ...row, lv } : row) })} />
+                    <Field label="English" value={item.en} onChange={(en) => setSite({ ...site, categories: site.categories.map((row) => row.id === item.id ? { ...row, en } : row) })} />
+                  </div>
+                  <div>
+                    <p className="adm-hint">Bilde sākumlapas kartītei. Ja tukša, rāda pirmo darbu šajā kategorijā.</p>
                     <Pictures
                       images={pics}
                       value={item.img}
                       onPick={(img) => setSite({ ...site, categories: site.categories.map((row) => row.id === item.id ? { ...row, img } : row) })}
                       onUpload={(file) => upload(file, (img) => setSite((current) => ({ ...current, categories: current.categories.map((row) => row.id === item.id ? { ...row, img } : row) })))}
                     />
-                    {item.img ? <button className="adm-ghost" type="button" onClick={() => setSite({ ...site, categories: site.categories.map((row) => row.id === item.id ? { ...row, img: "" } : row) })}>Bez savas bildes</button> : null}
                   </div>
-                  <div className="adm-row">
-                    <button className="adm-danger" type="button" disabled={used || site.categories.length < 2} onClick={() => removeCategory(item.id)}>
-                      {used ? "Vispirms pārcel darbus" : "Dzēst"}
-                    </button>
+                  <div className="adm-actions">
+                    {item.img ? <button className="adm-ghost" type="button" onClick={() => setSite({ ...site, categories: site.categories.map((row) => row.id === item.id ? { ...row, img: "" } : row) })}>Noņemt bildi</button> : null}
+                    <button className="adm-danger" type="button" disabled={used || site.categories.length < 2} onClick={() => removeCategory(item.id)}>Dzēst</button>
+                    {used ? <p className="adm-hint">Kategoriju nevar dzēst, kamēr tajā ir darbi.</p> : null}
                   </div>
                 </div>
               );
@@ -359,7 +359,7 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
               <Field label="Jauna kategorija latviski" value={catLv} onChange={setCatLv} />
               <Field label="English" value={catEn} onChange={setCatEn} />
             </div>
-            <button className="adm-ghost" type="button" onClick={addCategory}>Pievienot kategoriju</button>
+            <div className="adm-actions"><button className="adm-ghost" type="button" onClick={addCategory}>Pievienot kategoriju</button></div>
           </div>
         </div>
       ) : null}
@@ -367,11 +367,21 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
       {section === "works" ? (
         <div className="adm-wrap">
           <div className="adm-list">
-            <button className="adm-ghost" type="button" onClick={addWork}>+ Jauns darbs</button>
-            {site.works.map((item) => (
-              <button key={item.id} type="button" className={item.id === workId ? "on" : ""} onClick={() => setWorkId(item.id)}>
-                {item.title || item.id}
-              </button>
+            <button className="adm-ghost" type="button" onClick={addWork}>Jauns darbs</button>
+            <label>
+              Rādīt
+              <select value={workFilter} onChange={(event) => setWorkFilter(event.target.value)}>
+                <option value="visi">Visas kategorijas</option>
+                {site.categories.map((item) => <option key={item.id} value={item.id}>{item.lv}</option>)}
+              </select>
+            </label>
+            {site.works.filter((item) => workFilter === "visi" || item.cat === workFilter).map((item) => (
+              <div key={item.id} className={item.id === workId ? "adm-work on" : "adm-work"}>
+                <button type="button" onClick={() => setWorkId(item.id)}>{item.title || item.id}</button>
+                <select aria-label="Kategorija" value={item.cat} onChange={(event) => patchWork(item.id, { cat: event.target.value })}>
+                  {site.categories.map((category) => <option key={category.id} value={category.id}>{category.lv}</option>)}
+                </select>
+              </div>
             ))}
           </div>
           {work ? (
@@ -379,12 +389,6 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
               <div className="adm-grid">
                 <Field label="Nosaukums" value={work.title} onChange={(title) => patchWork(work.id, { title })} />
                 <Field label="Title in English" value={work.titleEn} onChange={(titleEn) => patchWork(work.id, { titleEn })} />
-                <label>
-                  Kategorija
-                  <select value={work.cat} onChange={(event) => patchWork(work.id, { cat: event.target.value })}>
-                    {site.categories.map((item) => <option key={item.id} value={item.id}>{item.lv}</option>)}
-                  </select>
-                </label>
                 <label>
                   Cena, € (tukšs — nav cenas)
                   <input
@@ -403,11 +407,9 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
               </div>
               <Field label="Apraksts" value={work.text} onChange={(text) => patchWork(work.id, { text })} area />
               <Field label="Description" value={work.textEn} onChange={(textEn) => patchWork(work.id, { textEn })} area />
-              <label className="adm-checks">
-                <span style={{ display: "flex", gap: 8, alignItems: "center", textTransform: "none", letterSpacing: 0, fontSize: 14, color: "#1c1915" }}>
-                  <input type="checkbox" checked={Boolean(work.sold)} onChange={(event) => patchWork(work.id, { sold: event.target.checked })} />
-                  Pārdots
-                </span>
+              <label className="adm-check">
+                <input type="checkbox" checked={Boolean(work.sold)} onChange={(event) => patchWork(work.id, { sold: event.target.checked })} />
+                Pārdots
               </label>
               <p style={{ margin: 0 }}>Bilde</p>
               <Pictures
@@ -434,7 +436,7 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
                   </label>
                 ))}
               </div>
-              <button className="adm-danger" type="button" onClick={() => removeWork(work.id)}>Dzēst darbu</button>
+              <div className="adm-actions"><button className="adm-danger" type="button" onClick={() => removeWork(work.id)}>Dzēst darbu</button></div>
             </div>
           ) : <p>Izvēlies darbu vai pievieno jaunu.</p>}
         </div>
@@ -443,7 +445,7 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
       {section === "shows" ? (
         <div className="adm-wrap">
           <div className="adm-list">
-            <button className="adm-ghost" type="button" onClick={addShow}>+ Jauna izstāde</button>
+            <button className="adm-ghost" type="button" onClick={addShow}>Jauna izstāde</button>
             {site.shows.map((item) => (
               <button key={item.id} type="button" className={item.id === showId ? "on" : ""} onClick={() => setShowId(item.id)}>
                 {item.current ? "● " : ""}{item.title || item.id}
@@ -463,23 +465,23 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
               </div>
               <Field label="Teksts" value={show.text} onChange={(text) => patchShow(show.id, { text })} area />
               <Field label="Text" value={show.textEn} onChange={(textEn) => patchShow(show.id, { textEn })} area />
-              <label className="adm-checks">
-                <span style={{ display: "flex", gap: 8, alignItems: "center", textTransform: "none", letterSpacing: 0, fontSize: 14, color: "#1c1915" }}>
-                  <input type="checkbox" checked={show.current} onChange={(event) => patchShow(show.id, { current: event.target.checked })} />
-                  Šobrīd skatāma
-                </span>
+              <label className="adm-check">
+                <input type="checkbox" checked={show.current} onChange={(event) => patchShow(show.id, { current: event.target.checked })} />
+                Šobrīd skatāma
               </label>
-              <p style={{ margin: 0 }}>Ja neviena izstāde nav atzīmēta, lapā paliek tikai iepriekšējās. Vietas nosaukums atver kartes saiti.</p>
-              <button
-                className="adm-danger"
-                type="button"
-                onClick={() => {
-                  setSite({ ...site, shows: site.shows.filter((item) => item.id !== show.id) });
-                  setShowId("");
-                }}
-              >
-                Dzēst izstādi
-              </button>
+              <p className="adm-hint">Ja neviena nav atzīmēta, lapā ir tikai iepriekšējās izstādes. Vietas nosaukums atver kartes saiti.</p>
+              <div className="adm-actions">
+                <button
+                  className="adm-danger"
+                  type="button"
+                  onClick={() => {
+                    setSite({ ...site, shows: site.shows.filter((item) => item.id !== show.id) });
+                    setShowId("");
+                  }}
+                >
+                  Dzēst izstādi
+                </button>
+              </div>
             </div>
           ) : <p>Izvēlies izstādi vai pievieno jaunu.</p>}
         </div>
@@ -496,17 +498,17 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
             <Field label="Lead" value={site.home.leadEn} onChange={(leadEn) => patchHome({ leadEn })} area />
           </div>
           <div className="adm-card">
-            <p style={{ margin: 0 }}>
-              Izceltie darbi. Pirmais ir lielā bilde otrajā versijā. Secība ir karuselis pirmajā versijā.
-            </p>
+            <p className="adm-hint">Izceltie darbi. Pirmais ir lielā bilde otrajā versijā. Secība ir karuselis pirmajā versijā.</p>
             <ol className="adm-hero">
               {heroWorks.map((item, index) => (
                 <li key={item.id}>
                   <img src={item.img} alt="" />
                   <span style={{ flex: 1 }}>{item.title}</span>
-                  <button className="adm-ghost" type="button" disabled={index === 0} onClick={() => moveIds("hero", item.id, -1)}>Augšup</button>
-                  <button className="adm-ghost" type="button" disabled={index === heroWorks.length - 1} onClick={() => moveIds("hero", item.id, 1)}>Lejup</button>
-                  <button className="adm-danger" type="button" onClick={() => toggleId("hero", item.id)}>Noņemt</button>
+                  <span className="adm-actions">
+                    <button className="adm-ghost" type="button" disabled={index === 0} onClick={() => moveIds("hero", item.id, -1)}>Augšup</button>
+                    <button className="adm-ghost" type="button" disabled={index === heroWorks.length - 1} onClick={() => moveIds("hero", item.id, 1)}>Lejup</button>
+                    <button className="adm-danger" type="button" onClick={() => toggleId("hero", item.id)}>Noņemt</button>
+                  </span>
                 </li>
               ))}
             </ol>
@@ -520,17 +522,17 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
             </div>
           </div>
           <div className="adm-card">
-            <p style={{ margin: 0 }}>
-              Jaunākie darbi. Šī secība ir sadaļa “Jaunākie darbi” abās versijās. Cilnes filtrē šo sarakstu.
-            </p>
+            <p className="adm-hint">Jaunākie darbi abās versijās. Cilnes filtrē šo sarakstu.</p>
             <ol className="adm-hero">
               {newestWorks.map((item, index) => (
                 <li key={item.id}>
                   <img src={item.img} alt="" />
                   <span style={{ flex: 1 }}>{item.title}</span>
-                  <button className="adm-ghost" type="button" disabled={index === 0} onClick={() => moveIds("newest", item.id, -1)}>Augšup</button>
-                  <button className="adm-ghost" type="button" disabled={index === newestWorks.length - 1} onClick={() => moveIds("newest", item.id, 1)}>Lejup</button>
-                  <button className="adm-danger" type="button" onClick={() => toggleId("newest", item.id)}>Noņemt</button>
+                  <span className="adm-actions">
+                    <button className="adm-ghost" type="button" disabled={index === 0} onClick={() => moveIds("newest", item.id, -1)}>Augšup</button>
+                    <button className="adm-ghost" type="button" disabled={index === newestWorks.length - 1} onClick={() => moveIds("newest", item.id, 1)}>Lejup</button>
+                    <button className="adm-danger" type="button" onClick={() => toggleId("newest", item.id)}>Noņemt</button>
+                  </span>
                 </li>
               ))}
             </ol>
@@ -549,7 +551,7 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
       {section === "about" ? (
         <div className="adm-wrap" style={{ gridTemplateColumns: "1fr" }}>
           <div className="adm-card">
-            <p style={{ margin: 0 }}>Portrets abās versijās, blakus tekstam “Par mani”.</p>
+            <p className="adm-hint">Portrets blakus tekstam “Par mani”.</p>
             <Pictures
               images={pics}
               value={site.home.portrait}
@@ -567,40 +569,44 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
       {section === "offers" ? (
         <div className="adm-wrap" style={{ gridTemplateColumns: "1fr" }}>
           <div className="adm-card">
-            <p style={{ margin: 0 }}>Pirmās versijas sadaļa “Piedāvājums”. Katrai rindai ir sava bilde.</p>
-            <button className="adm-ghost" type="button" onClick={() => addBlock("offers")}>+ Jauna rinda</button>
+            <p className="adm-hint">Pirmās versijas sadaļa “Piedāvājums”.</p>
+            <div className="adm-actions"><button className="adm-ghost" type="button" onClick={() => addBlock("offers")}>Jauna rinda</button></div>
             {site.offers.map((item) => (
-              <div key={item.id} className="adm-grid" style={{ borderTop: "1px solid #ddd6c8", paddingTop: 12 }}>
-                <Field label="Nosaukums" value={item.title} onChange={(title) => patchBlock("offers", item.id, { title })} />
-                <Field label="Title" value={item.titleEn} onChange={(titleEn) => patchBlock("offers", item.id, { titleEn })} />
-                <Field label="Teksts" value={item.text} onChange={(text) => patchBlock("offers", item.id, { text })} />
-                <Field label="Text" value={item.textEn} onChange={(textEn) => patchBlock("offers", item.id, { textEn })} />
-                <Field label="Saite, piemēram /galerija vai /#kontakti" value={item.href} onChange={(href) => patchBlock("offers", item.id, { href })} />
+              <div key={item.id} className="adm-block">
+                <div className="adm-grid">
+                  <Field label="Nosaukums" value={item.title} onChange={(title) => patchBlock("offers", item.id, { title })} />
+                  <Field label="Title" value={item.titleEn} onChange={(titleEn) => patchBlock("offers", item.id, { titleEn })} />
+                  <Field label="Teksts" value={item.text} onChange={(text) => patchBlock("offers", item.id, { text })} />
+                  <Field label="Text" value={item.textEn} onChange={(textEn) => patchBlock("offers", item.id, { textEn })} />
+                  <Field label="Saite" value={item.href} onChange={(href) => patchBlock("offers", item.id, { href })} />
+                </div>
                 <div style={{ gridColumn: "1 / -1" }}>
                   <Pictures images={pics} value={item.img} onPick={(img) => patchBlock("offers", item.id, { img })} onUpload={(file) => upload(file, (img) => patchBlock("offers", item.id, { img }))} />
                 </div>
-                <button className="adm-danger" type="button" onClick={() => setSite({ ...site, offers: site.offers.filter((row) => row.id !== item.id) })}>Dzēst rindu</button>
+                <div className="adm-actions"><button className="adm-danger" type="button" onClick={() => setSite({ ...site, offers: site.offers.filter((row) => row.id !== item.id) })}>Dzēst rindu</button></div>
               </div>
             ))}
           </div>
           <div className="adm-card">
-            <p style={{ margin: 0 }}>Otrās versijas sadaļa “Uzņēmumiem”. Katrai kartītei ir sava bilde.</p>
-            <button className="adm-ghost" type="button" onClick={() => addBlock("business")}>+ Jauna kartīte</button>
+            <p className="adm-hint">Otrās versijas sadaļa “Uzņēmumiem”.</p>
+            <div className="adm-actions"><button className="adm-ghost" type="button" onClick={() => addBlock("business")}>Jauna kartīte</button></div>
             {site.business.map((item) => (
-              <div key={item.id} className="adm-grid" style={{ borderTop: "1px solid #ddd6c8", paddingTop: 12 }}>
-                <Field label="Nosaukums" value={item.title} onChange={(title) => patchBlock("business", item.id, { title })} />
-                <Field label="Title" value={item.titleEn} onChange={(titleEn) => patchBlock("business", item.id, { titleEn })} />
-                <Field label="Teksts" value={item.text} onChange={(text) => patchBlock("business", item.id, { text })} />
-                <Field label="Text" value={item.textEn} onChange={(textEn) => patchBlock("business", item.id, { textEn })} />
+              <div key={item.id} className="adm-block">
+                <div className="adm-grid">
+                  <Field label="Nosaukums" value={item.title} onChange={(title) => patchBlock("business", item.id, { title })} />
+                  <Field label="Title" value={item.titleEn} onChange={(titleEn) => patchBlock("business", item.id, { titleEn })} />
+                  <Field label="Teksts" value={item.text} onChange={(text) => patchBlock("business", item.id, { text })} />
+                  <Field label="Text" value={item.textEn} onChange={(textEn) => patchBlock("business", item.id, { textEn })} />
+                </div>
                 <div style={{ gridColumn: "1 / -1" }}>
                   <Pictures images={pics} value={item.img} onPick={(img) => patchBlock("business", item.id, { img })} onUpload={(file) => upload(file, (img) => patchBlock("business", item.id, { img }))} />
                 </div>
-                <button className="adm-danger" type="button" onClick={() => setSite({ ...site, business: site.business.filter((row) => row.id !== item.id) })}>Dzēst kartīti</button>
+                <div className="adm-actions"><button className="adm-danger" type="button" onClick={() => setSite({ ...site, business: site.business.filter((row) => row.id !== item.id) })}>Dzēst kartīti</button></div>
               </div>
             ))}
           </div>
           <div className="adm-card">
-            <p style={{ margin: 0 }}>Individuālā pasūtījuma teksts otrajā versijā.</p>
+            <p className="adm-hint">Individuālā pasūtījuma teksts otrajā versijā.</p>
             <div className="adm-grid">
               <Field label="Virsraksts" value={site.home.commissionTitle} onChange={(commissionTitle) => patchHome({ commissionTitle })} />
               <Field label="Heading" value={site.home.commissionTitleEn} onChange={(commissionTitleEn) => patchHome({ commissionTitleEn })} />
