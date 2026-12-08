@@ -115,6 +115,11 @@ export function thumbImage(src: string): string {
   return name ? `/img/sm/${name}` : src;
 }
 
+export function midImage(src: string): string {
+  const name = imageName(src);
+  return name ? `/img/mid/${name}` : src;
+}
+
 export function fullImage(src: string): string {
   const name = imageName(src);
   return name ? `/img/full/${name}` : src;

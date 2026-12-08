@@ -22,9 +22,11 @@ export async function POST(request: Request) {
     const versions = await paintingVersions(bytes);
     const saved = saveImage(name.replace(/\.\w+$/, ".jpg"), versions.thumb, "sm");
     const filename = path.basename(saved);
-    const fullDir = path.join(process.cwd(), "public", "img", "full");
-    fs.mkdirSync(fullDir, { recursive: true });
-    fs.writeFileSync(path.join(fullDir, filename), versions.full);
+    const root = path.join(process.cwd(), "public", "img");
+    fs.mkdirSync(path.join(root, "mid"), { recursive: true });
+    fs.mkdirSync(path.join(root, "full"), { recursive: true });
+    fs.writeFileSync(path.join(root, "mid", filename), versions.mid);
+    fs.writeFileSync(path.join(root, "full", filename), versions.full);
     return NextResponse.json({ ok: true, path: saved, ar: versions.ar });
   } catch {
     return NextResponse.json({ ok: false }, { status: 400 });

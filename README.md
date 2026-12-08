@@ -19,7 +19,7 @@ Two designs share the paintings. `/` is version 1, the dark walk. `/v2` is versi
 
 Paintings, exhibitions, categories, the home highlight order, the newest-works row, the about portrait, the offer and business photos, and the artist’s name and contacts live in `content/site.json`. Images live in `public/img`. `/admin` keeps a draft in `content/draft.json` and writes `content/site.json` only when she publishes. There is no database.
 
-Each painting has three files. `public/img` keeps the clean original, which exhibitions use. `public/img/sm` is a smaller JPEG for grids, cards, and the basket. `public/img/full` is the large preview, with the wide white logo tiled across it at 10% opacity. A new upload from `/admin` writes those two copies, except an exhibition photo, which is stored as-is. `node --experimental-strip-types scripts/prepare-paintings.ts` rebuilds the copies for the paintings already in `content/site.json`.
+Each painting has four files. `public/img` keeps the clean original, which exhibitions use. `public/img/sm` is a smaller JPEG for grids, cards, and the basket. `public/img/mid` is a sharper unwatermarked JPEG for the home heroes. `public/img/full` is the large preview, with the wide white logo tiled across it at 10% opacity. A new upload from `/admin` writes those copies, except an exhibition photo, which is stored as-is. `node --experimental-strip-types scripts/prepare-paintings.ts` rebuilds the copies for the paintings already in `content/site.json`.
 
 Add `?preview=1` to show the colour swatches. `?theme=green` (or any of the nine theme names) sets the colour for that visit.
 

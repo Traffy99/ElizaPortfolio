@@ -29,7 +29,7 @@ async function watermarkTile(imageWidth: number, imageHeight: number): Promise<B
     .toBuffer();
 }
 
-export async function paintingVersions(bytes: Buffer): Promise<{ thumb: Buffer; full: Buffer; ar: number }> {
+export async function paintingVersions(bytes: Buffer): Promise<{ thumb: Buffer; mid: Buffer; full: Buffer; ar: number }> {
   const meta = await sharp(bytes, { failOn: "none" }).rotate().metadata();
   const width = meta.width || 1;
   const height = meta.height || 1;
@@ -39,13 +39,18 @@ export async function paintingVersions(bytes: Buffer): Promise<{ thumb: Buffer; 
     .resize({ width: 640, height: 640, fit: "inside", withoutEnlargement: true })
     .jpeg({ quality: 68, mozjpeg: true })
     .toBuffer();
+  const mid = await sharp(bytes, { failOn: "none" })
+    .rotate()
+    .resize({ width: 1280, height: 1280, fit: "inside", withoutEnlargement: true })
+    .jpeg({ quality: 78, mozjpeg: true })
+    .toBuffer();
   const fitted = sharp(bytes, { failOn: "none" }).rotate().resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true });
   const fittedMeta = await fitted.clone().metadata();
   const full = await fitted
     .composite([{ input: await watermarkTile(fittedMeta.width || 1, fittedMeta.height || 1), tile: true, blend: "over" }])
     .jpeg({ quality: 82, mozjpeg: true })
     .toBuffer();
-  return { thumb, full, ar };
+  return { thumb, mid, full, ar };
 }
 
 export async function writePaintingVersions(source: string): Promise<void> {
@@ -54,8 +59,10 @@ export async function writePaintingVersions(source: string): Promise<void> {
   const versions = await paintingVersions(bytes);
   const root = path.join(process.cwd(), "public", "img");
   fs.mkdirSync(path.join(root, "sm"), { recursive: true });
+  fs.mkdirSync(path.join(root, "mid"), { recursive: true });
   fs.mkdirSync(path.join(root, "full"), { recursive: true });
   const jpg = name.replace(/\.\w+$/, ".jpg");
   fs.writeFileSync(path.join(root, "sm", jpg), versions.thumb);
+  fs.writeFileSync(path.join(root, "mid", jpg), versions.mid);
   fs.writeFileSync(path.join(root, "full", jpg), versions.full);
 }

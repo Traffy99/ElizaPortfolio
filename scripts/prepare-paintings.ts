@@ -11,7 +11,8 @@ for (const src of files) {
   await writePaintingVersions(file);
   const name = path.basename(file).replace(/\.\w+$/, ".jpg");
   const thumb = fs.statSync(path.join("public/img/sm", name)).size;
+  const mid = fs.statSync(path.join("public/img/mid", name)).size;
   const full = fs.statSync(path.join("public/img/full", name)).size;
   const original = fs.statSync(file).size;
-  console.log(`orig ${original} thumb ${thumb} full ${full}`);
+  console.log(`orig ${original} thumb ${thumb} mid ${mid} full ${full}`);
 }

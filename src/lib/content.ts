@@ -7,7 +7,7 @@ const file = path.join(process.cwd(), "content", "site.json");
 const draftFile = path.join(process.cwd(), "content", "draft.json");
 const imageDir = path.join(process.cwd(), "public", "img");
 const idRe = /^[a-z0-9-]{1,48}$/;
-const imgRe = /^\/img\/(?:sm\/|full\/)?[a-zA-Z0-9._-]+$/;
+const imgRe = /^\/img\/(?:sm\/|mid\/|full\/)?[a-zA-Z0-9._-]+$/;
 
 let cache: { mtime: number; site: Site } | null = null;
 
@@ -301,7 +301,7 @@ export function saveImage(name: string, bytes: Buffer, folder?: "sm"): string {
   let filename = `${stem}${ext}`;
   fs.mkdirSync(dir, { recursive: true });
   let n = 2;
-  while (fs.existsSync(path.join(dir, filename)) || fs.existsSync(path.join(imageDir, "full", filename)) || fs.existsSync(path.join(imageDir, "sm", filename))) {
+  while (fs.existsSync(path.join(dir, filename)) || fs.existsSync(path.join(imageDir, "full", filename)) || fs.existsSync(path.join(imageDir, "mid", filename)) || fs.existsSync(path.join(imageDir, "sm", filename))) {
     filename = `${stem}-${n}${ext}`;
     n += 1;
   }

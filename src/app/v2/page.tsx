@@ -3,7 +3,7 @@ import { PlaceLink } from "@/components/place-link";
 import { ArrowIcon } from "@/components/v2/frame";
 import { WorkRail } from "@/components/v2/rail";
 import { readSite } from "@/lib/content";
-import { canBuy, categoryName, currentShow, formatPrice, fullImage, isShown, pastShows, pick, thumbImage, workTitle } from "@/lib/site";
+import { canBuy, categoryName, currentShow, formatPrice, isShown, midImage, pastShows, pick, thumbImage, workTitle } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { v2copy } from "@/lib/v2-copy";
@@ -24,7 +24,7 @@ export default async function V2Page() {
       <section className="container bento" aria-label={lang === "lv" ? "Ievads" : "Introduction"}>
         {featured ? (
           <Link href={`/v2/darbi/${featured.id}`} className="hero-art zoom">
-            <img src={fullImage(featured.img)} alt={workTitle(featured, lang)} />
+            <img src={midImage(featured.img)} alt={workTitle(featured, lang)} />
             <span className="bar">
               <span className="pill pill--bg"><b>{workTitle(featured, lang)}</b>{canBuy(featured) ? <>&nbsp;· {formatPrice(featured.price)}</> : null}</span>
               <span className="pill pill--btn">{v.seeWork} →</span>
