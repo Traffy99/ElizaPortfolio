@@ -302,8 +302,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- big contact CTA ---------- */
 .contact{padding-top:280px}
 .mega{display:inline-flex;align-items:center;gap:32px;font-size:var(--fs-mega);line-height:1;font-weight:700;letter-spacing:-0.05em;background:none;border:0;padding:0;color:inherit;cursor:pointer;text-align:left}
-.remove-btn{flex:0 0 auto;background:none;border:0;padding:0;color:var(--muted);font:inherit;font-size:var(--fs-small);text-decoration:underline;text-underline-offset:4px;cursor:pointer;white-space:nowrap}
-.remove-btn:hover{color:var(--fg)}
+.remove-btn{flex:0 0 auto;background:transparent;border:1px solid var(--line);padding:10px 14px;color:var(--muted);font:inherit;font-size:var(--fs-small);cursor:pointer;white-space:nowrap}
+.remove-btn:hover{color:var(--fg);border-color:var(--fg)}
 .contact-page{padding-top:48px;padding-bottom:80px}
 .contact-page h1{font-size:var(--fs-h1);margin:0 0 12px}
 .mail-form{display:flex;flex-direction:column;gap:14px;max-width:520px;margin-top:28px}
