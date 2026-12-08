@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ContactForm } from "@/components/contact-form";
+import { ContactBlock } from "@/components/contact-block";
 import { Hero } from "@/components/hero";
 import { Offers } from "@/components/offers";
 import { WorkGrid } from "@/components/work-grid";
@@ -47,10 +47,8 @@ export default async function HomePage() {
           <a href="#par-mani" className="link-u">{t.readMore}</a>
         </div>
       </section>
-      <section id="kontakti" className="container contact reveal">
-        <h2 className="mega">{t.writeMe}</h2>
-        <p className="muted">{t.contactLine}</p>
-        <ContactForm lang={lang} />
+      <section id="kontakti" className="container section reveal">
+        <ContactBlock lang={lang} />
       </section>
     </>
   );
