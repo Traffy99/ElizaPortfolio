@@ -33,7 +33,7 @@ export type Show = {
   textEn: string;
   dates: string;
   year: string;
-  img: string;
+  map: string;
   current: boolean;
 };
 
@@ -111,7 +111,12 @@ export function categoryName(categories: Category[], id: string, lang: "lv" | "e
 }
 
 export function currentShow(site: Site): Show | undefined {
-  return site.shows.find((show) => show.current) ?? site.shows[0];
+  return site.shows.find((show) => show.current);
+}
+
+export function pastShows(site: Site): Show[] {
+  const now = currentShow(site);
+  return site.shows.filter((show) => show.id !== now?.id);
 }
 
 export function similarWorks(site: Site, work: Work): Work[] {

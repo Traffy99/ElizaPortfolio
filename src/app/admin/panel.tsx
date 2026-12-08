@@ -195,12 +195,6 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
   }
 
   function addShow() {
-    const img = pics[0];
-    if (!img) {
-      setBad(true);
-      setStatus("Vispirms vajag vismaz vienu bildi mapē public/img.");
-      return;
-    }
     const id = uniqueId("izstade", new Set(site.shows.map((item) => item.id)));
     const next: Show = {
       id,
@@ -212,8 +206,8 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
       textEn: "",
       dates: "",
       year: "",
-      img,
-      current: site.shows.length === 0,
+      map: "",
+      current: false,
     };
     setSite({ ...site, shows: [...site.shows, next] });
     setShowId(id);
@@ -463,6 +457,7 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
                 <Field label="Title in English" value={show.titleEn} onChange={(titleEn) => patchShow(show.id, { titleEn })} />
                 <Field label="Vieta" value={show.place} onChange={(place) => patchShow(show.id, { place })} />
                 <Field label="Place" value={show.placeEn} onChange={(placeEn) => patchShow(show.id, { placeEn })} />
+                <Field label="Kartes saite" value={show.map} onChange={(map) => patchShow(show.id, { map })} />
                 <Field label="Datumi" value={show.dates} onChange={(dates) => patchShow(show.id, { dates })} />
                 <Field label="Gads" value={show.year} onChange={(year) => patchShow(show.id, { year })} />
               </div>
@@ -474,12 +469,7 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
                   Šobrīd skatāma
                 </span>
               </label>
-              <Pictures
-                images={pics}
-                value={show.img}
-                onPick={(img) => patchShow(show.id, { img })}
-                onUpload={(file) => upload(file, (img) => patchShow(show.id, { img }))}
-              />
+              <p style={{ margin: 0 }}>Ja neviena izstāde nav atzīmēta, lapā paliek tikai iepriekšējās. Vietas nosaukums atver kartes saiti.</p>
               <button
                 className="adm-danger"
                 type="button"

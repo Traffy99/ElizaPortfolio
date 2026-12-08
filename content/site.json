@@ -364,8 +364,8 @@
       "textEn": "[Gallery, city · from — until. A few sentences about the exhibition.]",
       "dates": "[no — līdz]",
       "year": "[2026]",
-      "img": "/img/lowtide.jpg",
-      "current": true
+      "current": true,
+      "map": ""
     },
     {
       "id": "y2025a",
@@ -377,8 +377,8 @@
       "textEn": "",
       "dates": "[2025]",
       "year": "[2025]",
-      "img": "/img/stag.jpg",
-      "current": false
+      "current": false,
+      "map": ""
     },
     {
       "id": "y2025b",
@@ -390,8 +390,8 @@
       "textEn": "",
       "dates": "[2025]",
       "year": "[2025]",
-      "img": "/img/pelicans.jpg",
-      "current": false
+      "current": false,
+      "map": ""
     },
     {
       "id": "y2024a",
@@ -403,8 +403,8 @@
       "textEn": "",
       "dates": "[2024]",
       "year": "[2024]",
-      "img": "/img/deer.jpg",
-      "current": false
+      "current": false,
+      "map": ""
     },
     {
       "id": "y2024b",
@@ -416,8 +416,8 @@
       "textEn": "",
       "dates": "[2024]",
       "year": "[2024]",
-      "img": "/img/owl.jpg",
-      "current": false
+      "current": false,
+      "map": ""
     },
     {
       "id": "y2023",
@@ -429,8 +429,8 @@
       "textEn": "",
       "dates": "[2023]",
       "year": "[2023]",
-      "img": "/img/chamois.jpg",
-      "current": false
+      "current": false,
+      "map": ""
     },
     {
       "id": "y2022",
@@ -442,8 +442,8 @@
       "textEn": "",
       "dates": "[2022]",
       "year": "[2022]",
-      "img": "/img/flamingo.jpg",
-      "current": false
+      "current": false,
+      "map": ""
     }
   ],
   "hero": [

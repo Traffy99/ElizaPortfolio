@@ -42,12 +42,23 @@ function workOf(value: unknown, categories: Set<string>): Work | null {
   };
 }
 
+function mapLink(value: unknown): string {
+  const href = text(value, 500);
+  if (!href) return "";
+  try {
+    const url = new URL(href);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return "";
+    return url.toString();
+  } catch {
+    return "";
+  }
+}
+
 function showOf(value: unknown): Show | null {
   if (!value || typeof value !== "object") return null;
   const raw = value as Record<string, unknown>;
   const id = text(raw.id, 48);
-  const img = text(raw.img, 180);
-  if (!idRe.test(id) || !imgRe.test(img)) return null;
+  if (!idRe.test(id)) return null;
   return {
     id,
     title: text(raw.title, 160),
@@ -58,7 +69,7 @@ function showOf(value: unknown): Show | null {
     textEn: text(raw.textEn, 2000),
     dates: text(raw.dates, 80),
     year: text(raw.year, 40),
-    img,
+    map: mapLink(raw.map),
     current: raw.current === true,
   };
 }

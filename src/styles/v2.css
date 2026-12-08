@@ -377,9 +377,7 @@ html[data-theme="steel"] .v2-root{
 .v2-root .work-stage img{max-height:70vh}
 }
 .v2-root .current{display:flex;flex-wrap:wrap;gap:var(--gap)}
-.v2-root .current .ph{flex:3 1 600px;min-width:0;height:560px;border-radius:var(--r-lg);overflow:hidden}
-.v2-root .current .ph img{width:100%;height:100%;object-fit:cover}
-.v2-root .current .info{flex:2 1 400px;min-width:0;padding:var(--pad-card);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.v2-root .current .info{flex:1 1 480px;max-width:720px;min-width:0;padding:var(--pad-card);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .v2-root .current .info .tag{padding:8px 14px;font-size:var(--fs-meta)}
 .v2-root .current .info h2{margin:0;font-size:var(--fs-h2-sm);line-height:1.08;font-weight:700;letter-spacing:var(--ls-tight)}
 .v2-root .current .info p{margin:16px 0 0;font-size:16px;line-height:1.6;opacity:.85}
@@ -393,8 +391,7 @@ html[data-theme="steel"] .v2-root{
 .v2-root .past-card .txt{padding:22px 26px 26px;display:flex;flex-direction:column;gap:8px}
 .v2-root .past-card b{font-size:19px}
 .v2-root .past-card .place{font-size:var(--fs-small);color:var(--muted)}
-@media (max-width:900px){.v2-root .current .ph{height:380px}
-}
+.v2-root .place-link{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .v2-root .theme-switch{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);color:#fff;font-size:12px}
 .v2-root .theme-switch span{padding:0 4px 0 6px;opacity:.8}
 .v2-root .swatch{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);padding:0;position:relative;overflow:hidden}

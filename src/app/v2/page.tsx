@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { PlaceLink } from "@/components/place-link";
 import { ArrowIcon } from "@/components/v2/frame";
 import { WorkRail } from "@/components/v2/rail";
 import { readSite } from "@/lib/content";
-import { categoryName, currentShow, formatPrice, pick, workTitle } from "@/lib/site";
+import { categoryName, currentShow, formatPrice, pastShows, pick, workTitle } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { v2copy } from "@/lib/v2-copy";
@@ -14,7 +15,7 @@ export default async function V2Page() {
   const v = v2copy[lang];
   const featured = site.works.find((work) => work.id === site.hero[0]) ?? site.works[0];
   const showing = currentShow(site);
-  const past = site.shows.filter((show) => show.id !== showing?.id);
+  const past = pastShows(site);
 
   return (
     <>
@@ -40,14 +41,13 @@ export default async function V2Page() {
               <span><b>{v.commission}</b><span className="sub">{v.commissionSub}</span></span>
             </a>
             {showing ? (
-              <Link href="/v2/izstades" className="mini mini--show lift zoom">
-                <span className="ph"><img src={showing.img} alt="" /></span>
+              <div className="mini mini--show lift">
                 <span className="txt">
                   <span className="tag">{t.now}</span>
-                  <b>{lang === "en" ? showing.titleEn : showing.title}</b>
-                  <span className="muted" style={{ fontSize: "var(--fs-small)" }}>{lang === "en" ? showing.placeEn : showing.place} · {showing.dates}</span>
+                  <b><Link href="/v2/izstades">{lang === "en" ? showing.titleEn : showing.title}</Link></b>
+                  <span className="muted" style={{ fontSize: "var(--fs-small)" }}><PlaceLink show={showing} lang={lang} /> · {showing.dates}</span>
                 </span>
-              </Link>
+              </div>
             ) : null}
           </div>
         </div>
@@ -114,9 +114,9 @@ export default async function V2Page() {
       <section id="izstades" className="container block">
         <div className="head-row"><h2 className="h2">{t.shows}</h2><Link href="/v2/izstades" className="more-link">{t.allShows} →</Link></div>
         <div className="shows">
-          {showing ? <div className="show is-now lift"><span className="when">{t.now}</span><span><b>{lang === "en" ? showing.titleEn : showing.title}</b><span className="place">{lang === "en" ? showing.placeEn : showing.place}</span></span></div> : null}
+          {showing ? <div className="show is-now lift"><span className="when">{t.now}</span><span><b>{lang === "en" ? showing.titleEn : showing.title}</b><span className="place"><PlaceLink show={showing} lang={lang} /></span></span></div> : null}
           {past.map((show) => (
-            <div className="show lift" key={show.id}><span className="when">{show.year}</span><span><b>{lang === "en" ? show.titleEn : show.title}</b><span className="place">{lang === "en" ? show.placeEn : show.place}</span></span></div>
+            <div className="show lift" key={show.id}><span className="when">{show.year}</span><span><b>{lang === "en" ? show.titleEn : show.title}</b><span className="place"><PlaceLink show={show} lang={lang} /></span></span></div>
           ))}
         </div>
       </section>
