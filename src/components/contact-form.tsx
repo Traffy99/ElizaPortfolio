@@ -21,6 +21,7 @@ export function ContactForm({ lang }: { lang: Lang }) {
         name: String(data.get("name") || ""),
         email: String(data.get("email") || ""),
         message: String(data.get("message") || ""),
+        company: String(data.get("company") || ""),
       }),
     });
     const body = (await res.json().catch(() => null)) as { ok?: boolean; code?: string } | null;

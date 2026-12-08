@@ -1,18 +1,19 @@
 import { NextResponse } from "next/server";
 import { draftIsPublished, listImages, publishSite, readDraft, writeDraft } from "@/lib/content";
+import { requireEditor } from "@/lib/editor-auth";
 
-function allowed(request: Request): boolean {
-  const site = request.headers.get("sec-fetch-site");
-  return !site || site === "same-origin" || site === "none";
-}
+const privateJson = { "cache-control": "private, no-store" };
 
-export async function GET() {
+export async function GET(request: Request) {
+  const editor = await requireEditor(request);
+  if (editor instanceof Response) return editor;
   const site = readDraft();
-  return NextResponse.json({ site, images: listImages(), published: draftIsPublished(site) });
+  return NextResponse.json({ site, images: listImages(), published: draftIsPublished(site) }, { headers: privateJson });
 }
 
 export async function POST(request: Request) {
-  if (!allowed(request)) return NextResponse.json({ ok: false }, { status: 403 });
+  const editor = await requireEditor(request);
+  if (editor instanceof Response) return editor;
   let body: unknown;
   try {
     body = await request.json();
@@ -25,10 +26,10 @@ export async function POST(request: Request) {
   try {
     if (action === "publish") {
       const site = publishSite(payload.site);
-      return NextResponse.json({ ok: true, site, published: true });
+      return NextResponse.json({ ok: true, site, published: true }, { headers: privateJson });
     }
     const saved = writeDraft(payload.site);
-    return NextResponse.json({ ok: true, site: saved.site, published: saved.published });
+    return NextResponse.json({ ok: true, site: saved.site, published: saved.published }, { headers: privateJson });
   } catch {
     return NextResponse.json({ ok: false }, { status: 400 });
   }

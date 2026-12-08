@@ -1,18 +1,55 @@
 import { NextResponse } from "next/server";
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const hour = 60 * 60 * 1000;
+const perAddress = 3;
+const perSite = 20;
+const byAddress = new Map<string, number[]>();
+const siteHits: number[] = [];
+
+function recent(times: number[], now: number) {
+  return times.filter((time) => now - time < hour);
+}
+
+function limited(address: string) {
+  const now = Date.now();
+  const own = recent(byAddress.get(address) ?? [], now);
+  const all = recent(siteHits, now);
+  siteHits.length = 0;
+  siteHits.push(...all);
+  if (own.length >= perAddress || all.length >= perSite) {
+    byAddress.set(address, own);
+    return true;
+  }
+  own.push(now);
+  siteHits.push(now);
+  byAddress.set(address, own);
+  return false;
+}
+
+function caller(request: Request) {
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return forwarded || "unknown";
+}
 
 export async function POST(request: Request) {
   const site = request.headers.get("sec-fetch-site");
-  if (site && site !== "same-origin" && site !== "none") {
+  const origin = request.headers.get("origin");
+  if (site ? site !== "same-origin" && site !== "none" : !origin || origin === "null") {
     return NextResponse.json({ ok: false, code: "forbidden" }, { status: 403 });
   }
 
-  let body: { name?: unknown; email?: unknown; message?: unknown };
+  let body: { name?: unknown; email?: unknown; message?: unknown; company?: unknown };
   try {
     body = await request.json();
   } catch {
     return NextResponse.json({ ok: false, code: "invalid" }, { status: 400 });
+  }
+  if (typeof body.company === "string" && body.company.trim()) {
+    return NextResponse.json({ ok: true });
+  }
+  if (limited(caller(request))) {
+    return NextResponse.json({ ok: false, code: "limited" }, { status: 429 });
   }
 
   const name = typeof body.name === "string" ? body.name.trim() : "";

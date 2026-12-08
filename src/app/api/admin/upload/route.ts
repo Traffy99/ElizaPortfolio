@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server";
 import { saveImage } from "@/lib/content";
+import { requireEditor } from "@/lib/editor-auth";
 
 export async function POST(request: Request) {
-  const site = request.headers.get("sec-fetch-site");
-  if (site && site !== "same-origin" && site !== "none") {
-    return NextResponse.json({ ok: false }, { status: 403 });
-  }
+  const editor = await requireEditor(request);
+  if (editor instanceof Response) return editor;
   const form = await request.formData();
   const file = form.get("file");
   if (!(file instanceof File)) return NextResponse.json({ ok: false }, { status: 400 });
