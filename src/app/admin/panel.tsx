@@ -350,6 +350,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
       dates: "",
       year: "",
       map: "",
+      img: placeholder,
       current: false,
     };
     setSite({ ...site, shows: [next, ...site.shows] });
@@ -705,6 +706,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
                 <Field label="Datumi" value={show.dates} onChange={(dates) => patchShow(show.id, { dates })} />
                 <Field label="Gads" value={show.year} onChange={(year) => patchShow(show.id, { year })} />
               </div>
+              <Pictures images={pics} value={show.img} onPick={(img) => patchShow(show.id, { img })} onUpload={(file) => upload(file, (img) => patchShow(show.id, { img }))} />
               <Field label="Teksts" value={show.text} onChange={(text) => patchShow(show.id, { text })} area />
               <Field label="Text" value={show.textEn} onChange={(textEn) => patchShow(show.id, { textEn })} area />
               <label className="adm-check">

@@ -36,6 +36,7 @@ export type Show = {
   dates: string;
   year: string;
   map: string;
+  img: string;
   current: boolean;
 };
 

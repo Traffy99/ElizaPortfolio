@@ -30,6 +30,7 @@ export default async function HomePage() {
         <div className="timeline">
           {showing ? (
             <div className="tl-item is-now reveal">
+              <img className="tl-img" src={showing.img} alt="" />
               <span className="tl-dot" />
               <span className="tl-when">{t.now}</span>
               <span className="tl-title">{lang === "en" ? showing.titleEn : showing.title}</span>
@@ -38,6 +39,7 @@ export default async function HomePage() {
           ) : null}
           {past.map((show) => (
             <div className="tl-item reveal" key={show.id}>
+              <img className="tl-img" src={show.img} alt="" />
               <span className="tl-dot" />
               {show.year ? <span className="tl-when">{show.year}</span> : null}
               <span className="tl-title">{lang === "en" ? show.titleEn : show.title}</span>

@@ -20,6 +20,7 @@ export default async function ShowsPage() {
       </section>
       {showing ? (
         <section className="container current">
+          <img className="current-photo reveal" src={showing.img} alt="" />
           <div className="current-info reveal">
             <p className="now">{t.onView}</p>
             {pick(showing.title, showing.titleEn, lang) ? <h2>{pick(showing.title, showing.titleEn, lang)}</h2> : null}

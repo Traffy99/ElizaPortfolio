@@ -23,6 +23,7 @@ export default async function Page() {
         <h1 className="h-page" style={{ marginBottom: 32 }}>{t.shows}</h1>
         {showing ? (
           <div className="current">
+            <img className="ph" src={showing.img} alt="" />
             <div className="info card-alt">
               <span className="tag">{v.onView}</span>
               <div>{pick(showing.title, showing.titleEn, lang) ? <h2>{pick(showing.title, showing.titleEn, lang)}</h2> : null}{pick(showing.text, showing.textEn, lang) ? <p>{pick(showing.text, showing.textEn, lang)}</p> : null}</div>
@@ -39,6 +40,7 @@ export default async function Page() {
         <div className="past-grid">
           {past.map((item) => (
             <div className="past-card lift" key={item.id}>
+              <span className="ph"><img src={item.img} alt="" /></span>
               <div className="txt">{item.year ? <span className="tag tag--outline">{item.year}</span> : null}{pick(item.title, item.titleEn, lang) ? <b>{pick(item.title, item.titleEn, lang)}</b> : null}{pick(item.place, item.placeEn, lang) ? <span className="place"><PlaceLink show={item} lang={lang} /></span> : null}</div>
             </div>
           ))}

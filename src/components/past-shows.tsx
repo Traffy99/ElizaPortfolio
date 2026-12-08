@@ -15,6 +15,7 @@ export function PastShows({ lang }: { lang: Lang }) {
         <h2 className="label" style={{ marginBottom: 40 }}>{t.past}</h2>
         {rows.map((row) => (
           <div className="past-row" key={row.id}>
+            <img src={row.img} alt="" />
             {row.year ? <span className="year">{row.year}</span> : null}
             {pick(row.title, row.titleEn, lang) ? <b>{pick(row.title, row.titleEn, lang)}</b> : null}
             {pick(row.place, row.placeEn, lang) ? <span className="place"><PlaceLink show={row} lang={lang} /></span> : null}

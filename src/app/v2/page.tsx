@@ -42,6 +42,7 @@ export default async function V2Page() {
             </Link>
             {showing ? (
               <div className="mini mini--show lift">
+                <span className="ph"><img src={showing.img} alt="" /></span>
                 <span className="txt">
                   <span className="tag">{t.now}</span>
                   <b><Link href="/v2/izstades">{lang === "en" ? showing.titleEn : showing.title}</Link></b>
@@ -103,9 +104,9 @@ export default async function V2Page() {
       <section id="izstades" className="container block">
         <div className="head-row"><h2 className="h2">{t.shows}</h2><Link href="/v2/izstades" className="more-link">{t.allShows} →</Link></div>
         <div className="shows">
-          {showing ? <div className="show is-now lift"><span className="when">{t.now}</span><span><b>{lang === "en" ? showing.titleEn : showing.title}</b><span className="place"><PlaceLink show={showing} lang={lang} /></span></span></div> : null}
+          {showing ? <div className="show is-now lift"><img src={showing.img} alt="" /><span className="when">{t.now}</span><span><b>{lang === "en" ? showing.titleEn : showing.title}</b><span className="place"><PlaceLink show={showing} lang={lang} /></span></span></div> : null}
           {past.map((show) => (
-            <div className="show lift" key={show.id}>{show.year ? <span className="when">{show.year}</span> : null}<span>{pick(show.title, show.titleEn, lang) ? <b>{pick(show.title, show.titleEn, lang)}</b> : null}{pick(show.place, show.placeEn, lang) ? <span className="place"><PlaceLink show={show} lang={lang} /></span> : null}</span></div>
+            <div className="show lift" key={show.id}><img src={show.img} alt="" />{show.year ? <span className="when">{show.year}</span> : null}<span>{pick(show.title, show.titleEn, lang) ? <b>{pick(show.title, show.titleEn, lang)}</b> : null}{pick(show.place, show.placeEn, lang) ? <span className="place"><PlaceLink show={show} lang={lang} /></span> : null}</span></div>
           ))}
         </div>
       </section>

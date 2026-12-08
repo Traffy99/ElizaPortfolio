@@ -75,6 +75,7 @@ function showOf(value: unknown): Show | null {
     dates: text(raw.dates, 80),
     year: text(raw.year, 40),
     map: mapLink(raw.map),
+    img: imgRe.test(text(raw.img, 180)) ? text(raw.img, 180) : "/img/placeholder.png",
     current: raw.current === true,
   };
 }

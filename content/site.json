@@ -365,7 +365,8 @@
       "dates": "[no — līdz]",
       "year": "[2026]",
       "current": true,
-      "map": ""
+      "map": "",
+      "img": "/img/placeholder.png"
     },
     {
       "id": "y2025a",
@@ -378,7 +379,8 @@
       "dates": "[2025]",
       "year": "[2025]",
       "current": false,
-      "map": ""
+      "map": "",
+      "img": "/img/placeholder.png"
     },
     {
       "id": "y2025b",
@@ -391,7 +393,8 @@
       "dates": "[2025]",
       "year": "[2025]",
       "current": false,
-      "map": ""
+      "map": "",
+      "img": "/img/placeholder.png"
     },
     {
       "id": "y2024a",
@@ -404,7 +407,8 @@
       "dates": "[2024]",
       "year": "[2024]",
       "current": false,
-      "map": ""
+      "map": "",
+      "img": "/img/placeholder.png"
     },
     {
       "id": "y2024b",
@@ -417,7 +421,8 @@
       "dates": "[2024]",
       "year": "[2024]",
       "current": false,
-      "map": ""
+      "map": "",
+      "img": "/img/placeholder.png"
     },
     {
       "id": "y2023",
@@ -430,7 +435,8 @@
       "dates": "[2023]",
       "year": "[2023]",
       "current": false,
-      "map": ""
+      "map": "",
+      "img": "/img/placeholder.png"
     },
     {
       "id": "y2022",
@@ -443,7 +449,8 @@
       "dates": "[2022]",
       "year": "[2022]",
       "current": false,
-      "map": ""
+      "map": "",
+      "img": "/img/placeholder.png"
     }
   ],
   "hero": [
