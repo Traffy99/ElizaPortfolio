@@ -4,36 +4,29 @@ import path from "path";
 
 const logoPath = path.join(process.cwd(), "public", "logo", "primary.png");
 
-let tilePromise: Promise<Buffer> | null = null;
-
-async function watermarkTile(): Promise<Buffer> {
-  const resized = await sharp(logoPath).resize({ width: 340 }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+async function whiteLogo(width: number): Promise<Buffer> {
+  const resized = await sharp(logoPath).resize({ width }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const data = resized.data;
   for (let i = 0; i < data.length; i += 4) {
     data[i] = 255;
     data[i + 1] = 255;
     data[i + 2] = 255;
-    data[i + 3] = Math.round(data[i + 3] * 0.2);
+    data[i + 3] = Math.round(data[i + 3] * 0.1);
   }
-  const logo = await sharp(data, { raw: { width: resized.info.width, height: resized.info.height, channels: 4 } }).png().toBuffer();
-  const padX = 28;
-  const padY = 22;
-  return sharp({
-    create: {
-      width: resized.info.width + padX * 2,
-      height: resized.info.height + padY * 2,
-      channels: 4,
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
-    },
-  })
-    .composite([{ input: logo, left: padX, top: padY }])
-    .png()
-    .toBuffer();
+  return sharp(data, { raw: { width: resized.info.width, height: resized.info.height, channels: 4 } }).png().toBuffer();
 }
 
-function tile(): Promise<Buffer> {
-  tilePromise ??= watermarkTile();
-  return tilePromise;
+async function watermarkTile(imageWidth: number, imageHeight: number): Promise<Buffer> {
+  const logoW = Math.max(1, Math.min(imageWidth, Math.round(imageWidth * 0.72)));
+  const logo = await whiteLogo(logoW);
+  const logoH = (await sharp(logo).metadata()).height || 1;
+  const tileH = Math.max(1, Math.min(imageHeight, logoH + Math.round(logoH * 0.28)));
+  return sharp({
+    create: { width: imageWidth, height: tileH, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
+  })
+    .composite([{ input: logo, left: Math.round((imageWidth - logoW) / 2), top: Math.max(0, Math.round((tileH - logoH) / 2)) }])
+    .png()
+    .toBuffer();
 }
 
 export async function paintingVersions(bytes: Buffer): Promise<{ thumb: Buffer; full: Buffer; ar: number }> {
@@ -46,10 +39,10 @@ export async function paintingVersions(bytes: Buffer): Promise<{ thumb: Buffer; 
     .resize({ width: 640, height: 640, fit: "inside", withoutEnlargement: true })
     .jpeg({ quality: 68, mozjpeg: true })
     .toBuffer();
-  const full = await sharp(bytes, { failOn: "none" })
-    .rotate()
-    .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
-    .composite([{ input: await tile(), tile: true, blend: "over" }])
+  const fitted = sharp(bytes, { failOn: "none" }).rotate().resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true });
+  const fittedMeta = await fitted.clone().metadata();
+  const full = await fitted
+    .composite([{ input: await watermarkTile(fittedMeta.width || 1, fittedMeta.height || 1), tile: true, blend: "over" }])
     .jpeg({ quality: 82, mozjpeg: true })
     .toBuffer();
   return { thumb, full, ar };
