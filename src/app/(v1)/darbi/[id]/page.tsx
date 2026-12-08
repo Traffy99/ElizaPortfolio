@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BuyBox } from "@/components/buy-box";
 import { getWork, readSite } from "@/lib/content";
+import { ScrollRail } from "@/components/v2/scroll-rail";
 import { canBuy, categoryName, formatPrice, isShown, pick, similarWorks, workTitle } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
@@ -60,14 +61,14 @@ export default async function WorkPage({ params }: Props) {
           <h2 className="label">{t.similar}</h2>
           <Link href="/galerija" style={{ fontSize: "var(--fs-small)" }}>{t.allWorks} →</Link>
         </div>
-        <div className="more">
+        <ScrollRail count={similar.length} backLabel={t.scrollBack} forwardLabel={t.scrollForward}>
           {similar.map((item) => (
             <Link key={item.id} href={`/darbi/${item.id}`}>
               <img src={item.img} alt="" width={Math.round(340 * item.ar)} height={340} />
               <span>{workTitle(item, lang)}{canBuy(item) ? <span className="muted"> · {formatPrice(item.price)}</span> : null}</span>
             </Link>
           ))}
-        </div>
+        </ScrollRail>
       </section> : null}
     </>
   );
