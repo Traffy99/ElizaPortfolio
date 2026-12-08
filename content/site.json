@@ -366,7 +366,7 @@
       "year": "[2026]",
       "current": true,
       "map": "",
-      "img": "/img/placeholder.png"
+      "img": "/img/stag.jpg"
     },
     {
       "id": "y2025a",
@@ -380,7 +380,7 @@
       "year": "[2025]",
       "current": false,
       "map": "",
-      "img": "/img/placeholder.png"
+      "img": "/img/pelicans.jpg"
     },
     {
       "id": "y2025b",
@@ -394,7 +394,7 @@
       "year": "[2025]",
       "current": false,
       "map": "",
-      "img": "/img/placeholder.png"
+      "img": "/img/chamois.jpg"
     },
     {
       "id": "y2024a",
@@ -408,7 +408,7 @@
       "year": "[2024]",
       "current": false,
       "map": "",
-      "img": "/img/placeholder.png"
+      "img": "/img/flamingo.jpg"
     },
     {
       "id": "y2024b",
@@ -422,7 +422,7 @@
       "year": "[2024]",
       "current": false,
       "map": "",
-      "img": "/img/placeholder.png"
+      "img": "/img/owl.jpg"
     },
     {
       "id": "y2023",
@@ -436,7 +436,7 @@
       "year": "[2023]",
       "current": false,
       "map": "",
-      "img": "/img/placeholder.png"
+      "img": "/img/deer.jpg"
     },
     {
       "id": "y2022",
@@ -450,7 +450,7 @@
       "year": "[2022]",
       "current": false,
       "map": "",
-      "img": "/img/placeholder.png"
+      "img": "/img/lowtide.jpg"
     }
   ],
   "hero": [

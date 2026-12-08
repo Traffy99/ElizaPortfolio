@@ -337,6 +337,12 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
     setSite({ ...site, categories: site.categories.filter((item) => item.id !== id) });
   }
 
+  function paintingThumb() {
+    const pool = site.works.map((item) => item.img).filter((img) => img && img !== placeholder);
+    if (pool.length === 0) return placeholder;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
   function addShow() {
     const id = uniqueId("izstade", new Set(site.shows.map((item) => item.id)));
     const next: Show = {
@@ -350,7 +356,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
       dates: "",
       year: "",
       map: "",
-      img: placeholder,
+      img: paintingThumb(),
       current: false,
     };
     setSite({ ...site, shows: [next, ...site.shows] });
