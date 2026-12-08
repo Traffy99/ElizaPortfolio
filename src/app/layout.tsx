@@ -32,6 +32,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const site = readSite();
   return (
     <html lang={lang} data-theme="blue">
+      <head>
+        <link rel="preload" href="/fonts/m-latin-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/m-latin-700.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/m-ext-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/m-ext-700.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body>
         <Script id="theme-boot" strategy="beforeInteractive">{themeBoot}</Script>
         <SiteProvider site={site}>

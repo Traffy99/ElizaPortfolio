@@ -1,4 +1,5 @@
 html:has(.adm), html:has(.adm) body { background: #0C1B33; color: #F5F1E3; }
+html:has(.adm) { scrollbar-gutter: stable; }
 .adm {
   min-height: 100vh;
   background: #0C1B33;
