@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
+import { useSite } from "@/components/site-provider";
 import { VersionSwitch } from "@/components/version-switch";
 import { copy, type Lang } from "@/lib/i18n";
 
@@ -14,6 +15,7 @@ export function PageMain({ children }: { children: React.ReactNode }) {
 
 export function Header({ lang }: { lang: Lang }) {
   const t = copy[lang];
+  const site = useSite();
   const path = usePathname();
   const { ids } = useCart();
   const [open, setOpen] = useState(false);
@@ -27,7 +29,7 @@ export function Header({ lang }: { lang: Lang }) {
 
   return (
     <header className={`site-header container${open ? " open" : ""}`}>
-      <Link href="/" className="brand">Elīza Skutāne</Link>
+      <Link href="/" className="brand">{site.artist.name}</Link>
       <nav className="nav" aria-label={lang === "lv" ? "Galvenā navigācija" : "Main"}>
         {links.map((link) => (
           <Link

@@ -1,29 +1,33 @@
 import Link from "next/link";
 import { ArrowIcon } from "@/components/v2/frame";
 import { WorkRail } from "@/components/v2/rail";
-import { WORKS } from "@/lib/catalog";
+import { readSite } from "@/lib/content";
+import { categoryName, currentShow, formatPrice, workTitle } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { v2copy } from "@/lib/v2-copy";
 
 export default async function V2Page() {
   const lang = await getLang();
+  const site = readSite();
   const t = copy[lang];
   const v = v2copy[lang];
-  const originals = WORKS.filter((work) => work.cat === "gleznas").length;
-  const prints = WORKS.filter((work) => work.cat === "printi").length;
-  const years = ["[2025]", "[2024]", "[2023]"];
+  const featured = site.works.find((work) => work.id === site.hero[0]) ?? site.works[0];
+  const showing = currentShow(site);
+  const past = site.shows.filter((show) => show.id !== showing?.id);
 
   return (
     <>
       <section className="container bento" aria-label={lang === "lv" ? "Ievads" : "Introduction"}>
-        <Link href="/v2/darbi/stag" className="hero-art zoom">
-          <img src="/img/stag.jpg" alt={lang === "en" ? "Painting: a stag and an owl in an autumn wood" : "Glezna: briedis un pūce rudens mežā"} />
-          <span className="bar">
-            <span className="pill pill--bg"><b>{lang === "en" ? "Autumn stag" : "Rudens briedis"}</b>&nbsp;· €150</span>
-            <span className="pill pill--btn">{v.seeWork} →</span>
-          </span>
-        </Link>
+        {featured ? (
+          <Link href={`/v2/darbi/${featured.id}`} className="hero-art zoom">
+            <img src={featured.img} alt={workTitle(featured, lang)} />
+            <span className="bar">
+              <span className="pill pill--bg"><b>{workTitle(featured, lang)}</b>&nbsp;· {formatPrice(featured.price)}</span>
+              <span className="pill pill--btn">{v.seeWork} →</span>
+            </span>
+          </Link>
+        ) : null}
         <div className="hero-side">
           <div className="intro card-alt">
             <p className="kicker" style={{ margin: 0 }}>{t.eyebrow}</p>
@@ -35,14 +39,16 @@ export default async function V2Page() {
               <span className="round"><ArrowIcon /></span>
               <span><b>{v.commission}</b><span className="sub">{v.commissionSub}</span></span>
             </a>
-            <Link href="/v2/izstades" className="mini mini--show lift zoom">
-              <span className="ph"><img src="/img/lowtide.jpg" alt="" /></span>
-              <span className="txt">
-                <span className="tag">{t.now}</span>
-                <b>{t.showName}</b>
-                <span className="muted" style={{ fontSize: "var(--fs-small)" }}>{v.venue} · {v.datesValue}</span>
-              </span>
-            </Link>
+            {showing ? (
+              <Link href="/v2/izstades" className="mini mini--show lift zoom">
+                <span className="ph"><img src={showing.img} alt="" /></span>
+                <span className="txt">
+                  <span className="tag">{t.now}</span>
+                  <b>{lang === "en" ? showing.titleEn : showing.title}</b>
+                  <span className="muted" style={{ fontSize: "var(--fs-small)" }}>{lang === "en" ? showing.placeEn : showing.place} · {showing.dates}</span>
+                </span>
+              </Link>
+            ) : null}
           </div>
         </div>
       </section>
@@ -51,9 +57,9 @@ export default async function V2Page() {
         <div className="marquee-track">
           {[0, 1].map((copyIndex) => (
             <span key={copyIndex} style={{ display: "inline-flex", gap: 48 }}>
-              <span>{t.paintings}</span><span className="star">✦</span>
-              <span>{t.prints}</span><span className="star">✦</span>
-              <span>{t.other === "Citi" ? "Zīmējumi" : "Drawings"}</span><span className="star">✦</span>
+              {site.categories.map((item) => (
+                <span key={item.id} style={{ display: "contents" }}><span>{categoryName(site.categories, item.id, lang)}</span><span className="star">✦</span></span>
+              ))}
               <span>{v.orders}</span><span className="star">✦</span>
               <span>{t.shows}</span><span className="star">✦</span>
             </span>
@@ -62,9 +68,18 @@ export default async function V2Page() {
       </div>
 
       <section className="container block tiles">
-        <Link href="/v2/galerija" className="tile zoom lift"><img src="/img/pelicans.jpg" alt="" /><span className="round"><ArrowIcon /></span><span className="label"><b>{t.paintings}</b><span>{originals} {v.originals}</span></span></Link>
-        <Link href="/v2/galerija" className="tile zoom lift"><img src="/img/flamingo.jpg" alt="" /><span className="round"><ArrowIcon /></span><span className="label"><b>{t.prints}</b><span>{prints} {v.printsWord}</span></span></Link>
-        <Link href="/v2/galerija" className="tile zoom lift"><img src="/img/squirrels.jpg" alt="" /><span className="round"><ArrowIcon /></span><span className="label"><b>{t.other}</b><span>{v.ink}</span></span></Link>
+        {site.categories.map((item) => {
+          const group = site.works.filter((work) => work.cat === item.id);
+          const image = group[0]?.img;
+          if (!image) return null;
+          return (
+            <Link key={item.id} href={`/v2/galerija?kat=${item.id}`} className="tile zoom lift">
+              <img src={image} alt="" />
+              <span className="round"><ArrowIcon /></span>
+              <span className="label"><b>{categoryName(site.categories, item.id, lang)}</b><span>{group.length}</span></span>
+            </Link>
+          );
+        })}
       </section>
 
       <WorkRail lang={lang} />
@@ -99,9 +114,9 @@ export default async function V2Page() {
       <section id="izstades" className="container block">
         <div className="head-row"><h2 className="h2">{t.shows}</h2><Link href="/v2/izstades" className="more-link">{t.allShows} →</Link></div>
         <div className="shows">
-          <div className="show is-now lift"><span className="when">{t.now}</span><span><b>{t.showName}</b><span className="place">{t.showPlace}</span></span></div>
-          {years.map((year) => (
-            <div className="show lift" key={year}><span className="when">{year}</span><span><b>{t.showName}</b><span className="place">{t.showPlace}</span></span></div>
+          {showing ? <div className="show is-now lift"><span className="when">{t.now}</span><span><b>{lang === "en" ? showing.titleEn : showing.title}</b><span className="place">{lang === "en" ? showing.placeEn : showing.place}</span></span></div> : null}
+          {past.map((show) => (
+            <div className="show lift" key={show.id}><span className="when">{show.year}</span><span><b>{lang === "en" ? show.titleEn : show.title}</b><span className="place">{lang === "en" ? show.placeEn : show.place}</span></span></div>
           ))}
         </div>
       </section>
@@ -111,7 +126,7 @@ export default async function V2Page() {
         <div className="quote">
           <p className="kicker" style={{ margin: 0 }}>{t.about}</p>
           <p className="q">{v.quote}</p>
-          <div className="sig"><span>Elīza Skutāne</span><a href="#par-mani" className="more-link">{t.readMore} →</a></div>
+          <div className="sig"><span>{site.artist.name}</span><a href="#par-mani" className="more-link">{t.readMore} →</a></div>
         </div>
       </section>
     </>

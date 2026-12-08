@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useCart } from "@/components/cart-provider";
-import { formatPrice, type Work } from "@/lib/catalog";
+import { useSite } from "@/components/site-provider";
+import { categoryName, formatPrice, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 import { v2copy } from "@/lib/v2-copy";
 
@@ -21,6 +22,7 @@ export function ArtCard({
 }) {
   const t = copy[lang];
   const v = v2copy[lang];
+  const site = useSite();
   const title = lang === "en" ? work.titleEn : work.title;
   const { has, add } = useCart();
   const pressed = has(work.id);
@@ -43,7 +45,7 @@ export function ArtCard({
       <div className="art-row">
         <div style={{ minWidth: 0 }}>
           <p className="t">{title}</p>
-          <p className="m">{t.kind[work.cat]} · {formatPrice(work.price)}</p>
+          <p className="m">{categoryName(site.categories, work.cat, lang)} · {formatPrice(work.price)}</p>
         </div>
         {work.sold ? (
           <span className="sold">{t.sold}</span>

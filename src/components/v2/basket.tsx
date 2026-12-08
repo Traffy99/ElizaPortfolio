@@ -4,14 +4,16 @@ import Link from "next/link";
 import { useState } from "react";
 import { beginCheckout } from "@/app/actions";
 import { useCart } from "@/components/cart-provider";
-import { formatPrice, getWork } from "@/lib/catalog";
+import { useSite } from "@/components/site-provider";
+import { formatPrice } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function V2Basket({ lang }: { lang: Lang }) {
   const t = copy[lang];
+  const site = useSite();
   const { ids, remove } = useCart();
   const [message, setMessage] = useState<string | null>(null);
-  const works = ids.map((id) => getWork(id)).filter((work) => work != null);
+  const works = ids.map((id) => site.works.find((work) => work.id === id)).filter((work) => work != null);
 
   async function pay() {
     setMessage(null);

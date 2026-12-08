@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
+import { useSite } from "@/components/site-provider";
+import { categoryName } from "@/lib/site";
 import { ContactForm } from "@/components/contact-form";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { VersionSwitch } from "@/components/version-switch";
@@ -21,6 +23,7 @@ export function ArrowIcon() {
 export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   const t = copy[lang];
   const v = v2copy[lang];
+  const site = useSite();
   const path = usePathname() || "/v2";
   const { ids } = useCart();
   const [open, setOpen] = useState(false);
@@ -35,7 +38,7 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
     <div className={`v2-root${open ? " open" : ""}`}>
       <div className="container header-wrap">
         <header className={`site-header${open ? " open" : ""}`}>
-          <Link href="/v2" className="brand"><span className="logo-slot">{v.logo}</span><b>Elīza Skutāne</b></Link>
+          <Link href="/v2" className="brand"><span className="logo-slot">{v.logo}</span><b>{site.artist.name}</b></Link>
           <nav className="nav" aria-label={lang === "lv" ? "Galvenā navigācija" : "Main"}>
             {links.map((link) => (
               <Link key={link.href} href={link.href} aria-current={path === link.href ? "page" : undefined} onClick={() => setOpen(false)}>
@@ -74,15 +77,15 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
       )}
       <div className="container">
         <footer className="site-footer">
-          <div><p className="name">Elīza Skutāne</p><p className="contact">{t.contactMail} · {t.contactPhone}</p></div>
+          <div><p className="name">{site.artist.name}</p><p className="contact">{site.artist.email} · {site.artist.phone}</p></div>
           <div className="footer-cols">
-            <div className="footer-col"><b>{t.gallery}</b><Link href="/v2/galerija?kat=gleznas">{t.paintings}</Link><Link href="/v2/galerija?kat=printi">{t.prints}</Link><Link href="/v2/galerija?kat=citi">{t.other}</Link></div>
+            <div className="footer-col"><b>{t.gallery}</b>{site.categories.map((item) => <Link key={item.id} href={`/v2/galerija?kat=${item.id}`}>{categoryName(site.categories, item.id, lang)}</Link>)}</div>
             <div className="footer-col"><b>{t.info}</b><Link href="/piegade">{t.shipping}</Link><Link href="/noteikumi">{t.terms}</Link><Link href="/privatums">{t.privacy}</Link></div>
-            <div className="footer-col"><b>{t.follow}</b><a href="https://www.instagram.com/elizaskutane/">Instagram</a><a href="#">Facebook</a></div>
+            <div className="footer-col"><b>{t.follow}</b>{site.artist.instagram.startsWith("http") ? <a href={site.artist.instagram}>Instagram</a> : null}{site.artist.facebook.startsWith("http") ? <a href={site.artist.facebook}>Facebook</a> : null}</div>
           </div>
         </footer>
         <div className="footer-bottom">
-          <span>© 2026 Elīza Skutāne</span>
+          <span>© 2026 {site.artist.name}</span>
           <span>{v.payLine}</span>
           <span><b>{lang === "lv" ? "LV" : "EN"}</b> / {lang === "lv" ? "EN" : "LV"}</span>
         </div>

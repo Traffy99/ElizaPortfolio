@@ -3,13 +3,17 @@ import { ContactBlock } from "@/components/contact-block";
 import { Hero } from "@/components/hero";
 import { Offers } from "@/components/offers";
 import { WorkGrid } from "@/components/work-grid";
+import { readSite } from "@/lib/content";
+import { currentShow } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 
 export default async function HomePage() {
   const lang = await getLang();
+  const site = readSite();
   const t = copy[lang];
-  const years = ["[2025]", "[2024]", "[2023]"];
+  const showing = currentShow(site);
+  const past = site.shows.filter((show) => show.id !== showing?.id);
   return (
     <>
       <Hero lang={lang} />
@@ -23,18 +27,20 @@ export default async function HomePage() {
           <Link href="/izstades" style={{ fontSize: "var(--fs-small)" }}>{t.allShows} →</Link>
         </div>
         <div className="timeline">
-          <div className="tl-item is-now reveal">
-            <span className="tl-dot" />
-            <span className="tl-when">{t.now}</span>
-            <span className="tl-title">{t.showName}</span>
-            <span className="tl-place">{t.showPlace}</span>
-          </div>
-          {years.map((year) => (
-            <div className="tl-item reveal" key={year}>
+          {showing ? (
+            <div className="tl-item is-now reveal">
               <span className="tl-dot" />
-              <span className="tl-when">{year}</span>
-              <span className="tl-title">{t.showName}</span>
-              <span className="tl-place">{t.showPlace}</span>
+              <span className="tl-when">{t.now}</span>
+              <span className="tl-title">{lang === "en" ? showing.titleEn : showing.title}</span>
+              <span className="tl-place">{lang === "en" ? showing.placeEn : showing.place}</span>
+            </div>
+          ) : null}
+          {past.map((show) => (
+            <div className="tl-item reveal" key={show.id}>
+              <span className="tl-dot" />
+              <span className="tl-when">{show.year}</span>
+              <span className="tl-title">{lang === "en" ? show.titleEn : show.title}</span>
+              <span className="tl-place">{lang === "en" ? show.placeEn : show.place}</span>
             </div>
           ))}
         </div>

@@ -4,17 +4,18 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useCart } from "@/components/cart-provider";
-import { WORKS, formatPrice, type Category, type GalleryTab, type Work } from "@/lib/catalog";
+import { useSite } from "@/components/site-provider";
+import { categoryName, formatPrice, type GalleryTab, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
-
-const TABS = ["visi", "gleznas", "printi", "citi"] as const;
 
 export function WorkGrid({ lang, variant, tab: initial = "visi" }: { lang: Lang; variant: "home" | "gallery"; tab?: GalleryTab }) {
   const t = copy[lang];
+  const site = useSite();
   const router = useRouter();
   const path = usePathname();
   const { has, add } = useCart();
   const [tab, setTab] = useState<GalleryTab>(initial);
+  const tabsIds = ["visi", ...site.categories.map((item) => item.id)];
 
   useEffect(() => {
     setTab(initial);
@@ -25,24 +26,23 @@ export function WorkGrid({ lang, variant, tab: initial = "visi" }: { lang: Lang;
     if (variant !== "gallery") return;
     router.replace(id === "visi" ? path : `${path}?kat=${id}`, { scroll: false });
   }
-  const labels = { visi: t.all, gleznas: t.paintings, printi: t.prints, citi: t.other };
   const limit = variant === "home" ? 6 : undefined;
   const counts = variant === "gallery";
 
   const list = useMemo(() => {
-    const filtered = tab === "visi" ? WORKS : WORKS.filter((work) => work.cat === tab);
+    const filtered = tab === "visi" ? site.works : site.works.filter((work) => work.cat === tab);
     return limit ? filtered.slice(0, limit) : filtered;
-  }, [tab, limit]);
+  }, [site.works, tab, limit]);
 
   const columns: Work[][] = [[], [], []];
   list.forEach((work, index) => columns[index % 3].push(work));
 
   const tabs = (
     <div className="tabs" role="tablist">
-      {TABS.map((id) => (
+      {tabsIds.map((id) => (
         <button key={id} role="tab" className="tab" type="button" aria-selected={tab === id} onClick={() => choose(id)}>
-          {labels[id]}
-          {counts ? <span className="count"> {id === "visi" ? WORKS.length : WORKS.filter((work) => work.cat === (id as Category)).length}</span> : null}
+          {id === "visi" ? t.all : categoryName(site.categories, id, lang)}
+          {counts ? <span className="count"> {id === "visi" ? site.works.length : site.works.filter((work) => work.cat === id).length}</span> : null}
         </button>
       ))}
       {variant === "home" ? <Link className="all" href="/galerija">{t.allWorks} →</Link> : null}
@@ -64,7 +64,7 @@ export function WorkGrid({ lang, variant, tab: initial = "visi" }: { lang: Lang;
                   <div className="card-row">
                     <div>
                       <p className="card-title">{title}</p>
-                      <p className="card-meta">{t.kind[work.cat]} · {formatPrice(work.price)}</p>
+                      <p className="card-meta">{categoryName(site.categories, work.cat, lang)} · {formatPrice(work.price)}</p>
                     </div>
                     {work.sold ? (
                       <span className="sold">{t.sold}</span>

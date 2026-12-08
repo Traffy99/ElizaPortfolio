@@ -15,6 +15,8 @@ export function VersionSwitch({ className }: { className?: string }) {
       <Link href={v1Href} aria-current={!onV2 ? "page" : undefined}>v1</Link>
       <span aria-hidden="true"> / </span>
       <Link href={v2Href} aria-current={onV2 ? "page" : undefined}>v2</Link>
+      <span aria-hidden="true"> · </span>
+      <Link href="/admin">Admin</Link>
     </span>
   );
 }

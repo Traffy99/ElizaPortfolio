@@ -5,19 +5,20 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ArtCard } from "@/components/v2/art-card";
 import { useCart } from "@/components/cart-provider";
-import { WORKS, formatPrice, type Category, type GalleryTab, type Work } from "@/lib/catalog";
+import { useSite } from "@/components/site-provider";
+import { categoryName, formatPrice, type GalleryTab, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 import { v2copy } from "@/lib/v2-copy";
-
-const TABS = ["visi", "gleznas", "printi", "citi"] as const;
 
 export function GalleryGrid({ lang, tab: initial = "visi" }: { lang: Lang; tab?: GalleryTab }) {
   const t = copy[lang];
   const v = v2copy[lang];
+  const site = useSite();
   const router = useRouter();
   const path = usePathname();
   const { has, add } = useCart();
   const [tab, setTab] = useState<GalleryTab>(initial);
+  const tabsIds = ["visi", ...site.categories.map((item) => item.id)];
 
   useEffect(() => {
     setTab(initial);
@@ -28,10 +29,9 @@ export function GalleryGrid({ lang, tab: initial = "visi" }: { lang: Lang; tab?:
     router.replace(id === "visi" ? path : `${path}?kat=${id}`, { scroll: false });
   }
   const [openId, setOpenId] = useState<string | null>(null);
-  const labels = { visi: t.all, gleznas: t.paintings, printi: t.prints, citi: t.other };
   const list = useMemo(
-    () => (tab === "visi" ? WORKS : WORKS.filter((work) => work.cat === (tab as Category))),
-    [tab],
+    () => (tab === "visi" ? site.works : site.works.filter((work) => work.cat === tab)),
+    [site.works, tab],
   );
   const open = list.find((work) => work.id === openId) ?? null;
 
@@ -52,11 +52,11 @@ export function GalleryGrid({ lang, tab: initial = "visi" }: { lang: Lang; tab?:
           <h1 className="h-page">{t.gallery}</h1>
         </div>
       <div className="tabs" role="tablist">
-        {TABS.map((id) => {
-          const count = id === "visi" ? WORKS.length : WORKS.filter((work) => work.cat === id).length;
+        {tabsIds.map((id) => {
+          const count = id === "visi" ? site.works.length : site.works.filter((work) => work.cat === id).length;
           return (
             <button key={id} className="tab" type="button" role="tab" aria-selected={tab === id} onClick={() => choose(id)}>
-              {labels[id]} <span className="count">{count}</span>
+              {id === "visi" ? t.all : categoryName(site.categories, id, lang)} <span className="count">{count}</span>
             </button>
           );
         })}
@@ -104,6 +104,7 @@ function Drawer({
 }) {
   const t = copy[lang];
   const v = v2copy[lang];
+  const categories = useSite().categories;
   if (!work) return <div className="drawer" hidden />;
   const title = lang === "en" ? work.titleEn : work.title;
   const medium = lang === "en" ? work.mediumEn : work.medium;
@@ -112,7 +113,7 @@ function Drawer({
       <aside role="dialog" aria-modal="true" aria-label={title}>
         <button className="close" type="button" aria-label={v.close} onClick={onClose} autoFocus>×</button>
         <div className="stage"><img src={work.img} alt={title} /></div>
-        <p className="muted" style={{ margin: 0, fontSize: "var(--fs-small)" }}>{t.kind[work.cat]} · {medium} · {work.size}</p>
+        <p className="muted" style={{ margin: 0, fontSize: "var(--fs-small)" }}>{categoryName(categories, work.cat, lang)} · {medium} · {work.size}</p>
         <h2>{title}</h2>
         <p className="price">{formatPrice(work.price)}</p>
         {work.sold ? (

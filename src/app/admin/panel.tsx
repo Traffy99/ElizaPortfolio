@@ -1,0 +1,488 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
+import type { Category, Show, Site, Work } from "@/lib/site";
+
+type Section = "profile" | "categories" | "works" | "shows" | "hero";
+
+const sections: { id: Section; label: string }[] = [
+  { id: "profile", label: "Profils" },
+  { id: "categories", label: "Kategorijas" },
+  { id: "works", label: "Darbi" },
+  { id: "shows", label: "Izstādes" },
+  { id: "hero", label: "Sākumlapa" },
+];
+
+function slug(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40);
+}
+
+function uniqueId(base: string, taken: Set<string>): string {
+  const stem = slug(base) || "jauns";
+  let id = stem;
+  let n = 2;
+  while (taken.has(id)) {
+    id = `${stem}-${n}`.slice(0, 48);
+    n += 1;
+  }
+  return id;
+}
+
+function Field({
+  label,
+  value,
+  onChange,
+  area,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  area?: boolean;
+}) {
+  return (
+    <label>
+      {label}
+      {area ? (
+        <textarea value={value} onChange={(event) => onChange(event.target.value)} />
+      ) : (
+        <input value={value} onChange={(event) => onChange(event.target.value)} />
+      )}
+    </label>
+  );
+}
+
+function Pictures({
+  images,
+  value,
+  onPick,
+  onUpload,
+}: {
+  images: string[];
+  value: string;
+  onPick: (src: string) => void;
+  onUpload: (file: File) => void;
+}) {
+  return (
+    <div>
+      <div className="adm-pics">
+        {images.map((src) => (
+          <button key={src} type="button" className={src === value ? "on" : ""} onClick={() => onPick(src)} title={src}>
+            <img src={src} alt="" />
+          </button>
+        ))}
+      </div>
+      <label className="adm-file">
+        Jauna bilde mapē public/img
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/gif"
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            if (file) onUpload(file);
+            event.target.value = "";
+          }}
+        />
+      </label>
+    </div>
+  );
+}
+
+export function AdminPanel({ initial, images }: { initial: Site; images: string[] }) {
+  const router = useRouter();
+  const [site, setSite] = useState(initial);
+  const [pics, setPics] = useState(images);
+  const [section, setSection] = useState<Section>("works");
+  const [workId, setWorkId] = useState(initial.works[0]?.id ?? "");
+  const [showId, setShowId] = useState(initial.shows[0]?.id ?? "");
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState("");
+  const [bad, setBad] = useState(false);
+  const [catLv, setCatLv] = useState("");
+  const [catEn, setCatEn] = useState("");
+
+  const work = site.works.find((item) => item.id === workId) ?? null;
+  const show = site.shows.find((item) => item.id === showId) ?? null;
+  const heroWorks = useMemo(
+    () => site.hero.map((id) => site.works.find((item) => item.id === id)).filter((item): item is Work => Boolean(item)),
+    [site.hero, site.works],
+  );
+
+  function patchWork(id: string, patch: Partial<Work>) {
+    setSite((current) => ({
+      ...current,
+      works: current.works.map((item) => (item.id === id ? { ...item, ...patch } : item)),
+    }));
+  }
+
+  function patchShow(id: string, patch: Partial<Show>) {
+    setSite((current) => ({
+      ...current,
+      shows: current.shows.map((item) => {
+        if (patch.current && item.id !== id) return { ...item, current: false };
+        return item.id === id ? { ...item, ...patch } : item;
+      }),
+    }));
+  }
+
+  function addWork() {
+    const cat = site.categories[0]?.id;
+    const img = pics[0];
+    if (!cat || !img) {
+      setBad(true);
+      setStatus(cat ? "Vispirms vajag vismaz vienu bildi mapē public/img." : "Vispirms pievieno kategoriju.");
+      return;
+    }
+    const id = uniqueId("darbs", new Set(site.works.map((item) => item.id)));
+    const next: Work = {
+      id,
+      title: "Jauns darbs",
+      titleEn: "New work",
+      cat,
+      medium: "",
+      mediumEn: "",
+      size: "",
+      year: "",
+      text: "",
+      textEn: "",
+      price: null,
+      img,
+      ar: 0.8,
+      sold: false,
+      similar: [],
+    };
+    setSite({ ...site, works: [...site.works, next] });
+    setWorkId(id);
+  }
+
+  function removeWork(id: string) {
+    setSite((current) => ({
+      ...current,
+      works: current.works.filter((item) => item.id !== id).map((item) => ({
+        ...item,
+        similar: item.similar.filter((other) => other !== id),
+      })),
+      hero: current.hero.filter((item) => item !== id),
+    }));
+    setWorkId((current) => (current === id ? "" : current));
+  }
+
+  function addCategory() {
+    const id = uniqueId(catLv || catEn || "kategorija", new Set(site.categories.map((item) => item.id)));
+    const row: Category = { id, lv: catLv.trim() || id, en: catEn.trim() || catLv.trim() || id };
+    setSite({ ...site, categories: [...site.categories, row] });
+    setCatLv("");
+    setCatEn("");
+  }
+
+  function removeCategory(id: string) {
+    if (site.works.some((item) => item.cat === id)) return;
+    setSite({ ...site, categories: site.categories.filter((item) => item.id !== id) });
+  }
+
+  function addShow() {
+    const img = pics[0];
+    if (!img) {
+      setBad(true);
+      setStatus("Vispirms vajag vismaz vienu bildi mapē public/img.");
+      return;
+    }
+    const id = uniqueId("izstade", new Set(site.shows.map((item) => item.id)));
+    const next: Show = {
+      id,
+      title: "Jauna izstāde",
+      titleEn: "New exhibition",
+      place: "",
+      placeEn: "",
+      text: "",
+      textEn: "",
+      dates: "",
+      year: "",
+      img,
+      current: site.shows.length === 0,
+    };
+    setSite({ ...site, shows: [...site.shows, next] });
+    setShowId(id);
+  }
+
+  function moveHero(id: string, dir: -1 | 1) {
+    setSite((current) => {
+      const order = [...current.hero];
+      const index = order.indexOf(id);
+      const next = index + dir;
+      if (index < 0 || next < 0 || next >= order.length) return current;
+      [order[index], order[next]] = [order[next], order[index]];
+      return { ...current, hero: order };
+    });
+  }
+
+  function toggleHero(id: string) {
+    setSite((current) => ({
+      ...current,
+      hero: current.hero.includes(id) ? current.hero.filter((item) => item !== id) : [...current.hero, id],
+    }));
+  }
+
+  async function upload(file: File, assign: (src: string, ar?: number) => void) {
+    const body = new FormData();
+    body.set("file", file);
+    const res = await fetch("/api/admin/upload", { method: "POST", body });
+    const data = (await res.json()) as { path?: string };
+    if (!res.ok || !data.path) {
+      setBad(true);
+      setStatus("Bildi neizdevās saglabāt. Der jpg, png, webp vai gif līdz 8 MB.");
+      return;
+    }
+    const path = data.path;
+    setPics((current) => [...current, path].sort());
+    assign(path);
+    const image = new Image();
+    image.onload = () => {
+      if (!image.naturalHeight) return;
+      assign(path, Math.round((image.naturalWidth / image.naturalHeight) * 100) / 100);
+    };
+    image.src = path;
+  }
+
+  async function save() {
+    setBusy(true);
+    setStatus("");
+    setBad(false);
+    const res = await fetch("/api/admin", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(site),
+    });
+    setBusy(false);
+    if (!res.ok) {
+      setBad(true);
+      setStatus("Neizdevās saglabāt. Pārbaudi, vai katram darbam ir kategorija un bilde.");
+      return;
+    }
+    const data = (await res.json()) as { site: Site };
+    setSite(data.site);
+    setStatus("Saglabāts failā content/site.json.");
+    router.refresh();
+  }
+
+  return (
+    <>
+      <header className="adm-bar">
+        <h1>Administrēšana</h1>
+        <nav>
+          {sections.map((item) => (
+            <button key={item.id} type="button" className={section === item.id ? "on" : ""} onClick={() => setSection(item.id)}>
+              {item.label}
+            </button>
+          ))}
+        </nav>
+        <span className="grow" />
+        <Link href="/">Uz vietni</Link>
+        <button className="adm-save" type="button" disabled={busy} onClick={save}>{busy ? "Saglabā…" : "Saglabāt"}</button>
+      </header>
+      <p className="adm-note">
+        Izmaiņas raksta failā <code>content/site.json</code>. Bildes ir mapē <code>public/img</code>. Datu bāzes nav.
+      </p>
+      <p className={`adm-status${bad ? " bad" : ""}`}>{status}</p>
+
+      {section === "profile" ? (
+        <div className="adm-wrap" style={{ gridTemplateColumns: "1fr" }}>
+          <div className="adm-card adm-grid">
+            <Field label="Vārds" value={site.artist.name} onChange={(name) => setSite({ ...site, artist: { ...site.artist, name } })} />
+            <Field label="E-pasts" value={site.artist.email} onChange={(email) => setSite({ ...site, artist: { ...site.artist, email } })} />
+            <Field label="Tālrunis" value={site.artist.phone} onChange={(phone) => setSite({ ...site, artist: { ...site.artist, phone } })} />
+            <Field label="Instagram saite" value={site.artist.instagram} onChange={(instagram) => setSite({ ...site, artist: { ...site.artist, instagram } })} />
+            <Field label="Facebook saite" value={site.artist.facebook} onChange={(facebook) => setSite({ ...site, artist: { ...site.artist, facebook } })} />
+          </div>
+        </div>
+      ) : null}
+
+      {section === "categories" ? (
+        <div className="adm-wrap" style={{ gridTemplateColumns: "1fr" }}>
+          <div className="adm-card">
+            {site.categories.map((item) => {
+              const used = site.works.some((workItem) => workItem.cat === item.id);
+              return (
+                <div key={item.id} className="adm-grid">
+                  <Field label={`Latviski · ${item.id}`} value={item.lv} onChange={(lv) => setSite({ ...site, categories: site.categories.map((row) => row.id === item.id ? { ...row, lv } : row) })} />
+                  <Field label="English" value={item.en} onChange={(en) => setSite({ ...site, categories: site.categories.map((row) => row.id === item.id ? { ...row, en } : row) })} />
+                  <div className="adm-row">
+                    <button className="adm-danger" type="button" disabled={used || site.categories.length < 2} onClick={() => removeCategory(item.id)}>
+                      {used ? "Vispirms pārcel darbus" : "Dzēst"}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+            <div className="adm-grid">
+              <Field label="Jauna kategorija latviski" value={catLv} onChange={setCatLv} />
+              <Field label="English" value={catEn} onChange={setCatEn} />
+            </div>
+            <button className="adm-ghost" type="button" onClick={addCategory}>Pievienot kategoriju</button>
+          </div>
+        </div>
+      ) : null}
+
+      {section === "works" ? (
+        <div className="adm-wrap">
+          <div className="adm-list">
+            <button className="adm-ghost" type="button" onClick={addWork}>+ Jauns darbs</button>
+            {site.works.map((item) => (
+              <button key={item.id} type="button" className={item.id === workId ? "on" : ""} onClick={() => setWorkId(item.id)}>
+                {item.title || item.id}
+              </button>
+            ))}
+          </div>
+          {work ? (
+            <div className="adm-card">
+              <div className="adm-grid">
+                <Field label="Nosaukums" value={work.title} onChange={(title) => patchWork(work.id, { title })} />
+                <Field label="Title in English" value={work.titleEn} onChange={(titleEn) => patchWork(work.id, { titleEn })} />
+                <label>
+                  Kategorija
+                  <select value={work.cat} onChange={(event) => patchWork(work.id, { cat: event.target.value })}>
+                    {site.categories.map((item) => <option key={item.id} value={item.id}>{item.lv}</option>)}
+                  </select>
+                </label>
+                <label>
+                  Cena, € (tukšs — nav cenas)
+                  <input
+                    inputMode="numeric"
+                    value={work.price ?? ""}
+                    onChange={(event) => {
+                      const raw = event.target.value.trim();
+                      patchWork(work.id, { price: raw === "" ? null : Number(raw) });
+                    }}
+                  />
+                </label>
+                <Field label="Tehnika" value={work.medium} onChange={(medium) => patchWork(work.id, { medium })} />
+                <Field label="Medium" value={work.mediumEn} onChange={(mediumEn) => patchWork(work.id, { mediumEn })} />
+                <Field label="Izmērs" value={work.size} onChange={(size) => patchWork(work.id, { size })} />
+                <Field label="Gads" value={work.year} onChange={(year) => patchWork(work.id, { year })} />
+              </div>
+              <Field label="Apraksts" value={work.text} onChange={(text) => patchWork(work.id, { text })} area />
+              <Field label="Description" value={work.textEn} onChange={(textEn) => patchWork(work.id, { textEn })} area />
+              <label className="adm-checks">
+                <span style={{ display: "flex", gap: 8, alignItems: "center", textTransform: "none", letterSpacing: 0, fontSize: 14, color: "#1c1915" }}>
+                  <input type="checkbox" checked={Boolean(work.sold)} onChange={(event) => patchWork(work.id, { sold: event.target.checked })} />
+                  Pārdots
+                </span>
+              </label>
+              <p style={{ margin: 0 }}>Bilde</p>
+              <Pictures
+                images={pics}
+                value={work.img}
+                onPick={(img) => patchWork(work.id, { img })}
+                onUpload={(file) => upload(file, (img, ar) => patchWork(work.id, ar ? { img, ar } : { img }))}
+              />
+              <p style={{ margin: "8px 0 0" }}>Līdzīgi darbi</p>
+              <div className="adm-checks">
+                {site.works.filter((item) => item.id !== work.id).map((item) => (
+                  <label key={item.id}>
+                    <input
+                      type="checkbox"
+                      checked={work.similar.includes(item.id)}
+                      onChange={(event) => {
+                        const similar = event.target.checked
+                          ? [...work.similar, item.id]
+                          : work.similar.filter((id) => id !== item.id);
+                        patchWork(work.id, { similar });
+                      }}
+                    />
+                    {item.title || item.id}
+                  </label>
+                ))}
+              </div>
+              <button className="adm-danger" type="button" onClick={() => removeWork(work.id)}>Dzēst darbu</button>
+            </div>
+          ) : <p>Izvēlies darbu vai pievieno jaunu.</p>}
+        </div>
+      ) : null}
+
+      {section === "shows" ? (
+        <div className="adm-wrap">
+          <div className="adm-list">
+            <button className="adm-ghost" type="button" onClick={addShow}>+ Jauna izstāde</button>
+            {site.shows.map((item) => (
+              <button key={item.id} type="button" className={item.id === showId ? "on" : ""} onClick={() => setShowId(item.id)}>
+                {item.current ? "● " : ""}{item.title || item.id}
+              </button>
+            ))}
+          </div>
+          {show ? (
+            <div className="adm-card">
+              <div className="adm-grid">
+                <Field label="Nosaukums" value={show.title} onChange={(title) => patchShow(show.id, { title })} />
+                <Field label="Title in English" value={show.titleEn} onChange={(titleEn) => patchShow(show.id, { titleEn })} />
+                <Field label="Vieta" value={show.place} onChange={(place) => patchShow(show.id, { place })} />
+                <Field label="Place" value={show.placeEn} onChange={(placeEn) => patchShow(show.id, { placeEn })} />
+                <Field label="Datumi" value={show.dates} onChange={(dates) => patchShow(show.id, { dates })} />
+                <Field label="Gads" value={show.year} onChange={(year) => patchShow(show.id, { year })} />
+              </div>
+              <Field label="Teksts" value={show.text} onChange={(text) => patchShow(show.id, { text })} area />
+              <Field label="Text" value={show.textEn} onChange={(textEn) => patchShow(show.id, { textEn })} area />
+              <label className="adm-checks">
+                <span style={{ display: "flex", gap: 8, alignItems: "center", textTransform: "none", letterSpacing: 0, fontSize: 14, color: "#1c1915" }}>
+                  <input type="checkbox" checked={show.current} onChange={(event) => patchShow(show.id, { current: event.target.checked })} />
+                  Šobrīd skatāma
+                </span>
+              </label>
+              <Pictures
+                images={pics}
+                value={show.img}
+                onPick={(img) => patchShow(show.id, { img })}
+                onUpload={(file) => upload(file, (img) => patchShow(show.id, { img }))}
+              />
+              <button
+                className="adm-danger"
+                type="button"
+                onClick={() => {
+                  setSite({ ...site, shows: site.shows.filter((item) => item.id !== show.id) });
+                  setShowId("");
+                }}
+              >
+                Dzēst izstādi
+              </button>
+            </div>
+          ) : <p>Izvēlies izstādi vai pievieno jaunu.</p>}
+        </div>
+      ) : null}
+
+      {section === "hero" ? (
+        <div className="adm-wrap" style={{ gridTemplateColumns: "1fr" }}>
+          <div className="adm-card">
+            <p style={{ margin: 0 }}>
+              Atzīmē darbus, kas parādās sākumlapā. Pirmais ir lielā bilde otrajā versijā. Secība ir karuselis pirmajā versijā.
+            </p>
+            <ol className="adm-hero">
+              {heroWorks.map((item, index) => (
+                <li key={item.id}>
+                  <img src={item.img} alt="" />
+                  <span style={{ flex: 1 }}>{item.title}</span>
+                  <button className="adm-ghost" type="button" disabled={index === 0} onClick={() => moveHero(item.id, -1)}>Augšup</button>
+                  <button className="adm-ghost" type="button" disabled={index === heroWorks.length - 1} onClick={() => moveHero(item.id, 1)}>Lejup</button>
+                  <button className="adm-danger" type="button" onClick={() => toggleHero(item.id)}>Noņemt</button>
+                </li>
+              ))}
+            </ol>
+            <div className="adm-checks">
+              {site.works.filter((item) => !site.hero.includes(item.id)).map((item) => (
+                <label key={item.id}>
+                  <input type="checkbox" checked={false} onChange={() => toggleHero(item.id)} />
+                  {item.title || item.id}
+                </label>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+}

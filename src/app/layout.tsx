@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { CartProvider } from "@/components/cart-provider";
+import { SiteProvider } from "@/components/site-provider";
+import { readSite } from "@/lib/content";
 import { getLang } from "@/lib/lang";
 
 const themeBoot = `
@@ -27,11 +29,14 @@ export const dynamic = "force-dynamic";
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const lang = await getLang();
+  const site = readSite();
   return (
     <html lang={lang} data-theme="blue">
       <body>
         <Script id="theme-boot" strategy="beforeInteractive">{themeBoot}</Script>
-        <CartProvider>{children}</CartProvider>
+        <SiteProvider site={site}>
+          <CartProvider>{children}</CartProvider>
+        </SiteProvider>
       </body>
     </html>
   );

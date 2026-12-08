@@ -1,0 +1,454 @@
+{
+  "artist": {
+    "name": "Elīza Skutāne",
+    "email": "[e-pasts]",
+    "phone": "[tālrunis]",
+    "instagram": "https://www.instagram.com/elizaskutane/",
+    "facebook": ""
+  },
+  "categories": [
+    {
+      "id": "gleznas",
+      "lv": "Gleznas",
+      "en": "Paintings"
+    },
+    {
+      "id": "printi",
+      "lv": "Printi",
+      "en": "Prints"
+    },
+    {
+      "id": "citi",
+      "lv": "Citi",
+      "en": "Other"
+    }
+  ],
+  "works": [
+    {
+      "id": "stag",
+      "title": "Rudens briedis",
+      "titleEn": "Autumn stag",
+      "cat": "gleznas",
+      "medium": "[tehnika]",
+      "mediumEn": "[medium]",
+      "size": "[izmērs]",
+      "price": 150,
+      "img": "/img/stag.jpg",
+      "ar": 0.77,
+      "year": "[gads]",
+      "text": "[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]",
+      "textEn": "[Two or three lines about this work — where it came from and what it tells.]",
+      "similar": [
+        "pelicans",
+        "chamois",
+        "flamingo",
+        "squirrel"
+      ]
+    },
+    {
+      "id": "pelicans",
+      "title": "Pelikāni saulrietā",
+      "titleEn": "Pelicans at sunset",
+      "cat": "gleznas",
+      "medium": "[tehnika]",
+      "mediumEn": "[medium]",
+      "size": "[izmērs]",
+      "price": 140,
+      "img": "/img/pelicans.jpg",
+      "ar": 0.78,
+      "year": "[gads]",
+      "text": "[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]",
+      "textEn": "[Two or three lines about this work — where it came from and what it tells.]",
+      "similar": [
+        "stag",
+        "chamois",
+        "flamingo",
+        "squirrel"
+      ]
+    },
+    {
+      "id": "chamois",
+      "title": "Kalnu kaza",
+      "titleEn": "Chamois",
+      "cat": "gleznas",
+      "medium": "[tehnika]",
+      "mediumEn": "[medium]",
+      "size": "[izmērs]",
+      "price": 150,
+      "img": "/img/chamois.jpg",
+      "ar": 0.86,
+      "year": "[gads]",
+      "text": "[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]",
+      "textEn": "[Two or three lines about this work — where it came from and what it tells.]",
+      "similar": [
+        "stag",
+        "pelicans",
+        "flamingo",
+        "squirrel"
+      ]
+    },
+    {
+      "id": "flamingo",
+      "title": "Flamingo",
+      "titleEn": "Flamingo",
+      "cat": "gleznas",
+      "medium": "[tehnika]",
+      "mediumEn": "[medium]",
+      "size": "[izmērs]",
+      "price": 130,
+      "img": "/img/flamingo.jpg",
+      "ar": 0.63,
+      "year": "[gads]",
+      "text": "[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]",
+      "textEn": "[Two or three lines about this work — where it came from and what it tells.]",
+      "similar": [
+        "stag",
+        "pelicans",
+        "chamois",
+        "squirrel"
+      ]
+    },
+    {
+      "id": "squirrel",
+      "title": "Vāvere",
+      "titleEn": "Squirrel",
+      "cat": "gleznas",
+      "medium": "[tehnika]",
+      "mediumEn": "[medium]",
+      "size": "[izmērs]",
+      "price": 110,
+      "img": "/img/squirrel.jpg",
+      "ar": 1.37,
+      "year": "[gads]",
+      "text": "[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]",
+      "textEn": "[Two or three lines about this work — where it came from and what it tells.]",
+      "similar": [
+        "stag",
+        "pelicans",
+        "chamois",
+        "flamingo"
+      ]
+    },
+    {
+      "id": "owl",
+      "title": "Guļošā pūce",
+      "titleEn": "Sleeping owl",
+      "cat": "gleznas",
+      "medium": "[tehnika]",
+      "mediumEn": "[medium]",
+      "size": "[izmērs]",
+      "price": 130,
+      "img": "/img/owl.jpg",
+      "ar": 0.78,
+      "year": "[gads]",
+      "text": "[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]",
+      "textEn": "[Two or three lines about this work — where it came from and what it tells.]",
+      "similar": [
+        "stag",
+        "pelicans",
+        "chamois",
+        "flamingo"
+      ]
+    },
+    {
+      "id": "deer",
+      "title": "Stirna",
+      "titleEn": "Roe deer",
+      "cat": "gleznas",
+      "medium": "[tehnika]",
+      "mediumEn": "[medium]",
+      "size": "[izmērs]",
+      "price": 130,
+      "img": "/img/deer.jpg",
+      "ar": 0.77,
+      "year": "[gads]",
+      "text": "[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]",
+      "textEn": "[Two or three lines about this work — where it came from and what it tells.]",
+      "similar": [
+        "stag",
+        "pelicans",
+        "chamois",
+        "flamingo"
+      ]
+    },
+    {
+      "id": "lowtide",
+      "title": "Bēgums",
+      "titleEn": "Low tide",
+      "cat": "gleznas",
+      "medium": "[tehnika]",
+      "mediumEn": "[medium]",
+      "size": "[izmērs]",
+      "price": 140,
+      "img": "/img/lowtide.jpg",
+      "ar": 0.52,
+      "year": "[gads]",
+      "text": "[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]",
+      "textEn": "[Two or three lines about this work — where it came from and what it tells.]",
+      "similar": [
+        "stag",
+        "pelicans",
+        "chamois",
+        "flamingo"
+      ]
+    },
+    {
+      "id": "dragon",
+      "title": "Bārdainā agāma",
+      "titleEn": "Bearded dragon",
+      "cat": "gleznas",
+      "medium": "[tehnika]",
+      "mediumEn": "[medium]",
+      "size": "[izmērs]",
+      "price": 120,
+      "img": "/img/dragon.jpg",
+      "ar": 1.02,
+      "year": "[gads]",
+      "text": "[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]",
+      "textEn": "[Two or three lines about this work — where it came from and what it tells.]",
+      "similar": [
+        "stag",
+        "pelicans",
+        "chamois",
+        "flamingo"
+      ]
+    },
+    {
+      "id": "cotton",
+      "title": "Spilves",
+      "titleEn": "Cottongrass",
+      "cat": "gleznas",
+      "medium": "[tehnika]",
+      "mediumEn": "[medium]",
+      "size": "[izmērs]",
+      "price": 100,
+      "img": "/img/cotton.jpg",
+      "ar": 0.76,
+      "year": "[gads]",
+      "text": "[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]",
+      "textEn": "[Two or three lines about this work — where it came from and what it tells.]",
+      "similar": [
+        "stag",
+        "pelicans",
+        "chamois",
+        "flamingo"
+      ]
+    },
+    {
+      "id": "clownfish",
+      "title": "Klaunzivs",
+      "titleEn": "Clownfish",
+      "cat": "gleznas",
+      "medium": "[tehnika]",
+      "mediumEn": "[medium]",
+      "size": "[izmērs]",
+      "price": 120,
+      "img": "/img/clownfish.jpg",
+      "ar": 1.16,
+      "sold": true,
+      "year": "[gads]",
+      "text": "[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]",
+      "textEn": "[Two or three lines about this work — where it came from and what it tells.]",
+      "similar": [
+        "stag",
+        "pelicans",
+        "chamois",
+        "flamingo"
+      ]
+    },
+    {
+      "id": "p-stag",
+      "title": "Rudens briedis — prints",
+      "titleEn": "Autumn stag — print",
+      "cat": "printi",
+      "medium": "Prints",
+      "mediumEn": "Print",
+      "size": "[izmērs]",
+      "price": null,
+      "img": "/img/stag.jpg",
+      "ar": 0.77,
+      "year": "[gads]",
+      "text": "[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]",
+      "textEn": "[Two or three lines about this work — where it came from and what it tells.]",
+      "similar": [
+        "p-pelicans",
+        "p-flamingo"
+      ]
+    },
+    {
+      "id": "p-pelicans",
+      "title": "Pelikāni saulrietā — prints",
+      "titleEn": "Pelicans — print",
+      "cat": "printi",
+      "medium": "Prints",
+      "mediumEn": "Print",
+      "size": "[izmērs]",
+      "price": null,
+      "img": "/img/pelicans.jpg",
+      "ar": 0.78,
+      "year": "[gads]",
+      "text": "[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]",
+      "textEn": "[Two or three lines about this work — where it came from and what it tells.]",
+      "similar": [
+        "p-stag",
+        "p-flamingo"
+      ]
+    },
+    {
+      "id": "p-flamingo",
+      "title": "Flamingo — prints",
+      "titleEn": "Flamingo — print",
+      "cat": "printi",
+      "medium": "Prints",
+      "mediumEn": "Print",
+      "size": "[izmērs]",
+      "price": null,
+      "img": "/img/flamingo.jpg",
+      "ar": 0.63,
+      "year": "[gads]",
+      "text": "[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]",
+      "textEn": "[Two or three lines about this work — where it came from and what it tells.]",
+      "similar": [
+        "p-stag",
+        "p-pelicans"
+      ]
+    },
+    {
+      "id": "squirrels",
+      "title": "Lidvāveres",
+      "titleEn": "Flying squirrels",
+      "cat": "citi",
+      "medium": "Tuša uz kraftpapīra",
+      "mediumEn": "Ink on kraft paper",
+      "size": "[izmērs]",
+      "price": 100,
+      "img": "/img/squirrels.jpg",
+      "ar": 0.81,
+      "year": "[gads]",
+      "text": "[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]",
+      "textEn": "[Two or three lines about this work — where it came from and what it tells.]",
+      "similar": [
+        "gecko"
+      ]
+    },
+    {
+      "id": "gecko",
+      "title": "Gekons",
+      "titleEn": "Gecko",
+      "cat": "citi",
+      "medium": "Tuša uz kraftpapīra",
+      "mediumEn": "Ink on kraft paper",
+      "size": "[izmērs]",
+      "price": 100,
+      "img": "/img/gecko.jpg",
+      "ar": 1.21,
+      "year": "[gads]",
+      "text": "[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]",
+      "textEn": "[Two or three lines about this work — where it came from and what it tells.]",
+      "similar": [
+        "squirrels"
+      ]
+    }
+  ],
+  "shows": [
+    {
+      "id": "now",
+      "title": "[Izstādes nosaukums]",
+      "titleEn": "[Exhibition title]",
+      "place": "[Vieta, pilsēta]",
+      "placeEn": "[Venue, city]",
+      "text": "[Galerija, pilsēta · no — līdz. Pāris teikumi par izstādi.]",
+      "textEn": "[Gallery, city · from — until. A few sentences about the exhibition.]",
+      "dates": "[no — līdz]",
+      "year": "[2026]",
+      "img": "/img/lowtide.jpg",
+      "current": true
+    },
+    {
+      "id": "y2025a",
+      "title": "[Izstādes nosaukums]",
+      "titleEn": "[Exhibition title]",
+      "place": "[Vieta, pilsēta]",
+      "placeEn": "[Venue, city]",
+      "text": "",
+      "textEn": "",
+      "dates": "[2025]",
+      "year": "[2025]",
+      "img": "/img/stag.jpg",
+      "current": false
+    },
+    {
+      "id": "y2025b",
+      "title": "[Izstādes nosaukums]",
+      "titleEn": "[Exhibition title]",
+      "place": "[Vieta, pilsēta]",
+      "placeEn": "[Venue, city]",
+      "text": "",
+      "textEn": "",
+      "dates": "[2025]",
+      "year": "[2025]",
+      "img": "/img/pelicans.jpg",
+      "current": false
+    },
+    {
+      "id": "y2024a",
+      "title": "[Izstādes nosaukums]",
+      "titleEn": "[Exhibition title]",
+      "place": "[Vieta, pilsēta]",
+      "placeEn": "[Venue, city]",
+      "text": "",
+      "textEn": "",
+      "dates": "[2024]",
+      "year": "[2024]",
+      "img": "/img/deer.jpg",
+      "current": false
+    },
+    {
+      "id": "y2024b",
+      "title": "[Izstādes nosaukums]",
+      "titleEn": "[Exhibition title]",
+      "place": "[Vieta, pilsēta]",
+      "placeEn": "[Venue, city]",
+      "text": "",
+      "textEn": "",
+      "dates": "[2024]",
+      "year": "[2024]",
+      "img": "/img/owl.jpg",
+      "current": false
+    },
+    {
+      "id": "y2023",
+      "title": "[Izstādes nosaukums]",
+      "titleEn": "[Exhibition title]",
+      "place": "[Vieta, pilsēta]",
+      "placeEn": "[Venue, city]",
+      "text": "",
+      "textEn": "",
+      "dates": "[2023]",
+      "year": "[2023]",
+      "img": "/img/chamois.jpg",
+      "current": false
+    },
+    {
+      "id": "y2022",
+      "title": "[Izstādes nosaukums]",
+      "titleEn": "[Exhibition title]",
+      "place": "[Vieta, pilsēta]",
+      "placeEn": "[Venue, city]",
+      "text": "",
+      "textEn": "",
+      "dates": "[2022]",
+      "year": "[2022]",
+      "img": "/img/flamingo.jpg",
+      "current": false
+    }
+  ],
+  "hero": [
+    "stag",
+    "pelicans",
+    "chamois",
+    "flamingo",
+    "owl",
+    "deer"
+  ]
+}

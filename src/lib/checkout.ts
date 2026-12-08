@@ -1,6 +1,7 @@
 import "server-only";
 import { headers } from "next/headers";
-import { getWork, type Work } from "@/lib/catalog";
+import { getWork } from "@/lib/content";
+import type { Work } from "@/lib/site";
 
 const ID = /^[a-z0-9-]{1,40}$/;
 

@@ -2,12 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { HERO_IDS, formatPrice, getWork, type Work } from "@/lib/catalog";
+import { useSite } from "@/components/site-provider";
+import { formatPrice, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function Hero({ lang }: { lang: Lang }) {
   const t = copy[lang];
-  const works = HERO_IDS.map((id) => getWork(id)).filter((work): work is Work => Boolean(work));
+  const site = useSite();
+  const byId = new Map(site.works.map((work) => [work.id, work]));
+  const works = site.hero.map((id) => byId.get(id)).filter((work): work is Work => Boolean(work));
+  const [first, ...rest] = site.artist.name.split(" ");
   const [index, setIndex] = useState(0);
   const [mobile, setMobile] = useState(false);
 
@@ -46,7 +50,7 @@ export function Hero({ lang }: { lang: Lang }) {
       </div>
       <div className="hero-text">
         <p className="eyebrow" style={{ marginBottom: 28 }}>{t.eyebrow}</p>
-        <h1 className="display">Elīza<br />Skutāne</h1>
+        <h1 className="display">{first}<br />{rest.join(" ")}</h1>
         <p className="lead">{t.lead}</p>
         <Link href="/galerija" className="cta-link">
           <span className="round round--cta">

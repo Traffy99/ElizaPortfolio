@@ -1,21 +1,24 @@
 import Link from "next/link";
+import { readSite } from "@/lib/content";
+import { categoryName } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function Footer({ lang }: { lang: Lang }) {
   const t = copy[lang];
+  const site = readSite();
   return (
     <footer className="site-footer container reveal">
       <div className="footer-top">
         <div className="footer-col">
-          <b>Elīza Skutāne</b>
-          <span className="muted">{t.contactMail} · {t.contactPhone}</span>
+          <b>{site.artist.name}</b>
+          <span className="muted">{site.artist.email} · {site.artist.phone}</span>
         </div>
         <div className="footer-cols">
           <div className="footer-col">
             <b>{t.gallery}</b>
-            <Link href="/galerija?kat=gleznas">{t.paintings}</Link>
-            <Link href="/galerija?kat=printi">{t.prints}</Link>
-            <Link href="/galerija?kat=citi">{t.other}</Link>
+            {site.categories.map((item) => (
+              <Link key={item.id} href={`/galerija?kat=${item.id}`}>{categoryName(site.categories, item.id, lang)}</Link>
+            ))}
           </div>
           <div className="footer-col">
             <b>{t.info}</b>
@@ -25,8 +28,8 @@ export function Footer({ lang }: { lang: Lang }) {
           </div>
           <div className="footer-col">
             <b>{t.follow}</b>
-            <a href="https://www.instagram.com/elizaskutane/">Instagram</a>
-            <a href="#">Facebook</a>
+            {site.artist.instagram.startsWith("http") ? <a href={site.artist.instagram}>Instagram</a> : null}
+            {site.artist.facebook.startsWith("http") ? <a href={site.artist.facebook}>Facebook</a> : null}
           </div>
         </div>
       </div>
