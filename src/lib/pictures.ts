@@ -2,22 +2,31 @@ import sharp from "sharp";
 import fs from "fs";
 import path from "path";
 
-const markPath = path.join(process.cwd(), "public", "logo", "mark.png");
+const logoPath = path.join(process.cwd(), "public", "logo", "primary.png");
 
 let tilePromise: Promise<Buffer> | null = null;
 
 async function watermarkTile(): Promise<Buffer> {
-  const resized = await sharp(markPath).resize({ width: 150 }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const resized = await sharp(logoPath).resize({ width: 340 }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const data = resized.data;
   for (let i = 0; i < data.length; i += 4) {
-    data[i + 3] = Math.round(data[i + 3] * 0.1);
+    data[i] = 255;
+    data[i + 1] = 255;
+    data[i + 2] = 255;
+    data[i + 3] = Math.round(data[i + 3] * 0.2);
   }
   const logo = await sharp(data, { raw: { width: resized.info.width, height: resized.info.height, channels: 4 } }).png().toBuffer();
-  const tile = 300;
+  const padX = 28;
+  const padY = 22;
   return sharp({
-    create: { width: tile, height: tile, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
+    create: {
+      width: resized.info.width + padX * 2,
+      height: resized.info.height + padY * 2,
+      channels: 4,
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    },
   })
-    .composite([{ input: logo, left: Math.round((tile - resized.info.width) / 2), top: Math.round((tile - resized.info.height) / 2) }])
+    .composite([{ input: logo, left: padX, top: padY }])
     .png()
     .toBuffer();
 }
