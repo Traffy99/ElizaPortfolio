@@ -40,6 +40,7 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
         <header className={`site-header${open ? " open" : ""}`}>
           <Link href="/v2" className="brand"><span className="logo-slot">{v.logo}</span><b>{site.artist.name}</b></Link>
           <nav className="nav" aria-label={lang === "lv" ? "Galvenā navigācija" : "Main"}>
+            <Link className="ver-admin" href="/admin" onClick={() => setOpen(false)}>Admin</Link>
             {links.map((link) => (
               <Link key={link.href} href={link.href} aria-current={path === link.href ? "page" : undefined} onClick={() => setOpen(false)}>
                 {link.label}

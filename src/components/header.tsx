@@ -31,6 +31,7 @@ export function Header({ lang }: { lang: Lang }) {
     <header className={`site-header container${open ? " open" : ""}`}>
       <Link href="/" className="brand">{site.artist.name}</Link>
       <nav className="nav" aria-label={lang === "lv" ? "Galvenā navigācija" : "Main"}>
+        <Link className="ver-admin" href="/admin" onClick={() => setOpen(false)}>Admin</Link>
         {links.map((link) => (
           <Link
             key={link.label}
