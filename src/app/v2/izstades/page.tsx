@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PlaceLink } from "@/components/place-link";
 import { readSite } from "@/lib/content";
-import { currentShow, pastShows } from "@/lib/site";
+import { currentShow, pastShows, pick } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { v2copy } from "@/lib/v2-copy";
@@ -25,10 +25,10 @@ export default async function Page() {
           <div className="current">
             <div className="info card-alt">
               <span className="tag">{v.onView}</span>
-              <div><h2>{lang === "en" ? showing.titleEn : showing.title}</h2><p>{lang === "en" ? showing.textEn : showing.text}</p></div>
+              <div>{pick(showing.title, showing.titleEn, lang) ? <h2>{pick(showing.title, showing.titleEn, lang)}</h2> : null}{pick(showing.text, showing.textEn, lang) ? <p>{pick(showing.text, showing.textEn, lang)}</p> : null}</div>
               <div className="facts">
-                <div className="fact"><span>{v.place}</span><br /><b><PlaceLink show={showing} lang={lang} /></b></div>
-                <div className="fact"><span>{v.dates}</span><br /><b>{showing.dates}</b></div>
+                {pick(showing.place, showing.placeEn, lang) ? <div className="fact"><span>{v.place}</span><br /><b><PlaceLink show={showing} lang={lang} /></b></div> : null}
+                {showing.dates ? <div className="fact"><span>{v.dates}</span><br /><b>{showing.dates}</b></div> : null}
               </div>
             </div>
           </div>
@@ -39,7 +39,7 @@ export default async function Page() {
         <div className="past-grid">
           {past.map((item) => (
             <div className="past-card lift" key={item.id}>
-              <div className="txt"><span className="tag tag--outline">{item.year}</span><b>{lang === "en" ? item.titleEn : item.title}</b><span className="place"><PlaceLink show={item} lang={lang} /></span></div>
+              <div className="txt">{item.year ? <span className="tag tag--outline">{item.year}</span> : null}{pick(item.title, item.titleEn, lang) ? <b>{pick(item.title, item.titleEn, lang)}</b> : null}{pick(item.place, item.placeEn, lang) ? <span className="place"><PlaceLink show={item} lang={lang} /></span> : null}</div>
             </div>
           ))}
         </div>

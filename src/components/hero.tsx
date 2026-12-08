@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSite } from "@/components/site-provider";
-import { formatPrice, pick, type Work } from "@/lib/site";
+import { canBuy, formatPrice, line, pick, workTitle, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function Hero({ lang }: { lang: Lang }) {
@@ -46,12 +46,12 @@ export function Hero({ lang }: { lang: Lang }) {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </button>
         <span className="muted">{String(index + 1).padStart(2, "0")} / {String(works.length).padStart(2, "0")}</span>
-        {current ? <span>{(lang === "en" ? current.titleEn : current.title)} · {formatPrice(current.price)}</span> : null}
+        {current ? <span>{line([workTitle(current, lang), canBuy(current) ? formatPrice(current.price) : ""])}</span> : null}
       </div>
       <div className="hero-text">
-        <p className="eyebrow" style={{ marginBottom: 28 }}>{pick(site.home.eyebrow, site.home.eyebrowEn, lang)}</p>
+        {pick(site.home.eyebrow, site.home.eyebrowEn, lang) ? <p className="eyebrow" style={{ marginBottom: 28 }}>{pick(site.home.eyebrow, site.home.eyebrowEn, lang)}</p> : null}
         <h1 className="display">{first}<br />{rest.join(" ")}</h1>
-        <p className="lead">{pick(site.home.lead, site.home.leadEn, lang)}</p>
+        {pick(site.home.lead, site.home.leadEn, lang) ? <p className="lead">{pick(site.home.lead, site.home.leadEn, lang)}</p> : null}
         <Link href="/galerija" className="cta-link">
           <span className="round round--cta">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>

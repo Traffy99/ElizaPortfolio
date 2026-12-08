@@ -25,7 +25,7 @@ export function Offers({ lang }: { lang: Lang }) {
             onFocus={() => setActive(index)}
           >
             <span className="offer-num">0{index + 1}</span>
-            <span className="offer-body"><b>{pick(row.title, row.titleEn, lang)}</b><span>{pick(row.text, row.textEn, lang)}</span></span>
+            <span className="offer-body">{pick(row.title, row.titleEn, lang) ? <b>{pick(row.title, row.titleEn, lang)}</b> : null}{pick(row.text, row.textEn, lang) ? <span>{pick(row.text, row.textEn, lang)}</span> : null}</span>
             <span className="offer-arrow">→</span>
           </Link>
         ))}

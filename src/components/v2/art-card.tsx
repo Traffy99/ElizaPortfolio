@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
-import { categoryName, formatPrice, type Work } from "@/lib/site";
+import { canBuy, categoryName, formatPrice, line, workTitle, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 import { v2copy } from "@/lib/v2-copy";
 
@@ -23,7 +23,8 @@ export function ArtCard({
   const t = copy[lang];
   const v = v2copy[lang];
   const site = useSite();
-  const title = lang === "en" ? work.titleEn : work.title;
+  const title = workTitle(work, lang);
+  const meta = line([categoryName(site.categories, work.cat, lang), canBuy(work) ? formatPrice(work.price) : ""]);
   const { has, add } = useCart();
   const pressed = has(work.id);
   const badge = isNew ? <span className="tag">{v.fresh}</span> : null;
@@ -45,15 +46,15 @@ export function ArtCard({
       <div className="art-row">
         <div style={{ minWidth: 0 }}>
           <p className="t">{title}</p>
-          <p className="m">{categoryName(site.categories, work.cat, lang)} · {formatPrice(work.price)}</p>
+          {meta ? <p className="m">{meta}</p> : null}
         </div>
         {work.sold ? (
           <span className="sold">{t.sold}</span>
-        ) : (
+        ) : canBuy(work) ? (
           <button className="add-btn" type="button" aria-pressed={pressed} aria-label={`${t.add}: ${title}`} onClick={() => add(work.id)}>
             {pressed ? "✓" : "+"}
           </button>
-        )}
+        ) : null}
       </div>
     </article>
   );

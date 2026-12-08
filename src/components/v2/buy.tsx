@@ -6,7 +6,7 @@ import { useCart } from "@/components/cart-provider";
 import { copy, type Lang } from "@/lib/i18n";
 import { v2copy } from "@/lib/v2-copy";
 
-export function V2Buy({ id, lang, sold }: { id: string; lang: Lang; sold?: boolean }) {
+export function V2Buy({ id, lang, sold, buy }: { id: string; lang: Lang; sold?: boolean; buy: boolean }) {
   const t = copy[lang];
   const v = v2copy[lang];
   const { has, add } = useCart();
@@ -14,6 +14,7 @@ export function V2Buy({ id, lang, sold }: { id: string; lang: Lang; sold?: boole
   if (sold) {
     return <p className="sold-note">{v.soldLong} <a href="#kontakti">{t.similarOrder} →</a></p>;
   }
+  if (!buy) return null;
 
   async function pay() {
     add(id);

@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArtCard } from "@/components/v2/art-card";
 import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
-import { categoryName, formatPrice, type GalleryTab, type Work } from "@/lib/site";
+import { canBuy, categoryName, formatPrice, line, pick, type GalleryTab, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 import { v2copy } from "@/lib/v2-copy";
 
@@ -106,21 +106,21 @@ function Drawer({
   const v = v2copy[lang];
   const categories = useSite().categories;
   if (!work) return <div className="drawer" hidden />;
-  const title = lang === "en" ? work.titleEn : work.title;
-  const medium = lang === "en" ? work.mediumEn : work.medium;
+  const title = pick(work.title, work.titleEn, lang);
+  const meta = line([categoryName(categories, work.cat, lang), pick(work.medium, work.mediumEn, lang), work.size]);
   return (
     <div className="drawer" onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <aside role="dialog" aria-modal="true" aria-label={title}>
         <button className="close" type="button" aria-label={v.close} onClick={onClose} autoFocus>×</button>
         <div className="stage"><img src={work.img} alt={title} /></div>
-        <p className="muted" style={{ margin: 0, fontSize: "var(--fs-small)" }}>{categoryName(categories, work.cat, lang)} · {medium} · {work.size}</p>
+        {meta ? <p className="muted" style={{ margin: 0, fontSize: "var(--fs-small)" }}>{meta}</p> : null}
         <h2>{title}</h2>
-        <p className="price">{formatPrice(work.price)}</p>
+        {canBuy(work) ? <p className="price">{formatPrice(work.price)}</p> : null}
         {work.sold ? (
           <p className="sold-note">{v.soldLong}</p>
-        ) : (
+        ) : canBuy(work) ? (
           <button className="pill pill--btn" type="button" onClick={() => onAdd(work.id)}>{pressed ? inLabel : addLabel}</button>
-        )}
+        ) : null}
         <Link className="pill pill--outline" href={`/v2/darbi/${work.id}`}>{v.full}</Link>
       </aside>
     </div>

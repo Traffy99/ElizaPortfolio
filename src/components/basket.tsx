@@ -5,7 +5,7 @@ import { useState } from "react";
 import { beginCheckout } from "@/app/actions";
 import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
-import { formatPrice } from "@/lib/site";
+import { canBuy, formatPrice, workTitle } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function Basket({ lang }: { lang: Lang }) {
@@ -14,6 +14,7 @@ export function Basket({ lang }: { lang: Lang }) {
   const { ids, remove } = useCart();
   const [message, setMessage] = useState<string | null>(null);
   const works = ids.map((id) => site.works.find((work) => work.id === id)).filter((work) => work != null);
+  const payable = works.some((work) => canBuy(work));
 
   async function pay() {
     setMessage(null);
@@ -38,16 +39,16 @@ export function Basket({ lang }: { lang: Lang }) {
         <div className="basket-line" key={work.id}>
           <img src={work.img} alt="" />
           <div style={{ flex: 1 }}>
-            <Link href={`/darbi/${work.id}`}>{lang === "en" ? work.titleEn : work.title}</Link>
-            <p className="muted" style={{ margin: "6px 0 0" }}>{formatPrice(work.price)}</p>
+            <Link href={`/darbi/${work.id}`}>{workTitle(work, lang)}</Link>
+            {canBuy(work) ? <p className="muted" style={{ margin: "6px 0 0" }}>{formatPrice(work.price)}</p> : work.sold ? <p className="muted" style={{ margin: "6px 0 0" }}>{t.sold}</p> : null}
           </div>
           <button type="button" className="remove-btn" onClick={() => remove(work.id)}>{t.remove}</button>
         </div>
       ))}
-      <button type="button" className="cta-link" style={{ marginTop: 32 }} onClick={pay}>
+      {payable ? <button type="button" className="cta-link" style={{ marginTop: 32 }} onClick={pay}>
         <span className="round round--cta">→</span>
         {t.checkout}
-      </button>
+      </button> : null}
       {message ? <p role="alert" className="muted" style={{ marginTop: 16 }}>{message}</p> : null}
     </div>
   );

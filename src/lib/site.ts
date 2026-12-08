@@ -96,7 +96,15 @@ export type Site = {
 export type GalleryTab = string;
 
 export function formatPrice(price: number | null): string {
-  return price == null ? "€[—]" : `€${price}`;
+  return price == null ? "" : `€${price}`;
+}
+
+export function canBuy(work: Work): boolean {
+  return work.sold !== true && work.price != null;
+}
+
+export function line(parts: Array<string | null | undefined | false>): string {
+  return parts.map((part) => (typeof part === "string" ? part.trim() : "")).filter(Boolean).join(" · ");
 }
 
 export function galleryTab(value: string | undefined, ids: string[]): string {
@@ -127,7 +135,7 @@ export function similarWorks(site: Site, work: Work): Work[] {
 }
 
 export function workTitle(work: Work, lang: "lv" | "en"): string {
-  return lang === "en" ? work.titleEn : work.title;
+  return pick(work.title, work.titleEn, lang);
 }
 
 export function showTitle(show: Show, lang: "lv" | "en"): string {
@@ -135,7 +143,9 @@ export function showTitle(show: Show, lang: "lv" | "en"): string {
 }
 
 export function pick(lv: string, en: string, lang: "lv" | "en"): string {
-  return lang === "en" ? en : lv;
+  const primary = lang === "en" ? en : lv;
+  const other = lang === "en" ? lv : en;
+  return primary.trim() || other.trim();
 }
 
 export function orderedWorks(works: Work[], ids: string[]): Work[] {

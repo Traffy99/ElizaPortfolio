@@ -277,6 +277,11 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
   }
 
   async function save() {
+    if (site.works.some((item) => !item.title.trim() || !item.img)) {
+      setBad(true);
+      setStatus("Katram darbam vajag nosaukumu un bildi.");
+      return;
+    }
     setBusy(true);
     setStatus("");
     setBad(false);
@@ -393,8 +398,8 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
                     {site.categories.map((item) => <option key={item.id} value={item.id}>{item.lv}</option>)}
                   </select>
                 </label>
-                <label>
-                  Cena, € (tukšs — nav cenas)
+                {work.sold ? null : <label>
+                  Cena, € (tukšs — nevar pirkt)
                   <input
                     inputMode="numeric"
                     value={work.price ?? ""}
@@ -403,7 +408,7 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
                       patchWork(work.id, { price: raw === "" ? null : Number(raw) });
                     }}
                   />
-                </label>
+                </label>}
                 <Field label="Tehnika" value={work.medium} onChange={(medium) => patchWork(work.id, { medium })} />
                 <Field label="Medium" value={work.mediumEn} onChange={(mediumEn) => patchWork(work.id, { mediumEn })} />
                 <Field label="Izmērs" value={work.size} onChange={(size) => patchWork(work.id, { size })} />
@@ -412,7 +417,7 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
               <Field label="Apraksts" value={work.text} onChange={(text) => patchWork(work.id, { text })} area />
               <Field label="Description" value={work.textEn} onChange={(textEn) => patchWork(work.id, { textEn })} area />
               <label className="adm-check">
-                <input type="checkbox" checked={Boolean(work.sold)} onChange={(event) => patchWork(work.id, { sold: event.target.checked })} />
+                <input type="checkbox" checked={Boolean(work.sold)} onChange={(event) => patchWork(work.id, event.target.checked ? { sold: true, price: null } : { sold: false })} />
                 Pārdots
               </label>
               <p style={{ margin: 0 }}>Bilde</p>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BuyBox } from "@/components/buy-box";
 import { getWork, readSite } from "@/lib/content";
-import { categoryName, formatPrice, similarWorks, workTitle } from "@/lib/site";
+import { canBuy, categoryName, formatPrice, pick, similarWorks, workTitle } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 
@@ -22,7 +22,9 @@ export default async function WorkPage({ params }: Props) {
   const site = readSite();
   const t = copy[lang];
   const title = workTitle(work, lang);
-  const medium = lang === "en" ? work.mediumEn : work.medium;
+  const medium = pick(work.medium, work.mediumEn, lang);
+  const text = pick(work.text, work.textEn, lang);
+  const price = canBuy(work) ? formatPrice(work.price) : "";
   const similar = similarWorks(site, work);
 
   return (
@@ -36,24 +38,24 @@ export default async function WorkPage({ params }: Props) {
             <Link href="/galerija">{t.gallery.toUpperCase()}</Link> / {categoryName(site.categories, work.cat, lang).toUpperCase()}
           </p>
           <h1>{title}</h1>
-          <p className="work-price">{formatPrice(work.price)}</p>
-          <p className="work-desc">{lang === "en" ? work.textEn : work.text}</p>
+          {price ? <p className="work-price">{price}</p> : null}
+          {text ? <p className="work-desc">{text}</p> : null}
           {work.sold ? (
             <p className="muted" style={{ margin: "16px 0 0", fontSize: "var(--fs-small)" }}>
               {t.soldLine} <Link href="/#kontakti" style={{ color: "var(--fg)" }}>{t.similarOrder} →</Link>
             </p>
-          ) : (
+          ) : canBuy(work) ? (
             <BuyBox id={work.id} lang={lang} />
-          )}
+          ) : null}
           <dl className="specs">
-            <div className="spec"><dt>{t.size}</dt><dd>{work.size}</dd></div>
-            <div className="spec"><dt>{t.medium}</dt><dd>{medium}</dd></div>
-            <div className="spec"><dt>{t.year}</dt><dd>{work.year}</dd></div>
+            {work.size ? <div className="spec"><dt>{t.size}</dt><dd>{work.size}</dd></div> : null}
+            {medium ? <div className="spec"><dt>{t.medium}</dt><dd>{medium}</dd></div> : null}
+            {work.year ? <div className="spec"><dt>{t.year}</dt><dd>{work.year}</dd></div> : null}
             <div className="spec"><dt>{t.delivery}</dt><dd><Link href="/piegade">{t.shipValue} →</Link></dd></div>
           </dl>
         </div>
       </section>
-      <section className="container section reveal" style={{ paddingBottom: 160 }}>
+      {similar.length > 0 ? <section className="container section reveal" style={{ paddingBottom: 160 }}>
         <div className="section-head" style={{ marginBottom: 64 }}>
           <h2 className="label">{t.similar}</h2>
           <Link href="/galerija" style={{ fontSize: "var(--fs-small)" }}>{t.allWorks} →</Link>
@@ -62,11 +64,11 @@ export default async function WorkPage({ params }: Props) {
           {similar.map((item) => (
             <Link key={item.id} href={`/darbi/${item.id}`}>
               <img src={item.img} alt="" width={Math.round(340 * item.ar)} height={340} />
-              <span>{workTitle(item, lang)} <span className="muted">· {formatPrice(item.price)}</span></span>
+              <span>{workTitle(item, lang)}{canBuy(item) ? <span className="muted"> · {formatPrice(item.price)}</span> : null}</span>
             </Link>
           ))}
         </div>
-      </section>
+      </section> : null}
     </>
   );
 }

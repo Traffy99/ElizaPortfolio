@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
-import { categoryName, formatPrice, orderedWorks, type GalleryTab, type Work } from "@/lib/site";
+import { canBuy, categoryName, formatPrice, line, orderedWorks, workTitle, type GalleryTab, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function WorkGrid({ lang, variant, tab: initial = "visi" }: { lang: Lang; variant: "home" | "gallery"; tab?: GalleryTab }) {
@@ -53,8 +53,9 @@ export function WorkGrid({ lang, variant, tab: initial = "visi" }: { lang: Lang;
         {columns.map((column, index) => (
           <div className="stagger-col" key={index}>
             {column.map((work, row) => {
-              const title = lang === "en" ? work.titleEn : work.title;
+              const title = workTitle(work, lang);
               const pressed = has(work.id);
+              const meta = line([categoryName(site.categories, work.cat, lang), canBuy(work) ? formatPrice(work.price) : ""]);
               return (
                 <article className="card reveal" key={work.id} style={{ ["--d" as string]: `${row * 70}ms` }}>
                   <Link href={`/darbi/${work.id}`} className="zoom">
@@ -63,15 +64,15 @@ export function WorkGrid({ lang, variant, tab: initial = "visi" }: { lang: Lang;
                   <div className="card-row">
                     <div>
                       <p className="card-title">{title}</p>
-                      <p className="card-meta">{categoryName(site.categories, work.cat, lang)} · {formatPrice(work.price)}</p>
+                      {meta ? <p className="card-meta">{meta}</p> : null}
                     </div>
                     {work.sold ? (
                       <span className="sold">{t.sold}</span>
-                    ) : (
+                    ) : canBuy(work) ? (
                       <button className="add-btn" type="button" aria-pressed={pressed} aria-label={`${t.add}: ${title}`} onClick={() => add(work.id)}>
                         {pressed ? "✓" : "+"}
                       </button>
-                    )}
+                    ) : null}
                   </div>
                 </article>
               );

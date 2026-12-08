@@ -3,7 +3,7 @@ import { PlaceLink } from "@/components/place-link";
 import { ArrowIcon } from "@/components/v2/frame";
 import { WorkRail } from "@/components/v2/rail";
 import { readSite } from "@/lib/content";
-import { categoryName, currentShow, formatPrice, pastShows, pick, workTitle } from "@/lib/site";
+import { canBuy, categoryName, currentShow, formatPrice, pastShows, pick, workTitle } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { v2copy } from "@/lib/v2-copy";
@@ -24,15 +24,15 @@ export default async function V2Page() {
           <Link href={`/v2/darbi/${featured.id}`} className="hero-art zoom">
             <img src={featured.img} alt={workTitle(featured, lang)} />
             <span className="bar">
-              <span className="pill pill--bg"><b>{workTitle(featured, lang)}</b>&nbsp;· {formatPrice(featured.price)}</span>
+              <span className="pill pill--bg"><b>{workTitle(featured, lang)}</b>{canBuy(featured) ? <>&nbsp;· {formatPrice(featured.price)}</> : null}</span>
               <span className="pill pill--btn">{v.seeWork} →</span>
             </span>
           </Link>
         ) : null}
         <div className="hero-side">
           <div className="intro card-alt">
-            <p className="kicker" style={{ margin: 0 }}>{pick(site.home.eyebrow, site.home.eyebrowEn, lang)}</p>
-            <div><h1>{pick(site.home.title, site.home.titleEn, lang)}</h1><p className="lead">{pick(site.home.lead, site.home.leadEn, lang)}</p></div>
+            {pick(site.home.eyebrow, site.home.eyebrowEn, lang) ? <p className="kicker" style={{ margin: 0 }}>{pick(site.home.eyebrow, site.home.eyebrowEn, lang)}</p> : null}
+            <div>{pick(site.home.title, site.home.titleEn, lang) ? <h1>{pick(site.home.title, site.home.titleEn, lang)}</h1> : null}{pick(site.home.lead, site.home.leadEn, lang) ? <p className="lead">{pick(site.home.lead, site.home.leadEn, lang)}</p> : null}</div>
             <Link href="/v2/galerija" className="pill pill--btn">{t.toGallery} →</Link>
           </div>
           <div className="mini-row">
@@ -88,14 +88,17 @@ export default async function V2Page() {
         <div className="commission">
           <div className="copy">
             <p className="kicker">{v.orders}</p>
-            <h2 className="h2">{pick(site.home.commissionTitle, site.home.commissionTitleEn, lang)}</h2>
-            <p className="lead">{pick(site.home.commissionLead, site.home.commissionLeadEn, lang)}</p>
+            {pick(site.home.commissionTitle, site.home.commissionTitleEn, lang) ? <h2 className="h2">{pick(site.home.commissionTitle, site.home.commissionTitleEn, lang)}</h2> : null}
+            {pick(site.home.commissionLead, site.home.commissionLeadEn, lang) ? <p className="lead">{pick(site.home.commissionLead, site.home.commissionLeadEn, lang)}</p> : null}
             <a href="#kontakti" className="pill pill--btn">{v.apply} →</a>
           </div>
           <div className="steps">
-            {site.home.steps.map((step, index) => (
-              <div className="step" key={index}><span className="n">0{index + 1}</span><span><b>{pick(step.title, step.titleEn, lang)}</b><span className="d">{pick(step.text, step.textEn, lang)}</span></span></div>
-            ))}
+            {site.home.steps.map((step, index) => {
+              const title = pick(step.title, step.titleEn, lang);
+              const text = pick(step.text, step.textEn, lang);
+              if (!title && !text) return null;
+              return <div className="step" key={index}><span className="n">0{index + 1}</span><span>{title ? <b>{title}</b> : null}{text ? <span className="d">{text}</span> : null}</span></div>;
+            })}
           </div>
         </div>
       </section>
@@ -107,7 +110,7 @@ export default async function V2Page() {
           <a href="#kontakti" className="more-link">{v.learn} →</a>
         </div>
         {site.business.map((card) => (
-          <div className="biz-card lift zoom" key={card.id}><span className="ph"><img src={card.img} alt="" /></span><div className="txt"><b>{pick(card.title, card.titleEn, lang)}</b><p>{pick(card.text, card.textEn, lang)}</p></div></div>
+          <div className="biz-card lift zoom" key={card.id}><span className="ph"><img src={card.img} alt="" /></span><div className="txt">{pick(card.title, card.titleEn, lang) ? <b>{pick(card.title, card.titleEn, lang)}</b> : null}{pick(card.text, card.textEn, lang) ? <p>{pick(card.text, card.textEn, lang)}</p> : null}</div></div>
         ))}
       </section>
 
@@ -116,7 +119,7 @@ export default async function V2Page() {
         <div className="shows">
           {showing ? <div className="show is-now lift"><span className="when">{t.now}</span><span><b>{lang === "en" ? showing.titleEn : showing.title}</b><span className="place"><PlaceLink show={showing} lang={lang} /></span></span></div> : null}
           {past.map((show) => (
-            <div className="show lift" key={show.id}><span className="when">{show.year}</span><span><b>{lang === "en" ? show.titleEn : show.title}</b><span className="place"><PlaceLink show={show} lang={lang} /></span></span></div>
+            <div className="show lift" key={show.id}>{show.year ? <span className="when">{show.year}</span> : null}<span>{pick(show.title, show.titleEn, lang) ? <b>{pick(show.title, show.titleEn, lang)}</b> : null}{pick(show.place, show.placeEn, lang) ? <span className="place"><PlaceLink show={show} lang={lang} /></span> : null}</span></div>
           ))}
         </div>
       </section>
@@ -125,7 +128,7 @@ export default async function V2Page() {
         <img src={site.home.portrait} alt={site.artist.name} />
         <div className="quote">
           <p className="kicker" style={{ margin: 0 }}>{t.about}</p>
-          <p className="q">{pick(site.home.quote, site.home.quoteEn, lang)}</p>
+          {pick(site.home.quote, site.home.quoteEn, lang) ? <p className="q">{pick(site.home.quote, site.home.quoteEn, lang)}</p> : null}
           <div className="sig"><span>{site.artist.name}</span></div>
         </div>
       </section>

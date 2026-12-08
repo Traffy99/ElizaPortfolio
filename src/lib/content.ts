@@ -20,12 +20,14 @@ function workOf(value: unknown, categories: Set<string>): Work | null {
   const id = text(raw.id, 48);
   const cat = text(raw.cat, 48);
   const img = text(raw.img, 180);
-  if (!idRe.test(id) || !categories.has(cat) || !imgRe.test(img)) return null;
+  const title = text(raw.title, 120);
+  if (!idRe.test(id) || !categories.has(cat) || !imgRe.test(img) || !title) return null;
+  const sold = raw.sold === true;
   const price = raw.price == null || raw.price === "" ? null : Number(raw.price);
   const ar = Number(raw.ar);
   return {
     id,
-    title: text(raw.title, 120),
+    title,
     titleEn: text(raw.titleEn, 120),
     cat,
     medium: text(raw.medium, 80),
@@ -34,10 +36,10 @@ function workOf(value: unknown, categories: Set<string>): Work | null {
     year: text(raw.year, 40),
     text: text(raw.text, 2000),
     textEn: text(raw.textEn, 2000),
-    price: price != null && Number.isFinite(price) && price >= 0 ? Math.round(price) : null,
+    price: sold || price == null || !Number.isFinite(price) || price < 0 ? null : Math.round(price),
     img,
     ar: Number.isFinite(ar) && ar > 0.2 && ar < 4 ? ar : 0.8,
-    sold: raw.sold === true,
+    sold,
     similar: Array.isArray(raw.similar) ? raw.similar.filter((item): item is string => typeof item === "string") : [],
   };
 }

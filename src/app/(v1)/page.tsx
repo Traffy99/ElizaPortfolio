@@ -39,7 +39,7 @@ export default async function HomePage() {
           {past.map((show) => (
             <div className="tl-item reveal" key={show.id}>
               <span className="tl-dot" />
-              <span className="tl-when">{show.year}</span>
+              {show.year ? <span className="tl-when">{show.year}</span> : null}
               <span className="tl-title">{lang === "en" ? show.titleEn : show.title}</span>
               <span className="tl-place"><PlaceLink show={show} lang={lang} /></span>
             </div>
@@ -50,7 +50,7 @@ export default async function HomePage() {
         <img className="about-photo reveal" src={site.home.portrait} alt={site.artist.name} />
         <div className="about-card reveal">
           <h2 className="label" style={{ marginBottom: 18 }}>{t.about}</h2>
-          <p>{pick(site.home.about, site.home.aboutEn, lang)}</p>
+          {pick(site.home.about, site.home.aboutEn, lang) ? <p>{pick(site.home.about, site.home.aboutEn, lang)}</p> : null}
         </div>
       </section>
       <section id="kontakti" className="container section reveal">

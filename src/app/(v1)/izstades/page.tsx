@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PastShows } from "@/components/past-shows";
 import { PlaceLink } from "@/components/place-link";
 import { readSite } from "@/lib/content";
-import { currentShow } from "@/lib/site";
+import { currentShow, pick } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 
@@ -22,9 +22,9 @@ export default async function ShowsPage() {
         <section className="container current">
           <div className="current-info reveal">
             <p className="now">{t.onView}</p>
-            <h2>{lang === "en" ? showing.titleEn : showing.title}</h2>
-            <p className="desc">{lang === "en" ? showing.textEn : showing.text}</p>
-            <p className="desc"><PlaceLink show={showing} lang={lang} /> · {showing.dates}</p>
+            {pick(showing.title, showing.titleEn, lang) ? <h2>{pick(showing.title, showing.titleEn, lang)}</h2> : null}
+            {pick(showing.text, showing.textEn, lang) ? <p className="desc">{pick(showing.text, showing.textEn, lang)}</p> : null}
+            {pick(showing.place, showing.placeEn, lang) || showing.dates ? <p className="desc">{pick(showing.place, showing.placeEn, lang) ? <PlaceLink show={showing} lang={lang} /> : null}{pick(showing.place, showing.placeEn, lang) && showing.dates ? " · " : ""}{showing.dates}</p> : null}
           </div>
         </section>
       ) : null}
