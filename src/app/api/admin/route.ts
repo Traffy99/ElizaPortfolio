@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { listImages, readSite, writeSite } from "@/lib/content";
+import { draftIsPublished, listImages, publishSite, readDraft, writeDraft } from "@/lib/content";
 
 function allowed(request: Request): boolean {
   const site = request.headers.get("sec-fetch-site");
@@ -7,7 +7,8 @@ function allowed(request: Request): boolean {
 }
 
 export async function GET() {
-  return NextResponse.json({ site: readSite(), images: listImages() });
+  const site = readDraft();
+  return NextResponse.json({ site, images: listImages(), published: draftIsPublished(site) });
 }
 
 export async function POST(request: Request) {
@@ -18,9 +19,16 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
+  const payload = body && typeof body === "object" ? (body as { action?: unknown; site?: unknown }) : {};
+  const action = payload.action === "publish" ? "publish" : payload.action === "save" ? "save" : "";
+  if (!action) return NextResponse.json({ ok: false }, { status: 400 });
   try {
-    const site = writeSite(body);
-    return NextResponse.json({ ok: true, site });
+    if (action === "publish") {
+      const site = publishSite(payload.site);
+      return NextResponse.json({ ok: true, site, published: true });
+    }
+    const saved = writeDraft(payload.site);
+    return NextResponse.json({ ok: true, site: saved.site, published: saved.published });
   } catch {
     return NextResponse.json({ ok: false }, { status: 400 });
   }

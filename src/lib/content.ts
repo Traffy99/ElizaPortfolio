@@ -4,6 +4,7 @@ import path from "path";
 import type { Block, Category, Home, Show, Site, Step, Work } from "@/lib/site";
 
 const file = path.join(process.cwd(), "content", "site.json");
+const draftFile = path.join(process.cwd(), "content", "draft.json");
 const imageDir = path.join(process.cwd(), "public", "img");
 const idRe = /^[a-z0-9-]{1,48}$/;
 const imgRe = /^\/img\/[a-zA-Z0-9._-]+$/;
@@ -21,7 +22,7 @@ function workOf(value: unknown, categories: Set<string>): Work | null {
   const cat = text(raw.cat, 48);
   const img = text(raw.img, 180);
   const title = text(raw.title, 120);
-  if (!idRe.test(id) || !categories.has(cat) || !imgRe.test(img) || !title) return null;
+  if (!idRe.test(id) || !categories.has(cat) || !imgRe.test(img)) return null;
   const sold = raw.sold === true;
   const price = raw.price == null || raw.price === "" ? null : Number(raw.price);
   const ar = Number(raw.ar);
@@ -224,16 +225,48 @@ export function readSite(): Site {
   return site;
 }
 
+function writeJson(target: string, site: Site) {
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  const tmp = `${target}.tmp`;
+  fs.writeFileSync(tmp, `${JSON.stringify(site, null, 2)}\n`);
+  fs.renameSync(tmp, target);
+}
+
 export function writeSite(value: unknown): Site {
   const site = normalizeSite(value);
   if (!site) throw new Error("invalid");
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  const next = `${JSON.stringify(site, null, 2)}\n`;
-  const tmp = `${file}.tmp`;
-  fs.writeFileSync(tmp, next);
-  fs.renameSync(tmp, file);
+  writeJson(file, site);
   cache = { mtime: fs.statSync(file).mtimeMs, site };
   return site;
+}
+
+export function readDraft(): Site {
+  if (!fs.existsSync(draftFile)) return readSite();
+  try {
+    const site = normalizeSite(JSON.parse(fs.readFileSync(draftFile, "utf8")));
+    return site ?? readSite();
+  } catch {
+    return readSite();
+  }
+}
+
+export function draftIsPublished(site: Site): boolean {
+  return JSON.stringify(site) === JSON.stringify(readSite());
+}
+
+export function writeDraft(value: unknown): { site: Site; published: boolean } {
+  const site = normalizeSite(value);
+  if (!site) throw new Error("invalid");
+  writeJson(draftFile, site);
+  return { site, published: draftIsPublished(site) };
+}
+
+export function publishSite(value: unknown): Site {
+  const site = normalizeSite(value);
+  if (!site || site.works.some((work) => !work.title.trim() || !work.img)) throw new Error("invalid");
+  const live = writeSite(site);
+  writeJson(draftFile, live);
+  return live;
 }
 
 export function getWork(id: string): Work | undefined {

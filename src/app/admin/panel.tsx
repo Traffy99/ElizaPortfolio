@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Block, Category, Home, Show, Site, Work } from "@/lib/site";
 
 type Section = "hero" | "works" | "shows" | "categories" | "offers" | "about";
@@ -141,7 +141,39 @@ function Pictures({
   );
 }
 
-export function AdminPanel({ initial, images }: { initial: Site; images: string[] }) {
+function Confirm({
+  title,
+  label,
+  onCancel,
+  onConfirm,
+}: {
+  title: string;
+  label: string;
+  onCancel: () => void;
+  onConfirm: () => void;
+}) {
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") onCancel();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onCancel]);
+
+  return (
+    <div className="adm-modal" onClick={onCancel}>
+      <div className="adm-modal-card adm-confirm" role="dialog" aria-modal="true" aria-label={title} onClick={(event) => event.stopPropagation()}>
+        <b>{title}</b>
+        <div className="adm-actions">
+          <button className="adm-ghost" type="button" onClick={onCancel}>Atcelt</button>
+          <button className="adm-danger" type="button" onClick={onConfirm}>{label}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function AdminPanel({ initial, published, images }: { initial: Site; published: boolean; images: string[] }) {
   const router = useRouter();
   const [site, setSite] = useState(initial);
   const [pics, setPics] = useState(images);
@@ -151,6 +183,11 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [bad, setBad] = useState(false);
+  const [phase, setPhase] = useState<"saving" | "saved" | "published">(published ? "published" : "saved");
+  const [ask, setAsk] = useState<{ title: string; label: string; run: () => void } | null>(null);
+  const savedJson = useRef(JSON.stringify(initial));
+  const siteRef = useRef(site);
+  siteRef.current = site;
   const [catLv, setCatLv] = useState("");
   const [catEn, setCatEn] = useState("");
   const [workFilter, setWorkFilter] = useState("visi");
@@ -320,7 +357,37 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
     image.src = path;
   }
 
-  async function save() {
+  function confirmDelete(title: string, run: () => void, label = "Dzēst") {
+    setAsk({ title, label, run });
+  }
+
+  useEffect(() => {
+    const snapshot = site;
+    const json = JSON.stringify(snapshot);
+    if (json === savedJson.current) return;
+    setPhase("saving");
+    const timer = window.setTimeout(async () => {
+      const res = await fetch("/api/admin", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: "save", site: snapshot }),
+      });
+      if (JSON.stringify(siteRef.current) !== json) return;
+      if (!res.ok) {
+        setBad(true);
+        setStatus("Neizdevās saglabāt melnrakstu.");
+        return;
+      }
+      const data = (await res.json()) as { published?: boolean };
+      savedJson.current = json;
+      setBad(false);
+      setStatus("");
+      setPhase(data.published ? "published" : "saved");
+    }, 700);
+    return () => window.clearTimeout(timer);
+  }, [site]);
+
+  async function publish() {
     if (site.works.some((item) => !item.title.trim() || !item.img)) {
       setBad(true);
       setStatus("Katram darbam vajag nosaukumu un bildi.");
@@ -332,17 +399,18 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
     const res = await fetch("/api/admin", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(site),
+      body: JSON.stringify({ action: "publish", site }),
     });
     setBusy(false);
     if (!res.ok) {
       setBad(true);
-      setStatus("Neizdevās saglabāt. Pārbaudi, vai katram darbam ir kategorija un bilde.");
+      setStatus("Neizdevās publicēt. Pārbaudi, vai katram darbam ir nosaukums, kategorija un bilde.");
       return;
     }
     const data = (await res.json()) as { site: Site };
+    savedJson.current = JSON.stringify(data.site);
     setSite(data.site);
-    setStatus("Saglabāts failā content/site.json.");
+    setPhase("published");
     router.refresh();
   }
 
@@ -359,9 +427,10 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
         </nav>
         <span className="grow" />
         <Link href="/">Uz vietni</Link>
-        <button className="adm-save" type="button" disabled={busy} onClick={save}>{busy ? "Saglabā…" : "Saglabāt"}</button>
+        <span className={`adm-state${phase === "published" ? " is-live" : ""}`}>{phase === "saving" ? "Saglabā…" : phase === "published" ? "Publicēts" : "Saglabāts"}</span>
+        <button className="adm-save" type="button" disabled={busy || phase === "published"} onClick={publish}>{busy ? "Publicē…" : "Publicēt"}</button>
       </header>
-      <p className="adm-note">Spied Saglabāt, lai izmaiņas parādās vietnē.</p>
+      <p className="adm-note">Izmaiņas saglabājas pašas. Vietnē tās parādās pēc Publicēt.</p>
       <p className={`adm-status${bad ? " bad" : ""}`}>{status}</p>
 
       {section === "categories" ? (
@@ -385,8 +454,8 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
                     />
                   </div>
                   <div className="adm-actions">
-                    {item.img ? <button className="adm-ghost" type="button" onClick={() => setSite({ ...site, categories: site.categories.map((row) => row.id === item.id ? { ...row, img: "" } : row) })}>Noņemt bildi</button> : null}
-                    <button className="adm-danger" type="button" disabled={used || site.categories.length < 2} onClick={() => removeCategory(item.id)}>Dzēst</button>
+                    {item.img ? <button className="adm-ghost" type="button" onClick={() => confirmDelete("Noņemt šo bildi?", () => setSite({ ...site, categories: site.categories.map((row) => row.id === item.id ? { ...row, img: "" } : row) }), "Noņemt")}>Noņemt bildi</button> : null}
+                    <button className="adm-danger" type="button" disabled={used || site.categories.length < 2} onClick={() => confirmDelete("Dzēst šo kategoriju?", () => removeCategory(item.id))}>Dzēst</button>
                     {used ? <p className="adm-hint">Kategoriju nevar dzēst, kamēr tajā ir darbi.</p> : null}
                   </div>
                 </div>
@@ -477,7 +546,7 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
                   </label>
                 ))}
               </div>
-              <div className="adm-actions"><button className="adm-danger" type="button" onClick={() => removeWork(work.id)}>Dzēst darbu</button></div>
+              <div className="adm-actions"><button className="adm-danger" type="button" onClick={() => confirmDelete("Dzēst šo darbu?", () => removeWork(work.id))}>Dzēst darbu</button></div>
             </div>
           ) : <p>Izvēlies darbu vai pievieno jaunu.</p>}
         </div>
@@ -515,10 +584,10 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
                 <button
                   className="adm-danger"
                   type="button"
-                  onClick={() => {
+                  onClick={() => confirmDelete("Dzēst šo izstādi?", () => {
                     setSite({ ...site, shows: site.shows.filter((item) => item.id !== show.id) });
                     setShowId("");
-                  }}
+                  })}
                 >
                   Dzēst izstādi
                 </button>
@@ -548,7 +617,7 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
                   <span className="adm-actions">
                     <button className="adm-ghost" type="button" disabled={index === 0} onClick={() => moveIds("hero", item.id, -1)}>Augšup</button>
                     <button className="adm-ghost" type="button" disabled={index === heroWorks.length - 1} onClick={() => moveIds("hero", item.id, 1)}>Lejup</button>
-                    <button className="adm-danger" type="button" onClick={() => toggleId("hero", item.id)}>Noņemt</button>
+                    <button className="adm-danger" type="button" onClick={() => confirmDelete("Noņemt no izceltajiem?", () => toggleId("hero", item.id), "Noņemt")}>Noņemt</button>
                   </span>
                 </li>
               ))}
@@ -572,7 +641,7 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
                   <span className="adm-actions">
                     <button className="adm-ghost" type="button" disabled={index === 0} onClick={() => moveIds("newest", item.id, -1)}>Augšup</button>
                     <button className="adm-ghost" type="button" disabled={index === newestWorks.length - 1} onClick={() => moveIds("newest", item.id, 1)}>Lejup</button>
-                    <button className="adm-danger" type="button" onClick={() => toggleId("newest", item.id)}>Noņemt</button>
+                    <button className="adm-danger" type="button" onClick={() => confirmDelete("Noņemt no jaunākajiem?", () => toggleId("newest", item.id), "Noņemt")}>Noņemt</button>
                   </span>
                 </li>
               ))}
@@ -631,7 +700,7 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
                 <div style={{ gridColumn: "1 / -1" }}>
                   <Pictures images={pics} value={item.img} onPick={(img) => patchBlock("offers", item.id, { img })} onUpload={(file) => upload(file, (img) => patchBlock("offers", item.id, { img }))} />
                 </div>
-                <div className="adm-actions"><button className="adm-danger" type="button" onClick={() => setSite({ ...site, offers: site.offers.filter((row) => row.id !== item.id) })}>Dzēst rindu</button></div>
+                <div className="adm-actions"><button className="adm-danger" type="button" onClick={() => confirmDelete("Dzēst šo rindu?", () => setSite({ ...site, offers: site.offers.filter((row) => row.id !== item.id) }))}>Dzēst rindu</button></div>
               </div>
             ))}
           </div>
@@ -649,7 +718,7 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
                 <div style={{ gridColumn: "1 / -1" }}>
                   <Pictures images={pics} value={item.img} onPick={(img) => patchBlock("business", item.id, { img })} onUpload={(file) => upload(file, (img) => patchBlock("business", item.id, { img }))} />
                 </div>
-                <div className="adm-actions"><button className="adm-danger" type="button" onClick={() => setSite({ ...site, business: site.business.filter((row) => row.id !== item.id) })}>Dzēst kartīti</button></div>
+                <div className="adm-actions"><button className="adm-danger" type="button" onClick={() => confirmDelete("Dzēst šo kartīti?", () => setSite({ ...site, business: site.business.filter((row) => row.id !== item.id) }))}>Dzēst kartīti</button></div>
               </div>
             ))}
           </div>
@@ -671,6 +740,17 @@ export function AdminPanel({ initial, images }: { initial: Site; images: string[
             ))}
           </div>
         </div>
+      ) : null}
+      {ask ? (
+        <Confirm
+          title={ask.title}
+          label={ask.label}
+          onCancel={() => setAsk(null)}
+          onConfirm={() => {
+            ask.run();
+            setAsk(null);
+          }}
+        />
       ) : null}
     </>
   );

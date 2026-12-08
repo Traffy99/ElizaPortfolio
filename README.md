@@ -17,7 +17,7 @@ Open http://127.0.0.1:3847.
 
 Two designs share the paintings. `/` is version 1, the dark walk. `/v2` is version 2, rounded cards and a bento home. The `v1 / v2` link in the header switches design and stays on the same page. `Admin` next to it opens `/admin`. Notes for version 2 are in `design/v2.md`.
 
-Paintings, exhibitions, categories, the home highlight order, the newest-works row, the about portrait, the offer and business photos, and the artist’s name and contacts live in `content/site.json`. Images live in `public/img`. `/admin` edits those files. There is no database.
+Paintings, exhibitions, categories, the home highlight order, the newest-works row, the about portrait, the offer and business photos, and the artist’s name and contacts live in `content/site.json`. Images live in `public/img`. `/admin` keeps a draft in `content/draft.json` and writes `content/site.json` only when she publishes. There is no database.
 
 Add `?preview=1` to show the colour swatches. `?theme=green` (or any of the nine theme names) sets the colour for that visit.
 

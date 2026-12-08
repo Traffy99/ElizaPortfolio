@@ -40,6 +40,17 @@
   border-radius: 999px;
 }
 .adm-save { background: #e98a15; color: #1c1915; font-weight: 650; }
+.adm-state {
+  font-size: 13px;
+  color: #d9d2c5;
+  border: 1px solid #6d675c;
+  border-radius: 999px;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+.adm-state.is-live { color: #f3efe6; border-color: #f3efe6; }
+.adm-confirm { width: min(420px, 100%); }
+.adm-confirm b { font-size: 18px; }
 .adm-save:disabled { opacity: 0.55; cursor: wait; }
 .adm-ghost { border-color: currentColor; }
 .adm-danger { border-color: #9a3b2f; color: #9a3b2f; }
