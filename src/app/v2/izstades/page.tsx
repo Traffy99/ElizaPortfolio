@@ -22,16 +22,21 @@ export default async function Page() {
         <p className="crumb"><Link href="/v2">{v.home}</Link> / {t.shows}</p>
         <h1 className="h-page" style={{ marginBottom: 32 }}>{t.shows}</h1>
         {showing ? (
-          <div className="current">
-            <img className="ph" src={showing.img} alt="" />
-            <div className="info card-alt">
-              <span className="tag">{v.onView}</span>
-              <div>{pick(showing.title, showing.titleEn, lang) ? <h2>{pick(showing.title, showing.titleEn, lang)}</h2> : null}{pick(showing.text, showing.textEn, lang) ? <p>{pick(showing.text, showing.textEn, lang)}</p> : null}</div>
+          <div className="cta-band">
+            <div className="cta-top">
+              <div>
+                <span className="tag">{v.onView}</span>
+                {pick(showing.title, showing.titleEn, lang) ? <h2>{pick(showing.title, showing.titleEn, lang)}</h2> : null}
+                {pick(showing.text, showing.textEn, lang) ? <p>{pick(showing.text, showing.textEn, lang)}</p> : null}
+              </div>
+              <img className="cta-photo" src={showing.img} alt="" />
+            </div>
+            {pick(showing.place, showing.placeEn, lang) || showing.dates ? (
               <div className="facts">
                 {pick(showing.place, showing.placeEn, lang) ? <div className="fact"><span>{v.place}</span><br /><b><PlaceLink show={showing} lang={lang} /></b></div> : null}
                 {showing.dates ? <div className="fact"><span>{v.dates}</span><br /><b>{showing.dates}</b></div> : null}
               </div>
-            </div>
+            ) : null}
           </div>
         ) : null}
       </section>
@@ -40,8 +45,8 @@ export default async function Page() {
         <div className="past-grid">
           {past.map((item) => (
             <div className="past-card lift" key={item.id}>
-              <span className="ph"><img src={item.img} alt="" /></span>
               <div className="txt">{item.year ? <span className="tag tag--outline">{item.year}</span> : null}{pick(item.title, item.titleEn, lang) ? <b>{pick(item.title, item.titleEn, lang)}</b> : null}{pick(item.place, item.placeEn, lang) ? <span className="place"><PlaceLink show={item} lang={lang} /></span> : null}</div>
+              <img className="ph" src={item.img} alt="" />
             </div>
           ))}
         </div>
