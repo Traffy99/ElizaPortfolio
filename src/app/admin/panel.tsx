@@ -141,6 +141,55 @@ function Pictures({
   );
 }
 
+function AddWorks({
+  title,
+  works,
+  onAdd,
+}: {
+  title: string;
+  works: Work[];
+  onAdd: (id: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <>
+      <div className="adm-actions">
+        <button className="adm-ghost" type="button" onClick={() => setOpen(true)}>Pievienot</button>
+      </div>
+      {open ? (
+        <div className="adm-modal" onClick={() => setOpen(false)}>
+          <div className="adm-modal-card" role="dialog" aria-modal="true" aria-label={title} onClick={(event) => event.stopPropagation()}>
+            <div className="adm-modal-head">
+              <b>{title}</b>
+              <button className="adm-ghost" type="button" onClick={() => setOpen(false)}>Aizvērt</button>
+            </div>
+            {works.length === 0 ? <p className="adm-hint">Visi darbi jau ir pievienoti.</p> : (
+              <div className="adm-pick">
+                {works.map((item) => (
+                  <button key={item.id} type="button" onClick={() => onAdd(item.id)}>
+                    <img src={item.img} alt="" />
+                    <span>{item.title || item.id}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+}
+
 function Confirm({
   title,
   label,
@@ -529,23 +578,24 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
                 onUpload={(file) => upload(file, (img, ar) => patchWork(work.id, ar ? { img, ar } : { img }))}
               />
               <p style={{ margin: "8px 0 0" }}>Līdzīgi darbi</p>
-              <div className="adm-checks">
-                {site.works.filter((item) => item.id !== work.id).map((item) => (
-                  <label key={item.id}>
-                    <input
-                      type="checkbox"
-                      checked={work.similar.includes(item.id)}
-                      onChange={(event) => {
-                        const similar = event.target.checked
-                          ? [...work.similar, item.id]
-                          : work.similar.filter((id) => id !== item.id);
-                        patchWork(work.id, { similar });
-                      }}
-                    />
-                    {item.title || item.id}
-                  </label>
-                ))}
-              </div>
+              {work.similar.length > 0 ? <ol className="adm-hero">
+                {work.similar.map((id) => {
+                  const item = site.works.find((row) => row.id === id);
+                  if (!item) return null;
+                  return (
+                    <li key={id}>
+                      <img src={item.img} alt="" />
+                      <span style={{ flex: 1 }}>{item.title || item.id}</span>
+                      <button className="adm-danger" type="button" onClick={() => confirmDelete("Noņemt līdzīgo darbu?", () => patchWork(work.id, { similar: work.similar.filter((other) => other !== id) }), "Noņemt")}>Noņemt</button>
+                    </li>
+                  );
+                })}
+              </ol> : null}
+              <AddWorks
+                title="Līdzīgi darbi"
+                works={site.works.filter((item) => item.id !== work.id && !work.similar.includes(item.id))}
+                onAdd={(id) => patchWork(work.id, { similar: [...work.similar, id] })}
+              />
               <div className="adm-actions"><button className="adm-danger" type="button" onClick={() => confirmDelete("Dzēst šo darbu?", () => removeWork(work.id))}>Dzēst darbu</button></div>
             </div>
           ) : <p>Izvēlies darbu vai pievieno jaunu.</p>}
@@ -622,14 +672,11 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
                 </li>
               ))}
             </ol>
-            <div className="adm-checks">
-              {site.works.filter((item) => !site.hero.includes(item.id)).map((item) => (
-                <label key={item.id}>
-                  <input type="checkbox" checked={false} onChange={() => toggleId("hero", item.id)} />
-                  {item.title || item.id}
-                </label>
-              ))}
-            </div>
+            <AddWorks
+              title="Pievienot izceltajiem"
+              works={site.works.filter((item) => !site.hero.includes(item.id))}
+              onAdd={(id) => toggleId("hero", id)}
+            />
           </div>
           <div className="adm-card">
             <p className="adm-hint">Jaunākie darbi abās versijās. Cilnes filtrē šo sarakstu.</p>
@@ -646,14 +693,11 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
                 </li>
               ))}
             </ol>
-            <div className="adm-checks">
-              {site.works.filter((item) => !site.newest.includes(item.id)).map((item) => (
-                <label key={item.id}>
-                  <input type="checkbox" checked={false} onChange={() => toggleId("newest", item.id)} />
-                  {item.title || item.id}
-                </label>
-              ))}
-            </div>
+            <AddWorks
+              title="Pievienot jaunākajiem"
+              works={site.works.filter((item) => !site.newest.includes(item.id))}
+              onAdd={(id) => toggleId("newest", id)}
+            />
           </div>
         </div>
       ) : null}
