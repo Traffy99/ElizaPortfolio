@@ -1,10 +1,9 @@
 import { notFound } from "next/navigation";
-import { ContactForm } from "@/components/contact-form";
+import { ContactBand } from "@/components/v2/frame";
 import { readSite } from "@/lib/content";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { pick } from "@/lib/site";
-import { v2copy } from "@/lib/v2-copy";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -16,7 +15,6 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function OfferPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const lang = await getLang();
-  const v = v2copy[lang];
   const offer = readSite().offers.find((item) => item.id === id);
   if (!offer) notFound();
   const title = pick(offer.title, offer.titleEn, lang);
@@ -30,13 +28,7 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
       <div className="offer-photos">
         {photos.map((src, index) => <img key={`${src}-${index}`} src={src} alt="" />)}
       </div>
-      <div className="cta-band">
-        <div>
-          <h2>{v.contactTitle}</h2>
-          <p>{v.contactLead}</p>
-        </div>
-        <ContactForm lang={lang} />
-      </div>
+      <ContactBand lang={lang} image={photos[0]} />
     </article>
   );
 }

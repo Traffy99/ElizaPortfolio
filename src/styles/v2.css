@@ -360,11 +360,14 @@ html[data-theme="steel"] .v2-root{
 .v2-root .about .quote{padding:32px}
 }
 .v2-root #kontakti{margin-top:48px}
-.v2-root .cta-band{background:var(--alt);color:var(--fg);border-radius:var(--r-xl);padding:72px 56px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:40px}
+.v2-root .cta-band{background:var(--alt);color:var(--fg);border-radius:var(--r-xl);padding:56px;display:flex;flex-direction:column;align-items:stretch;gap:32px}
+.v2-root .cta-top{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.v2-root .cta-top > div{min-width:0;flex:1 1 auto}
+.v2-root .cta-photo{flex:0 0 200px;width:200px;height:150px;object-fit:cover;border-radius:18px}
 .v2-root .cta-band h1,.v2-root .cta-band h2{margin:0;color:var(--badge);font-size:var(--fs-cta);line-height:1.02;font-weight:700;letter-spacing:var(--ls-tight)}
 .v2-root .cta-band p{margin:14px 0 0;font-size:18px;color:var(--fg)}
-@media (max-width:900px){.v2-root #kontakti{margin-top:32px}.v2-root .cta-band{padding:40px 28px}
-}
+.v2-root .cta-band .mail-form{max-width:none;width:100%;margin-top:0}
+@media (max-width:900px){.v2-root #kontakti{margin-top:32px}.v2-root .cta-band{padding:32px 24px}.v2-root .cta-photo{flex-basis:140px;width:140px;height:108px}}
 .v2-root .site-footer{padding:56px 8px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;font-size:var(--fs-body)}
 .v2-root .site-footer .name{margin:0;font-size:40px;font-weight:700;letter-spacing:var(--ls-tight)}
 .v2-root .site-footer .contact{margin:12px 0 0;color:var(--muted)}

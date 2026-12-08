@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
-import { categoryName } from "@/lib/site";
+import { categoryName, isShown } from "@/lib/site";
 import { ContactForm } from "@/components/contact-form";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { VersionSwitch } from "@/components/version-switch";
@@ -18,6 +18,25 @@ const Arrow = () => (
 
 export function ArrowIcon() {
   return <Arrow />;
+}
+
+export function ContactBand({ lang, heading = "h2", image }: { lang: Lang; heading?: "h1" | "h2"; image?: string }) {
+  const v = v2copy[lang];
+  const site = useSite();
+  const photo = image || site.works.find(isShown)?.img || site.home.portrait;
+  const Title = heading;
+  return (
+    <div className="cta-band">
+      <div className="cta-top">
+        <div>
+          <Title>{v.contactTitle}</Title>
+          <p>{v.contactLead}</p>
+        </div>
+        {photo ? <img className="cta-photo" src={photo} alt="" /> : null}
+      </div>
+      <ContactForm lang={lang} />
+    </div>
+  );
 }
 
 export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactNode }) {
@@ -70,10 +89,7 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
       <main className={path === "/v2" ? undefined : "inner"}>{children}</main>
       {path === "/v2/kontakti" || path.startsWith("/v2/piedavajums/") ? null : (
         <section id="kontakti" className="container">
-          <div className="cta-band">
-            <div><h2>{v.missed}</h2><p>{v.missedSub}</p></div>
-            <ContactForm lang={lang} />
-          </div>
+          <ContactBand lang={lang} />
         </section>
       )}
       <div className="container">
