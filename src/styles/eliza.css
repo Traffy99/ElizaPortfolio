@@ -391,7 +391,6 @@ main.inner{padding-top:40px}
   .hero-text{animation:rise .85s var(--ease) both}
   .hero-track-wrap{animation:fade 1s .08s var(--ease) both}
   .hero-controls{animation:rise .7s .16s var(--ease) both}
-  .cookie{animation:rise .45s var(--ease) both}
   html.motion .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
   html.motion .reveal.is-in{opacity:1;transform:none}
 }
@@ -406,12 +405,7 @@ main.inner{padding-top:40px}
 .basket-list{padding-top:24px}
 .basket-line{display:flex;gap:24px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
 .basket-line img{height:120px;width:auto}
-.cookie{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;width:min(420px,calc(100% - 40px));background:var(--alt);padding:18px 22px}
-@media (max-width:560px){.cookie{left:12px;right:12px;width:auto}}
 @media (max-width:900px){
   .site-header{flex-wrap:nowrap}
   .header-tools{margin-left:auto;flex-shrink:0}
 }
-.cookie p{margin:0;font-size:var(--fs-small);max-width:640px}
-.cookie-actions{display:flex;gap:12px}
-.cookie-actions button{min-height:44px;padding:10px 16px;border:1px solid var(--line);background:transparent;color:var(--fg)}
