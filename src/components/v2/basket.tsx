@@ -26,24 +26,27 @@ export function V2Basket({ lang }: { lang: Lang }) {
   }
 
   if (works.length === 0) {
-    return <p style={{ marginTop: 28 }}>{t.emptyBasket} <Link className="v2-textlink" href="/v2/galerija">{t.gallery}</Link></p>;
+    return <p style={{ marginTop: 24 }}>{t.emptyBasket} <Link className="more-link" href="/v2/galerija">{t.gallery}</Link></p>;
   }
 
   return (
     <div>
-      {works.map((work) => (
-        <div className="v2-row" key={work.id}>
-          <img src={work.img} alt="" />
-          <Link href={`/v2/darbi/${work.id}`}><b>{lang === "en" ? work.titleEn : work.title}</b></Link>
-          <span className="v2-kind">{t.kind[work.cat]}</span>
-          <span className="v2-money">{formatPrice(work.price)}</span>
-          <button type="button" className="v2-add" onClick={() => remove(work.id)} aria-label={t.basket}>×</button>
-        </div>
-      ))}
-      <div className="v2-actions">
-        <button type="button" onClick={pay}>{t.checkout}</button>
+      <div className="bento-grid" style={{ marginTop: 28 }}>
+        {works.map((work) => {
+          const title = lang === "en" ? work.titleEn : work.title;
+          return (
+            <article className="art-card lift r2" key={work.id}>
+              <Link className="art-frame" href={`/v2/darbi/${work.id}`}><img src={work.img} alt={title} /></Link>
+              <div className="art-row">
+                <div><p className="t">{title}</p><p className="m">{formatPrice(work.price)}</p></div>
+                <button className="add-btn" type="button" onClick={() => remove(work.id)} aria-label={t.basket}>×</button>
+              </div>
+            </article>
+          );
+        })}
       </div>
-      {message ? <p>{message}</p> : null}
+      <button className="pill pill--btn" type="button" style={{ marginTop: 28 }} onClick={pay}>{t.checkout}</button>
+      {message ? <p className="muted">{message}</p> : null}
     </div>
   );
 }

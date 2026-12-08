@@ -4,50 +4,89 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
+import { ThemeSwitch } from "@/components/theme-switch";
 import { VersionSwitch } from "@/components/version-switch";
 import { copy, type Lang } from "@/lib/i18n";
+import { v2copy } from "@/lib/v2-copy";
+
+const Arrow = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+);
+
+export function ArrowIcon() {
+  return <Arrow />;
+}
 
 export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   const t = copy[lang];
-  const path = usePathname();
+  const v = v2copy[lang];
+  const path = usePathname() || "/v2";
   const { ids } = useCart();
   const [open, setOpen] = useState(false);
-  const next = encodeURIComponent(path || "/v2");
+  const next = encodeURIComponent(path);
   const links = [
     { href: "/v2/galerija", label: t.gallery },
+    { href: "/v2#pasutijumi", label: v.orders },
+    { href: "/v2#uznemumiem", label: t.business },
     { href: "/v2/izstades", label: t.shows },
     { href: "/v2#kontakti", label: t.contact },
   ];
 
   return (
     <div className={`v2-root${open ? " open" : ""}`}>
-      <div className="v2-wrap">
-        <header className="v2-bar">
-          <Link href="/v2" className="v2-name">Elīza Skutāne</Link>
-          <nav className="v2-nav" aria-label={lang === "lv" ? "Galvenā navigācija" : "Main"}>
+      <div className="container header-wrap">
+        <header className={`site-header${open ? " open" : ""}`}>
+          <Link href="/v2" className="brand"><span className="logo-slot">{v.logo}</span><b>Elīza Skutāne</b></Link>
+          <nav className="nav" aria-label={lang === "lv" ? "Galvenā navigācija" : "Main"}>
             {links.map((link) => (
               <Link key={link.href} href={link.href} aria-current={path === link.href ? "page" : undefined} onClick={() => setOpen(false)}>
                 {link.label}
               </Link>
             ))}
-          </nav>
-          <div className="v2-tools">
-            <VersionSwitch className="v2-ver" />
-            <span>
-              <a href={`/api/lang?to=lv&next=${next}`} aria-current={lang === "lv" ? "true" : undefined}>LV</a>
+            <span className="nav-lang">
+              <a href={`/api/lang?to=lv&next=${next}`} aria-current={lang === "lv" ? "true" : undefined} lang="lv">LV</a>
               {" / "}
-              <a href={`/api/lang?to=en&next=${next}`} aria-current={lang === "en" ? "true" : undefined}>EN</a>
+              <a href={`/api/lang?to=en&next=${next}`} aria-current={lang === "en" ? "true" : undefined} lang="en">EN</a>
             </span>
-            <Link href="/v2/grozs">{t.basket} {ids.length}</Link>
-            <button className="v2-menu" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>{t.menu}</button>
+          </nav>
+          <div className="header-tools">
+            <VersionSwitch />
+            <span className="lang">
+              <a href={`/api/lang?to=lv&next=${next}`} aria-current={lang === "lv" ? "true" : undefined} lang="lv">LV</a>
+              {" / "}
+              <a href={`/api/lang?to=en&next=${next}`} aria-current={lang === "en" ? "true" : undefined} lang="en">EN</a>
+            </span>
+            <Link href="/v2/grozs" className="basket">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+              {t.basket} · {ids.length}
+            </Link>
+            <button className="menu-btn" type="button" aria-expanded={open} aria-label={t.menu} onClick={() => setOpen((value) => !value)}>☰</button>
           </div>
         </header>
-        {children}
-        <footer className="v2-foot">
-          <span>Elīza Skutāne · {t.contactMail}</span>
-          <span>v1 / v2</span>
-        </footer>
       </div>
+      <main>{children}</main>
+      <section id="kontakti" className="container">
+        <div className="cta-band">
+          <div><h2>{v.missed}</h2><p>{v.missedSub}</p></div>
+          <a className="pill" href="mailto:">{v.write} →</a>
+        </div>
+      </section>
+      <div className="container">
+        <footer className="site-footer">
+          <div><p className="name">Elīza Skutāne</p><p className="contact">{t.contactMail} · {t.contactPhone}</p></div>
+          <div className="footer-cols">
+            <div className="footer-col"><b>{t.gallery}</b><Link href="/v2/galerija">{t.paintings}</Link><Link href="/v2/galerija">{t.prints}</Link><Link href="/v2/galerija">{t.other}</Link></div>
+            <div className="footer-col"><b>{t.info}</b><Link href="/piegade">{t.shipping}</Link><Link href="/noteikumi">{t.terms}</Link><Link href="/privatums">{t.privacy}</Link></div>
+            <div className="footer-col"><b>{t.follow}</b><a href="https://www.instagram.com/elizaskutane/">Instagram</a><a href="#">Facebook</a></div>
+          </div>
+        </footer>
+        <div className="footer-bottom">
+          <span>© 2026 Elīza Skutāne</span>
+          <span>{v.payLine}</span>
+          <span><b>{lang === "lv" ? "LV" : "EN"}</b> / {lang === "lv" ? "EN" : "LV"}</span>
+        </div>
+      </div>
+      <ThemeSwitch />
     </div>
   );
 }

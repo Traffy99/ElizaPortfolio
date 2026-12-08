@@ -4,12 +4,16 @@ import { useState } from "react";
 import { beginCheckout } from "@/app/actions";
 import { useCart } from "@/components/cart-provider";
 import { copy, type Lang } from "@/lib/i18n";
+import { v2copy } from "@/lib/v2-copy";
 
-export function V2Buy({ id, lang }: { id: string; lang: Lang }) {
+export function V2Buy({ id, lang, sold }: { id: string; lang: Lang; sold?: boolean }) {
   const t = copy[lang];
+  const v = v2copy[lang];
   const { has, add } = useCart();
   const [error, setError] = useState<string | null>(null);
-  const pressed = has(id);
+  if (sold) {
+    return <p className="sold-note">{v.soldLong} <a href="/v2#pasutijumi">{t.similarOrder} →</a></p>;
+  }
 
   async function pay() {
     add(id);
@@ -25,10 +29,10 @@ export function V2Buy({ id, lang }: { id: string; lang: Lang }) {
   }
 
   return (
-    <div className="v2-actions">
-      <button type="button" onClick={() => add(id)}>{pressed ? t.added : t.add}</button>
-      <button type="button" onClick={pay}>{t.buyNow}</button>
-      {error ? <span>{error}</span> : null}
+    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      <button className="pill pill--btn add" type="button" onClick={() => add(id)}>{has(id) ? v.inBasket : t.add}</button>
+      <button className="pill pill--outline" type="button" onClick={pay}>{t.buyNow}</button>
+      {error ? <p className="muted">{error}</p> : null}
     </div>
   );
 }

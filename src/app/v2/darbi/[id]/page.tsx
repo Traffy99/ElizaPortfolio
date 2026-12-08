@@ -5,6 +5,7 @@ import { V2Buy } from "@/components/v2/buy";
 import { WORKS, formatPrice, getWork } from "@/lib/catalog";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+import { v2copy } from "@/lib/v2-copy";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -18,36 +19,43 @@ export default async function Page({ params }: Props) {
   if (!work) notFound();
   const lang = await getLang();
   const t = copy[lang];
+  const v = v2copy[lang];
   const title = lang === "en" ? work.titleEn : work.title;
-  const similar = WORKS.filter((item) => item.id !== work.id && item.cat === work.cat).slice(0, 4);
+  const similar = WORKS.filter((item) => item.id !== work.id && item.cat !== "printi");
 
   return (
     <>
-      <article className="v2-work">
-        <img src={work.img} alt={title} />
-        <div>
-          <p className="v2-kicker">{t.kind[work.cat]}</p>
-          <h1>{title}</h1>
-          <p className="v2-price">{formatPrice(work.price)}</p>
-          <p className="v2-note">[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]</p>
-          {work.sold ? <p className="v2-sold" style={{ marginTop: 24 }}>{t.soldLine}</p> : <V2Buy id={work.id} lang={lang} />}
-          <div className="v2-facts">
-            <div className="v2-fact"><span>{t.size}</span><b>{work.size}</b></div>
-            <div className="v2-fact"><span>{t.medium}</span><b>{lang === "en" ? work.mediumEn : work.medium}</b></div>
-            <div className="v2-fact"><span>{t.year}</span><b>{t.yearValue}</b></div>
+      <section className="container work">
+        <div className="work-stage"><img src={work.img} alt={title} /></div>
+        <div className="work-side">
+          <div className="work-main card-alt">
+            <p className="crumb"><Link href="/v2/galerija">{t.gallery}</Link> / {t.kind[work.cat]}</p>
+            <h1>{title}</h1>
+            <p className="price">{formatPrice(work.price)}</p>
+            <p className="desc">{v.desc}</p>
+            <V2Buy id={work.id} lang={lang} sold={work.sold} />
+          </div>
+          <dl className="specs card-alt">
+            <dt>{t.size}</dt><dd>{work.size}</dd>
+            <dt>{t.medium}</dt><dd>{lang === "en" ? work.mediumEn : work.medium}</dd>
+            <dt>{t.year}</dt><dd>{t.yearValue}</dd>
+          </dl>
+          <div className="delivery">
+            <span><b>{v.ship}</b> · {v.shipValue}</span>
+            <Link href="/piegade">{v.more} →</Link>
           </div>
         </div>
-      </article>
-      <section className="v2-block">
-        <p className="v2-label">{t.similar}</p>
-        {similar.map((item) => (
-          <Link className="v2-row" key={item.id} href={`/v2/darbi/${item.id}`}>
-            <img src={item.img} alt="" />
-            <b>{lang === "en" ? item.titleEn : item.title}</b>
-            <span className="v2-kind">{t.kind[item.cat]}</span>
-            <span className="v2-money">{formatPrice(item.price)}</span>
-          </Link>
-        ))}
+      </section>
+      <section className="block similar" style={{ paddingTop: "var(--section-gap)" }}>
+        <div className="container"><h2 className="h2-sm" style={{ marginBottom: 32 }}>{t.similar}</h2></div>
+        <div className="rail">
+          {similar.map((item) => (
+            <Link className="art-card lift" key={item.id} href={`/v2/darbi/${item.id}`}>
+              <span className="art-frame"><img src={item.img} alt="" /></span>
+              <span className="art-row"><b style={{ fontSize: 15 }}>{lang === "en" ? item.titleEn : item.title}</b><span style={{ fontSize: 15 }}>{formatPrice(item.price)}</span></span>
+            </Link>
+          ))}
+        </div>
       </section>
     </>
   );

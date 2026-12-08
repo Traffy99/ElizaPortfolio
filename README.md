@@ -15,7 +15,7 @@ npm run dev
 
 Open http://127.0.0.1:3847.
 
-Two designs share the paintings. `/` is version 1, the dark walk. `/v2` is version 2, the light wall. The `v1 / v2` link in the header switches design and stays on the same page. The brief for version 2 is in `design/v2.md`.
+Two designs share the paintings. `/` is version 1, the dark walk. `/v2` is version 2, rounded cards and a bento home. The `v1 / v2` link in the header switches design and stays on the same page. Notes for version 2 are in `design/v2.md`.
 
 Add `?preview=1` to show the colour swatches. `?theme=green` (or any of the nine theme names) sets the colour for that visit.
 
