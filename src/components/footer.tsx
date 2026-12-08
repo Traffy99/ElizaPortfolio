@@ -13,9 +13,9 @@ export function Footer({ lang }: { lang: Lang }) {
         <div className="footer-cols">
           <div className="footer-col">
             <b>{t.gallery}</b>
-            <Link href="/galerija">{t.paintings}</Link>
-            <Link href="/galerija">{t.prints}</Link>
-            <Link href="/galerija">{t.other}</Link>
+            <Link href="/galerija?kat=gleznas">{t.paintings}</Link>
+            <Link href="/galerija?kat=printi">{t.prints}</Link>
+            <Link href="/galerija?kat=citi">{t.other}</Link>
           </div>
           <div className="footer-col">
             <b>{t.info}</b>

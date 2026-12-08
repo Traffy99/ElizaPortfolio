@@ -1,17 +1,30 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import { useCart } from "@/components/cart-provider";
-import { WORKS, formatPrice, type Category, type Work } from "@/lib/catalog";
+import { WORKS, formatPrice, type Category, type GalleryTab, type Work } from "@/lib/catalog";
 import { copy, type Lang } from "@/lib/i18n";
 
 const TABS = ["visi", "gleznas", "printi", "citi"] as const;
 
-export function WorkGrid({ lang, variant }: { lang: Lang; variant: "home" | "gallery" }) {
+export function WorkGrid({ lang, variant, tab: initial = "visi" }: { lang: Lang; variant: "home" | "gallery"; tab?: GalleryTab }) {
   const t = copy[lang];
+  const router = useRouter();
+  const path = usePathname();
   const { has, add } = useCart();
-  const [tab, setTab] = useState<(typeof TABS)[number]>("visi");
+  const [tab, setTab] = useState<GalleryTab>(initial);
+
+  useEffect(() => {
+    setTab(initial);
+  }, [initial]);
+
+  function choose(id: GalleryTab) {
+    setTab(id);
+    if (variant !== "gallery") return;
+    router.replace(id === "visi" ? path : `${path}?kat=${id}`, { scroll: false });
+  }
   const labels = { visi: t.all, gleznas: t.paintings, printi: t.prints, citi: t.other };
   const limit = variant === "home" ? 6 : undefined;
   const counts = variant === "gallery";
@@ -27,7 +40,7 @@ export function WorkGrid({ lang, variant }: { lang: Lang; variant: "home" | "gal
   const tabs = (
     <div className="tabs" role="tablist">
       {TABS.map((id) => (
-        <button key={id} role="tab" className="tab" type="button" aria-selected={tab === id} onClick={() => setTab(id)}>
+        <button key={id} role="tab" className="tab" type="button" aria-selected={tab === id} onClick={() => choose(id)}>
           {labels[id]}
           {counts ? <span className="count"> {id === "visi" ? WORKS.length : WORKS.filter((work) => work.cat === (id as Category)).length}</span> : null}
         </button>

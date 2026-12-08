@@ -76,7 +76,7 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
         <footer className="site-footer">
           <div><p className="name">Elīza Skutāne</p><p className="contact">{t.contactMail} · {t.contactPhone}</p></div>
           <div className="footer-cols">
-            <div className="footer-col"><b>{t.gallery}</b><Link href="/v2/galerija">{t.paintings}</Link><Link href="/v2/galerija">{t.prints}</Link><Link href="/v2/galerija">{t.other}</Link></div>
+            <div className="footer-col"><b>{t.gallery}</b><Link href="/v2/galerija?kat=gleznas">{t.paintings}</Link><Link href="/v2/galerija?kat=printi">{t.prints}</Link><Link href="/v2/galerija?kat=citi">{t.other}</Link></div>
             <div className="footer-col"><b>{t.info}</b><Link href="/piegade">{t.shipping}</Link><Link href="/noteikumi">{t.terms}</Link><Link href="/privatums">{t.privacy}</Link></div>
             <div className="footer-col"><b>{t.follow}</b><a href="https://www.instagram.com/elizaskutane/">Instagram</a><a href="#">Facebook</a></div>
           </div>

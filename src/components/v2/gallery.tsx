@@ -1,20 +1,32 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ArtCard } from "@/components/v2/art-card";
 import { useCart } from "@/components/cart-provider";
-import { WORKS, formatPrice, type Category, type Work } from "@/lib/catalog";
+import { WORKS, formatPrice, type Category, type GalleryTab, type Work } from "@/lib/catalog";
 import { copy, type Lang } from "@/lib/i18n";
 import { v2copy } from "@/lib/v2-copy";
 
 const TABS = ["visi", "gleznas", "printi", "citi"] as const;
 
-export function GalleryGrid({ lang }: { lang: Lang }) {
+export function GalleryGrid({ lang, tab: initial = "visi" }: { lang: Lang; tab?: GalleryTab }) {
   const t = copy[lang];
   const v = v2copy[lang];
+  const router = useRouter();
+  const path = usePathname();
   const { has, add } = useCart();
-  const [tab, setTab] = useState<(typeof TABS)[number]>("visi");
+  const [tab, setTab] = useState<GalleryTab>(initial);
+
+  useEffect(() => {
+    setTab(initial);
+  }, [initial]);
+
+  function choose(id: GalleryTab) {
+    setTab(id);
+    router.replace(id === "visi" ? path : `${path}?kat=${id}`, { scroll: false });
+  }
   const [openId, setOpenId] = useState<string | null>(null);
   const labels = { visi: t.all, gleznas: t.paintings, printi: t.prints, citi: t.other };
   const list = useMemo(
@@ -43,7 +55,7 @@ export function GalleryGrid({ lang }: { lang: Lang }) {
         {TABS.map((id) => {
           const count = id === "visi" ? WORKS.length : WORKS.filter((work) => work.cat === id).length;
           return (
-            <button key={id} className="tab" type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>
+            <button key={id} className="tab" type="button" role="tab" aria-selected={tab === id} onClick={() => choose(id)}>
               {labels[id]} <span className="count">{count}</span>
             </button>
           );

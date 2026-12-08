@@ -1,4 +1,10 @@
 export type Category = "gleznas" | "printi" | "citi";
+export type GalleryTab = "visi" | Category;
+
+export function galleryTab(value: string | undefined): GalleryTab {
+  if (value === "gleznas" || value === "printi" || value === "citi") return value;
+  return "visi";
+}
 
 export type Work = {
   id: string;
