@@ -360,10 +360,9 @@ html[data-theme="steel"] .v2-root{
 .v2-root .about .quote{padding:32px}
 }
 .v2-root #kontakti{margin-top:48px}
-.v2-root .cta-band{background:var(--btn);color:var(--btnfg);border-radius:var(--r-xl);padding:72px 56px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:40px}
-.v2-root .cta-band h1,.v2-root .cta-band h2{margin:0;font-size:var(--fs-cta);line-height:1.02;font-weight:700;letter-spacing:var(--ls-tight)}
-.v2-root .cta-band p{margin:14px 0 0;font-size:18px}
-.v2-root .cta-band a.pill,.v2-root .cta-band button.pill{background:var(--btnfg);color:var(--btn);padding:18px 32px;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.v2-root .cta-band{background:var(--alt);color:var(--fg);border-radius:var(--r-xl);padding:72px 56px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:40px}
+.v2-root .cta-band h1,.v2-root .cta-band h2{margin:0;color:var(--badge);font-size:var(--fs-cta);line-height:1.02;font-weight:700;letter-spacing:var(--ls-tight)}
+.v2-root .cta-band p{margin:14px 0 0;font-size:18px;color:var(--fg)}
 @media (max-width:900px){.v2-root #kontakti{margin-top:32px}.v2-root .cta-band{padding:40px 28px}
 }
 .v2-root .site-footer{padding:56px 8px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;font-size:var(--fs-body)}
@@ -459,9 +458,5 @@ html:has(.v2-root), html:has(.v2-root) body { margin: 0; background: transparent
 .v2-root .mail-note{margin:4px 0 0;font-size:14px;letter-spacing:0;text-transform:none}
 .v2-root .mail-trap{position:absolute;left:-9999px;height:0;overflow:hidden}
 .v2-root .cta-band .mail-form{margin-top:0}
-.v2-root .cta-band .mail-form label{color:var(--btnfg)}
-.v2-root .cta-band .mail-form input,.v2-root .cta-band .mail-form textarea{background:var(--fg);color:var(--btnfg);box-shadow:none}
-.v2-root .cta-band .mail-form input:focus,.v2-root .cta-band .mail-form textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb, var(--fg) 45%, transparent)}
-.v2-root .cta-band .mail-send{background:var(--btnfg);color:var(--fg)}
-.v2-root .cta-band .mail-note{color:var(--btnfg)}
+.v2-root .cta-band .mail-send{background:var(--btn);color:var(--btnfg)}
 @media (max-width:560px){.v2-root .mail-row{grid-template-columns:1fr}}
