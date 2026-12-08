@@ -75,7 +75,7 @@ export default async function V2Page() {
             <p className="kicker">{v.orders}</p>
             <h2 className="h2">{v.madeForYou}</h2>
             <p className="lead">{v.commissionLead}</p>
-            <Link href="/v2/kontakti" className="pill pill--btn">{v.apply} →</Link>
+            <a href="#kontakti" className="pill pill--btn">{v.apply} →</a>
           </div>
           <div className="steps">
             <div className="step"><span className="n">01</span><span><b>{v.idea}</b><span className="d">{v.ideaD}</span></span></div>
@@ -89,7 +89,7 @@ export default async function V2Page() {
         <div className="biz-intro">
           <p className="kicker">{t.business}</p>
           <h2 className="h2" style={{ fontSize: "clamp(30px, 3.2vw, 44px)" }}>{v.forWork}</h2>
-          <Link href="/v2/kontakti" className="more-link">{v.learn} →</Link>
+          <a href="#kontakti" className="more-link">{v.learn} →</a>
         </div>
         <div className="biz-card lift zoom"><span className="ph"><img src="/img/owl.jpg" alt="" /></span><div className="txt"><b>{v.office}</b><p>{v.short}</p></div></div>
         <div className="biz-card lift zoom"><span className="ph"><img src="/img/squirrel.jpg" alt="" /></span><div className="txt"><b>{v.gifts}</b><p>{v.short}</p></div></div>

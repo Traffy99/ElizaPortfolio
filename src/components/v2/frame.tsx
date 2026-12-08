@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
-import { ContactButton } from "@/components/contact-form";
+import { ContactForm } from "@/components/contact-form";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { VersionSwitch } from "@/components/version-switch";
 import { copy, type Lang } from "@/lib/i18n";
@@ -65,10 +65,10 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
       </div>
       <main className={path === "/v2" ? undefined : "inner"}>{children}</main>
       {path === "/v2/kontakti" ? null : (
-        <section className="container">
+        <section id="kontakti" className="container">
           <div className="cta-band">
             <div><h2>{v.missed}</h2><p>{v.missedSub}</p></div>
-            <ContactButton lang={lang} className="pill">{v.write} →</ContactButton>
+            <ContactForm lang={lang} />
           </div>
         </section>
       )}

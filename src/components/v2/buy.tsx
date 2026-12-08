@@ -12,7 +12,7 @@ export function V2Buy({ id, lang, sold }: { id: string; lang: Lang; sold?: boole
   const { has, add } = useCart();
   const [error, setError] = useState<string | null>(null);
   if (sold) {
-    return <p className="sold-note">{v.soldLong} <a href="/v2/kontakti">{t.similarOrder} →</a></p>;
+    return <p className="sold-note">{v.soldLong} <a href="#kontakti">{t.similarOrder} →</a></p>;
   }
 
   async function pay() {

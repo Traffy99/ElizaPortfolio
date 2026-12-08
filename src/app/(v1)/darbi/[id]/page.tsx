@@ -38,7 +38,7 @@ export default async function WorkPage({ params }: Props) {
           <p className="work-desc">[Divas vai trīs rindas par šo darbu — kur tas radies un ko tas stāsta.]</p>
           {work.sold ? (
             <p className="muted" style={{ margin: "16px 0 0", fontSize: "var(--fs-small)" }}>
-              {t.soldLine} <Link href="/kontakti" style={{ color: "var(--fg)" }}>{t.similarOrder} →</Link>
+              {t.soldLine} <Link href="/#kontakti" style={{ color: "var(--fg)" }}>{t.similarOrder} →</Link>
             </p>
           ) : (
             <BuyBox id={work.id} lang={lang} />

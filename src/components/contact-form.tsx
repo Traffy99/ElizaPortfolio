@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useState } from "react";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function ContactForm({ lang }: { lang: Lang }) {
@@ -37,14 +37,16 @@ export function ContactForm({ lang }: { lang: Lang }) {
 
   return (
     <form className="mail-form" onSubmit={onSubmit}>
-      <label>
-        {t.yourName}
-        <input name="name" required maxLength={80} autoComplete="name" />
-      </label>
-      <label>
-        {t.yourEmail}
-        <input name="email" type="email" required maxLength={120} autoComplete="email" />
-      </label>
+      <div className="mail-row">
+        <label>
+          {t.yourName}
+          <input name="name" required maxLength={80} autoComplete="name" />
+        </label>
+        <label>
+          {t.yourEmail}
+          <input name="email" type="email" required maxLength={120} autoComplete="email" />
+        </label>
+      </div>
       <label>
         {t.yourMessage}
         <textarea name="message" required maxLength={4000} rows={5} />
@@ -55,60 +57,5 @@ export function ContactForm({ lang }: { lang: Lang }) {
       <button className="mail-send" type="submit" disabled={status === "sending"}>{t.send}</button>
       {status === "fail" ? <p className="mail-note" role="alert">{note}</p> : null}
     </form>
-  );
-}
-
-export function ContactButton({
-  lang,
-  className,
-  children,
-}: {
-  lang: Lang;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button type="button" className={className} onClick={() => setOpen(true)}>{children}</button>
-      {open ? <ContactModal lang={lang} onClose={() => setOpen(false)} /> : null}
-    </>
-  );
-}
-
-function ContactModal({ lang, onClose }: { lang: Lang; onClose: () => void }) {
-  const t = copy[lang];
-  const titleId = useId();
-  const ref = useRef<HTMLDivElement>(null);
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
-
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeRef.current();
-    };
-    document.addEventListener("keydown", onKey);
-    const field = ref.current?.querySelector("input");
-    if (field instanceof HTMLElement) field.focus();
-    return () => document.removeEventListener("keydown", onKey);
-  }, []);
-
-  return (
-    <div className="modal-back" onClick={onClose}>
-      <div
-        className="modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        ref={ref}
-        onClick={(event) => event.stopPropagation()}
-      >
-        <div className="modal-head">
-          <h2 id={titleId}>{t.writeMe}</h2>
-          <button type="button" className="modal-x" onClick={onClose}>{t.close}</button>
-        </div>
-        <ContactForm lang={lang} />
-      </div>
-    </div>
   );
 }
