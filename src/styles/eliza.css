@@ -203,7 +203,6 @@ main.inner{padding-top:40px}
   .menu-btn{display:block;flex:none}
   .site-header{gap:8px;min-width:0;padding-top:20px;padding-bottom:20px}
   .brand{min-width:0}
-  .brand .logo--mark{display:none}
   .header-tools{min-width:0;gap:6px}
   .basket-btn{padding:8px 10px}
 }

@@ -57,7 +57,7 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
     <div className={`v2-root${open ? " open" : ""}`}>
       <div className="container header-wrap">
         <header className={`site-header${open ? " open" : ""}`}>
-          <Link href="/v2" className="brand"><span className="logo logo--mark" aria-hidden="true" /><b>{site.artist.name}</b></Link>
+          <Link href="/v2" className="brand" aria-label={site.artist.name}><span className="logo logo--primary logo--header" /></Link>
           <nav className="nav" aria-label={lang === "lv" ? "Galvenā navigācija" : "Main"}>
             <Link className="ver-admin" href="/admin" onClick={() => setOpen(false)}>Admin</Link>
             {links.map((link) => (

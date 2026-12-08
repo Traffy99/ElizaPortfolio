@@ -21,3 +21,5 @@
   -webkit-mask-image: url(/logo/primary.png);
   mask-image: url(/logo/primary.png);
 }
+.logo--header { width: 188px; }
+@media (max-width: 700px) { .logo--header { width: 140px; } }
