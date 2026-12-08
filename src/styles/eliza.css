@@ -177,11 +177,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:72px}
 
 /* ---------- header ---------- */
-.site-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:32px;padding-bottom:32px;font-size:var(--fs-small)}
+.site-header{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:20px;padding-top:32px;padding-bottom:32px;font-size:var(--fs-small)}
 main.inner{padding-top:40px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;min-width:0}
 .brand-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nav{display:flex;flex-wrap:wrap;align-self:flex-start;gap:36px;margin-top:6px}
+.nav{display:flex;flex-wrap:wrap;align-self:flex-start;gap:36px}
 .nav a{position:relative}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
 .nav a:hover::after,.nav a[aria-current="page"]::after{transform:scaleX(1)}
@@ -369,7 +369,7 @@ main.inner{padding-top:40px}
 .footer-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:48px;padding-top:32px;border-top:1px solid var(--line);font-size:var(--fs-meta)}
 .footer-cols{display:flex;flex-wrap:wrap;gap:64px}
 .footer-col{display:flex;flex-direction:column;gap:10px}
-.footer-col a{color:var(--muted)}
+.footer-col a,.footer-col span{color:var(--muted)}
 .footer-col a.logo{color:var(--fg)}
 .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:64px;font-size:var(--fs-tiny);color:var(--muted)}
 

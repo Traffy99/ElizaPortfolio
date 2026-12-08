@@ -10,8 +10,7 @@ export function Footer({ lang }: { lang: Lang }) {
     <footer className="site-footer container reveal">
       <div className="footer-top">
         <div className="footer-col">
-          <Link href="/" className="logo logo--primary" aria-label={site.artist.name} />
-          <span className="muted">{site.artist.email} · {site.artist.phone}</span>
+          <Link href="/" className="logo logo--mark logo--footer" aria-label={site.artist.name} />
         </div>
         <div className="footer-cols">
           <div className="footer-col">
@@ -27,9 +26,11 @@ export function Footer({ lang }: { lang: Lang }) {
             <Link href="/privatums">{t.privacy}</Link>
           </div>
           <div className="footer-col">
-            <b>{t.follow}</b>
-            {site.artist.instagram.startsWith("http") ? <a href={site.artist.instagram}>Instagram</a> : null}
+            <b>{t.contactMe}</b>
+            {site.artist.email ? <span>{site.artist.email}</span> : null}
+            {site.artist.phone ? <span>{site.artist.phone}</span> : null}
             {site.artist.facebook.startsWith("http") ? <a href={site.artist.facebook}>Facebook</a> : null}
+            {site.artist.instagram.startsWith("http") ? <a href={site.artist.instagram}>Instagram</a> : null}
           </div>
         </div>
       </div>
