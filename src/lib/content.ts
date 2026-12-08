@@ -37,7 +37,7 @@ function workOf(value: unknown, categories: Set<string>): Work | null {
     year: text(raw.year, 40),
     text: text(raw.text, 2000),
     textEn: text(raw.textEn, 2000),
-    price: sold || price == null || !Number.isFinite(price) || price < 0 ? null : Math.round(price),
+    price: price == null || !Number.isFinite(price) || price < 0 ? null : Math.round(price),
     img,
     ar: Number.isFinite(ar) && ar > 0.2 && ar < 4 ? ar : 0.8,
     sold,

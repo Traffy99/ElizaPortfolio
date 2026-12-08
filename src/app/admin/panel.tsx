@@ -627,7 +627,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
                     {site.categories.map((item) => <option key={item.id} value={item.id}>{item.lv}</option>)}
                   </select>
                 </label>
-                {work.sold ? null : <label>
+                <label>
                   Cena, € (tukšs — nevar pirkt)
                   <input
                     inputMode="numeric"
@@ -637,7 +637,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
                       patchWork(work.id, { price: raw === "" ? null : Number(raw) });
                     }}
                   />
-                </label>}
+                </label>
                 <Field label="Tehnika" value={work.medium} onChange={(medium) => patchWork(work.id, { medium })} />
                 <Field label="Medium" value={work.mediumEn} onChange={(mediumEn) => patchWork(work.id, { mediumEn })} />
                 <Field label="Izmērs" value={work.size} onChange={(size) => patchWork(work.id, { size })} />
@@ -655,7 +655,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
                   Jauns
                 </label>
                 <label className="adm-check">
-                  <input type="checkbox" checked={Boolean(work.sold)} onChange={(event) => patchWork(work.id, event.target.checked ? { sold: true, price: null } : { sold: false })} />
+                  <input type="checkbox" checked={Boolean(work.sold)} onChange={(event) => patchWork(work.id, { sold: event.target.checked })} />
                   Pārdots
                 </label>
               </div>
