@@ -1,20 +1,19 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 
 export function ScrollReveal() {
   const path = usePathname();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const supportsView = CSS.supports("animation-timeline: view()");
-    if (supportsView || reduce) {
-      document.documentElement.classList.remove("no-view");
+    if (reduce) {
+      document.documentElement.classList.remove("motion");
       return;
     }
-    document.documentElement.classList.add("no-view");
-    const root = document.querySelector("main");
+    document.documentElement.classList.add("motion");
+    const root = document.body;
     if (!root) return;
 
     const seen = new WeakSet<Element>();
@@ -26,7 +25,7 @@ export function ScrollReveal() {
           io.unobserve(entry.target);
         }
       },
-      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
     );
 
     const watch = (node: Element) => {

@@ -369,17 +369,11 @@ button{font:inherit;color:inherit;cursor:pointer}
   .hero-track-wrap{animation:fade 1s .08s var(--ease) both}
   .hero-controls{animation:rise .7s .16s var(--ease) both}
   .cookie{animation:rise .45s var(--ease) both}
+  html.motion .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+  html.motion .reveal.is-in{opacity:1;transform:none}
 }
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
-  }
-}
-html.no-view .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-html.no-view .reveal.is-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
-  html.no-view .reveal{opacity:1;transform:none}
 }
 
 .plain{max-width:720px;padding-top:72px;padding-bottom:80px}

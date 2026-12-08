@@ -40,11 +40,11 @@ export function WorkGrid({ lang, variant }: { lang: Lang; variant: "home" | "gal
       <div className={variant === "home" ? "stagger" : "stagger stagger--gallery"}>
         {columns.map((column, index) => (
           <div className="stagger-col" key={index}>
-            {column.map((work) => {
+            {column.map((work, row) => {
               const title = lang === "en" ? work.titleEn : work.title;
               const pressed = has(work.id);
               return (
-                <article className="card reveal" key={work.id}>
+                <article className="card reveal" key={work.id} style={{ ["--d" as string]: `${row * 70}ms` }}>
                   <Link href={`/darbi/${work.id}`} className="zoom">
                     <img src={work.img} alt={title} width={Math.round(600 * work.ar)} height={600} />
                   </Link>
