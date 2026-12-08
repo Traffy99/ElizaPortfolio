@@ -386,7 +386,7 @@ html:has(.v2-root){scrollbar-gutter:stable}
 .v2-root .cta-band h1,.v2-root .cta-band h2{margin:0;color:var(--badge);font-size:var(--fs-cta);line-height:1.02;font-weight:700;letter-spacing:var(--ls-tight)}
 .v2-root .cta-band .tag + h2{margin-top:16px}
 .v2-root .cta-band p{margin:14px 0 0;font-size:18px;color:var(--fg)}
-.v2-root .cta-band .mail-form{max-width:none;width:100%;margin-top:0}
+.v2-root .cta-band .mail-form{flex:none;max-width:none;width:100%;margin-top:0}
 @media (max-width:900px){.v2-root #kontakti{margin-top:32px}.v2-root .cta-band{padding:32px 24px}.v2-root .cta-photo{flex-basis:140px;width:140px;height:108px}}
 .v2-root .site-footer{padding:56px 8px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;font-size:var(--fs-body)}
 .v2-root .site-footer .name{margin:0;font-size:40px;font-weight:700;letter-spacing:var(--ls-tight)}
@@ -484,5 +484,5 @@ html:has(.v2-root), html:has(.v2-root) body { margin: 0; background: transparent
 .v2-root .mail-note{margin:4px 0 0;font-size:14px;letter-spacing:0;text-transform:none}
 .v2-root .mail-trap{position:absolute;left:-9999px;height:0;overflow:hidden}
 .v2-root .cta-band .mail-form{margin-top:0}
-.v2-root .cta-band .mail-send{align-self:flex-end;margin-top:-6px;background:var(--btn);color:var(--btnfg)}
+.v2-root .cta-band .mail-send{align-self:flex-end;margin-top:-8px;background:var(--btn);color:var(--btnfg)}
 @media (max-width:560px){.v2-root .mail-row{grid-template-columns:1fr}}
