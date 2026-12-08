@@ -449,7 +449,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
 
   function addBlock(key: "offers" | "business") {
     const id = uniqueId(key === "offers" ? "piedavajums" : "uznemumiem", new Set(site[key].map((item) => item.id)));
-    const next: Block = { id, title: "Jauns bloks", titleEn: "New block", text: "", textEn: "", img: placeholder, href: key === "offers" ? "/galerija" : "/" };
+    const next: Block = { id, title: "Jauns bloks", titleEn: "New block", text: "", textEn: "", story: "", storyEn: "", photos: [], img: placeholder, href: key === "offers" ? "/galerija" : "/" };
     setSite({ ...site, [key]: [next, ...site[key]] });
   }
 
@@ -814,7 +814,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
       {section === "offers" ? (
         <div className="adm-wrap" style={{ gridTemplateColumns: "1fr" }}>
           <div className="adm-card">
-            <p className="adm-hint">Pirmās versijas sadaļa “Piedāvājums”.</p>
+            <p className="adm-hint">02 un 03 atver savu lapu. Tur ir apraksts, fotogrāfijas un zem tām kontaktu forma.</p>
             <div className="adm-actions"><button className="adm-ghost" type="button" onClick={() => addBlock("offers")}>Jauna rinda</button></div>
             {site.offers.map((item) => (
               <div key={item.id} className="adm-block">
@@ -824,9 +824,31 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
                   <Field label="Teksts" value={item.text} onChange={(text) => patchBlock("offers", item.id, { text })} />
                   <Field label="Text" value={item.textEn} onChange={(textEn) => patchBlock("offers", item.id, { textEn })} />
                   <Field label="Saite" value={item.href} onChange={(href) => patchBlock("offers", item.id, { href })} />
+                  {item.href.startsWith("/piedavajums/") ? (
+                    <>
+                      <Field label="Apraksts lapā" value={item.story} onChange={(story) => patchBlock("offers", item.id, { story })} area />
+                      <Field label="Page description" value={item.storyEn} onChange={(storyEn) => patchBlock("offers", item.id, { storyEn })} area />
+                    </>
+                  ) : null}
                 </div>
                 <div style={{ gridColumn: "1 / -1" }}>
                   <Pictures images={pics} value={item.img} onPick={(img) => patchBlock("offers", item.id, { img })} onUpload={(file) => upload(file, (img) => patchBlock("offers", item.id, { img }))} />
+                  {item.href.startsWith("/piedavajums/") ? (
+                    <div className="adm-photos">
+                      {item.photos.map((src, index) => (
+                        <div key={`${src}-${index}`}>
+                          <Pictures
+                            images={pics}
+                            value={src}
+                            onPick={(img) => patchBlock("offers", item.id, { photos: item.photos.map((photo, place) => place === index ? img : photo) })}
+                            onUpload={(file) => upload(file, (img) => patchBlock("offers", item.id, { photos: item.photos.map((photo, place) => place === index ? img : photo) }))}
+                          />
+                          <button className="adm-danger" type="button" onClick={() => confirmDelete("Noņemt šo fotogrāfiju?", () => patchBlock("offers", item.id, { photos: item.photos.filter((_, place) => place !== index) }))}>Noņemt</button>
+                        </div>
+                      ))}
+                      <button className="adm-ghost" type="button" onClick={() => patchBlock("offers", item.id, { photos: [...item.photos, placeholder] })}>Pievienot fotogrāfiju</button>
+                    </div>
+                  ) : null}
                 </div>
                 <div className="adm-actions"><button className="adm-danger" type="button" onClick={() => confirmDelete("Dzēst šo rindu?", () => setSite({ ...site, offers: site.offers.filter((row) => row.id !== item.id) }))}>Dzēst rindu</button></div>
               </div>

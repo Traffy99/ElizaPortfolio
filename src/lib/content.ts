@@ -169,12 +169,18 @@ function blocksOf(value: unknown): Block[] {
     const img = text(row.img, 180);
     if (!idRe.test(id) || seen.has(id) || !imgRe.test(img)) continue;
     seen.add(id);
+    const photos = Array.isArray(row.photos)
+      ? [...new Set(row.photos.filter((item): item is string => typeof item === "string" && imgRe.test(item)))].slice(0, 12)
+      : [];
     blocks.push({
       id,
       title: text(row.title, 120),
       titleEn: text(row.titleEn, 120),
       text: text(row.text, 400),
       textEn: text(row.textEn, 400),
+      story: text(row.story, 2000),
+      storyEn: text(row.storyEn, 2000),
+      photos,
       img,
       href: localPath(row.href),
     });

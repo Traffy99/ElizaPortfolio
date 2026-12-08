@@ -68,7 +68,7 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
         </header>
       </div>
       <main className={path === "/v2" ? undefined : "inner"}>{children}</main>
-      {path === "/v2/kontakti" ? null : (
+      {path === "/v2/kontakti" || path.startsWith("/v2/piedavajums/") ? null : (
         <section id="kontakti" className="container">
           <div className="cta-band">
             <div><h2>{v.missed}</h2><p>{v.missedSub}</p></div>

@@ -36,7 +36,7 @@ export default async function V2Page() {
             <Link href="/v2/galerija" className="pill pill--btn">{t.toGallery} →</Link>
           </div>
           <div className="mini-row">
-            <Link href="/v2/kontakti" className="mini mini--badge lift">
+            <Link href="/v2/piedavajums/commission" className="mini mini--badge lift">
               <span className="round"><ArrowIcon /></span>
               <span><b>{v.commission}</b><span className="sub">{v.commissionSub}</span></span>
             </Link>
@@ -76,7 +76,7 @@ export default async function V2Page() {
             <p className="kicker">{v.orders}</p>
             {pick(site.home.commissionTitle, site.home.commissionTitleEn, lang) ? <h2 className="h2">{pick(site.home.commissionTitle, site.home.commissionTitleEn, lang)}</h2> : null}
             {pick(site.home.commissionLead, site.home.commissionLeadEn, lang) ? <p className="lead">{pick(site.home.commissionLead, site.home.commissionLeadEn, lang)}</p> : null}
-            <Link href="/v2/kontakti" className="pill pill--btn">{v.apply} →</Link>
+            <Link href="/v2/piedavajums/commission" className="pill pill--btn">{v.apply} →</Link>
           </div>
           <div className="steps">
             {site.home.steps.map((step, index) => {
@@ -93,7 +93,7 @@ export default async function V2Page() {
         <div className="biz-intro">
           <p className="kicker">{t.business}</p>
           <h2 className="h2" style={{ fontSize: "clamp(30px, 3.2vw, 44px)" }}>{v.forWork}</h2>
-          <Link href="/v2/kontakti" className="more-link">{v.learn} →</Link>
+          <Link href="/v2/piedavajums/business" className="more-link">{v.learn} →</Link>
         </div>
         {site.business.map((card) => (
           <div className="biz-card lift zoom" key={card.id}><span className="ph"><img src={card.img} alt="" /></span><div className="txt">{pick(card.title, card.titleEn, lang) ? <b>{pick(card.title, card.titleEn, lang)}</b> : null}{pick(card.text, card.textEn, lang) ? <p>{pick(card.text, card.textEn, lang)}</p> : null}</div></div>

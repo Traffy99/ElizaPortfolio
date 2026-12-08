@@ -488,8 +488,11 @@
       "titleEn": "Private commissions",
       "text": "Glezna pēc tava stāsta vai fotogrāfijas",
       "textEn": "A painting from your story or photograph",
+      "story": "[Apraksts par individuālo pasūtījumu — kā top glezna, termiņi un kas vajadzīgs no tevis.]",
+      "storyEn": "[A note on a private commission — how the painting is made, the timing, and what you send.]",
+      "photos": ["/img/squirrel.jpg"],
       "img": "/img/squirrel.jpg",
-      "href": "/kontakti"
+      "href": "/piedavajums/commission"
     },
     {
       "id": "business",
@@ -497,8 +500,11 @@
       "titleEn": "For businesses and organisations",
       "text": "Darbi birojiem, dāvanas, sadarbības",
       "textEn": "Works for offices, gifts, collaborations",
+      "story": "[Apraksts uzņēmumiem un organizācijām — biroji, dāvanas, sadarbības.]",
+      "storyEn": "[A note for businesses and organisations — offices, gifts, collaborations.]",
+      "photos": ["/img/owl.jpg"],
       "img": "/img/owl.jpg",
-      "href": "/kontakti"
+      "href": "/piedavajums/business"
     }
   ],
   "business": [

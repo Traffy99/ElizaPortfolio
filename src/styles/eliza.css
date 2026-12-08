@@ -421,6 +421,11 @@ main.inner{padding-top:40px}
   *{transition:none!important;animation:none!important}
 }
 
+.offer-page{padding-top:64px;padding-bottom:96px}
+.offer-page .display{max-width:14ch}
+.offer-story{max-width:640px;margin:28px 0 40px;font-size:var(--fs-body);line-height:1.75;color:var(--muted)}
+.offer-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:80px}
+.offer-photos img{width:100%;height:320px;object-fit:cover;background:var(--panel)}
 .plain{max-width:720px;padding-top:72px;padding-bottom:80px}
 .plain h1{margin-bottom:28px}
 .plain h2{margin:36px 0 12px}

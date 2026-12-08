@@ -60,6 +60,9 @@ export type Block = {
   titleEn: string;
   text: string;
   textEn: string;
+  story: string;
+  storyEn: string;
+  photos: string[];
   img: string;
   href: string;
 };

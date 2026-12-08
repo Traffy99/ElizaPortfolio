@@ -187,6 +187,8 @@
   clip: rect(0 0 0 0);
   border: 0;
 }
+.adm-photos { display: grid; gap: 16px; margin-top: 16px; }
+.adm-photos .adm-danger { margin-top: 8px; }
 @media (max-width: 800px) {
   .adm-wrap { grid-template-columns: 1fr; }
   .adm-grid { grid-template-columns: 1fr; }
