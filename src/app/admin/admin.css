@@ -94,7 +94,30 @@
 }
 .adm textarea { min-height: 88px; resize: vertical; }
 .adm-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.adm-pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
+.adm-pic { display: grid; gap: 12px; justify-items: start; }
+.adm-pic-current { width: 160px; height: 160px; object-fit: cover; border-radius: 12px; background: #eee; }
+.adm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(28, 25, 21, 0.55);
+}
+.adm-modal-card {
+  width: min(880px, 100%);
+  max-height: min(80vh, 760px);
+  overflow: auto;
+  background: #fffdf8;
+  border-radius: 16px;
+  padding: 18px;
+  display: grid;
+  gap: 16px;
+}
+.adm-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.adm-modal-head b { font-size: 16px; }
+.adm-pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
 .adm-pics button {
   padding: 0;
   border: 2px solid transparent;
@@ -123,8 +146,17 @@
   font-size: 14px;
   color: #1c1915;
 }
-.adm label.adm-file { flex-wrap: wrap; margin-top: 10px; }
-.adm label.adm-file input { width: auto; }
+.adm label.adm-file { position: relative; margin: 0; width: auto; cursor: pointer; }
+.adm label.adm-file input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}
 @media (max-width: 800px) {
   .adm-wrap { grid-template-columns: 1fr; }
   .adm-grid { grid-template-columns: 1fr; }

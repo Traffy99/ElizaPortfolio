@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Block, Category, Home, Show, Site, Work } from "@/lib/site";
 
 type Section = "profile" | "categories" | "works" | "shows" | "hero" | "about" | "offers";
@@ -72,27 +72,72 @@ function Pictures({
   onPick: (src: string) => void;
   onUpload: (file: File) => void;
 }) {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
-    <div>
-      <div className="adm-pics">
-        {images.map((src) => (
-          <button key={src} type="button" className={src === value ? "on" : ""} onClick={() => onPick(src)} title={src}>
-            <img src={src} alt="" />
-          </button>
-        ))}
+    <div className="adm-pic">
+      {value ? <img className="adm-pic-current" src={value} alt="" /> : null}
+      <div className="adm-actions">
+        <label className="adm-file adm-save">
+          Augšupielādēt
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              if (file) onUpload(file);
+              event.target.value = "";
+            }}
+          />
+        </label>
+        <button className="adm-ghost" type="button" onClick={() => setOpen(true)}>Izvēlēties no esošajām</button>
       </div>
-      <label className="adm-file">
-        Augšupielādēt
-        <input
-          type="file"
-          accept="image/jpeg,image/png,image/webp,image/gif"
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file) onUpload(file);
-            event.target.value = "";
-          }}
-        />
-      </label>
+      {open ? (
+        <div
+          className="adm-modal"
+          onClick={() => setOpen(false)}
+        >
+          <div
+            className="adm-modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Esošās bildes"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="adm-modal-head">
+              <b>Esošās bildes</b>
+              <button className="adm-ghost" type="button" onClick={() => setOpen(false)}>Aizvērt</button>
+            </div>
+            {images.length === 0 ? <p className="adm-hint">Vēl nav augšupielādētu bilžu.</p> : (
+              <div className="adm-pics">
+                {images.map((src) => (
+                  <button
+                    key={src}
+                    type="button"
+                    className={src === value ? "on" : ""}
+                    title={src}
+                    onClick={() => {
+                      onPick(src);
+                      setOpen(false);
+                    }}
+                  >
+                    <img src={src} alt="" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
