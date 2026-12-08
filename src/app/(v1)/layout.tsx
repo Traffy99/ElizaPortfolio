@@ -1,6 +1,7 @@
 import { Footer } from "@/components/footer";
 import { Header, PageMain } from "@/components/header";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { StudioDock } from "@/components/studio-dock";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { ToTop } from "@/components/to-top";
 import { getLang } from "@/lib/lang";
@@ -15,6 +16,7 @@ export default async function V1Layout({ children }: { children: React.ReactNode
       <Footer lang={lang} />
       <ScrollReveal />
       <ToTop lang={lang} />
+      <StudioDock />
       <ThemeSwitch />
     </>
   );

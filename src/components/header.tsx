@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
-import { VersionSwitch } from "@/components/version-switch";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function PageMain({ children }: { children: React.ReactNode }) {
@@ -29,7 +28,6 @@ export function Header({ lang }: { lang: Lang }) {
     <header className={`site-header container${open ? " open" : ""}`}>
       <Link href="/" className="brand" aria-label="Elīza Skutāne"><span className="logo logo--primary logo--header" /></Link>
       <nav className="nav" aria-label={lang === "lv" ? "Galvenā navigācija" : "Main"}>
-        <Link className="ver-admin" href="/admin" onClick={() => setOpen(false)}>Admin</Link>
         {links.map((link) => (
           <Link
             key={link.label}
@@ -47,7 +45,6 @@ export function Header({ lang }: { lang: Lang }) {
         </span>
       </nav>
       <div className="header-tools">
-        <VersionSwitch />
         <span className="lang">
           <a href={`/api/lang?to=lv&next=${next}`} aria-current={lang === "lv" ? "true" : undefined} lang="lv">LV</a>
           {" / "}

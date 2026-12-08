@@ -8,8 +8,8 @@ import { useSite } from "@/components/site-provider";
 import { categoryName, isShown, thumbImage } from "@/lib/site";
 import { ContactForm } from "@/components/contact-form";
 import { ThemeSwitch } from "@/components/theme-switch";
+import { StudioDock } from "@/components/studio-dock";
 import { ToTop } from "@/components/to-top";
-import { VersionSwitch } from "@/components/version-switch";
 import { copy, type Lang } from "@/lib/i18n";
 import { v2copy } from "@/lib/v2-copy";
 
@@ -61,7 +61,6 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
         <header className={`site-header${open ? " open" : ""}`}>
           <Link href="/v2" className="brand" aria-label={site.artist.name}><span className="logo logo--primary logo--header" /></Link>
           <nav className="nav" aria-label={lang === "lv" ? "Galvenā navigācija" : "Main"}>
-            <Link className="ver-admin" href="/admin" onClick={() => setOpen(false)}>Admin</Link>
             {links.map((link) => (
               <Link key={link.href} href={link.href} aria-current={path === link.href ? "page" : undefined} onClick={() => setOpen(false)}>
                 {link.label}
@@ -74,7 +73,6 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
             </span>
           </nav>
           <div className="header-tools">
-            <VersionSwitch />
             <span className="lang">
               <a href={`/api/lang?to=lv&next=${next}`} aria-current={lang === "lv" ? "true" : undefined} lang="lv">LV</a>
               {" / "}
@@ -116,6 +114,7 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
         </div>
       </div>
       <ToTop lang={lang} />
+      <StudioDock />
       <ThemeSwitch />
     </div>
   );

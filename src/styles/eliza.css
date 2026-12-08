@@ -189,8 +189,9 @@ main.inner{padding-top:40px}
 .ver{display:inline-flex;align-items:center;gap:0;font-size:12px;letter-spacing:.08em}
 .ver a[aria-current="page"]{border-bottom:1px solid currentColor}
 .theme-menu{margin:0 8px;appearance:none;background:transparent;color:inherit;border:1px solid var(--line);border-radius:999px;font:inherit;letter-spacing:0;padding:4px 22px 4px 10px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
-.nav .ver-admin{display:none}
 .theme-menu option{color:#0C1B33;background:#F5F1E3}
+.studio-dock{position:fixed;left:20px;bottom:24px;z-index:40;display:flex;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);box-shadow:0 8px 24px rgba(12,27,51,.12)}
+.studio-dock .theme-menu{width:auto;max-width:9.5rem;margin:0 6px}
 .lang{padding-right:8px}
 .lang a[aria-current="true"]{opacity:1}
 .lang a{opacity:.55}
@@ -212,13 +213,10 @@ main.inner{padding-top:40px}
 .nav-lang a[aria-current="true"]{opacity:1;font-weight:700}
 @media (max-width:560px){
   .logo--header{width:96px}
-  .theme-menu{width:64px;max-width:64px;margin:0 4px}
   .menu-btn{padding:8px 10px}
   .lang{display:none}
   .nav-lang{display:block}
-  .ver{font-size:11px;letter-spacing:0}
-  .ver-sep,.header-tools .ver-admin{display:none}
-  .nav .ver-admin{display:inline}
+  .studio-dock{left:12px;bottom:12px;padding:6px 10px}
 }
 
 /* ---------- round buttons ---------- */
