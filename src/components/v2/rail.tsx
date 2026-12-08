@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArtCard } from "@/components/v2/art-card";
+import { ScrollRail } from "@/components/v2/scroll-rail";
 import { WORKS, type Category } from "@/lib/catalog";
 import { copy, type Lang } from "@/lib/i18n";
 
@@ -30,11 +31,11 @@ export function WorkRail({ lang }: { lang: Lang }) {
           <Link className="more-link" href="/v2/galerija">{t.allWorks} →</Link>
         </div>
       </div>
-      <div className="rail rail--contained">
+      <ScrollRail count={list.length} backLabel={t.scrollBack} forwardLabel={t.scrollForward}>
         {list.map((work, index) => (
           <ArtCard key={work.id} work={work} lang={lang} isNew={index < 2 && !work.sold} />
         ))}
-      </div>
+      </ScrollRail>
     </section>
   );
 }

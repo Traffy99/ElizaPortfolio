@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { V2Buy } from "@/components/v2/buy";
+import { ScrollRail } from "@/components/v2/scroll-rail";
 import { WORKS, formatPrice, getWork } from "@/lib/catalog";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
@@ -48,14 +49,14 @@ export default async function Page({ params }: Props) {
       </section>
       <section className="block similar" style={{ paddingTop: "var(--section-gap)" }}>
         <div className="container"><h2 className="h2-sm" style={{ marginBottom: 32 }}>{t.similar}</h2></div>
-        <div className="rail">
+        <ScrollRail count={similar.length} backLabel={t.scrollBack} forwardLabel={t.scrollForward}>
           {similar.map((item) => (
             <Link className="art-card lift" key={item.id} href={`/v2/darbi/${item.id}`}>
               <span className="art-frame"><img src={item.img} alt="" /></span>
               <span className="art-row"><b style={{ fontSize: 15 }}>{lang === "en" ? item.titleEn : item.title}</b><span style={{ fontSize: 15 }}>{formatPrice(item.price)}</span></span>
             </Link>
           ))}
-        </div>
+        </ScrollRail>
       </section>
     </>
   );
