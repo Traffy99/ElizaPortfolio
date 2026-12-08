@@ -39,16 +39,20 @@ export default async function V2Page() {
           </div>
           <div className="mini-row">
             <Link href="/v2/piedavajums/commission" className="mini mini--badge lift">
-              <span className="round"><ArrowIcon /></span>
-              <span><b>{v.commission}</b><span className="sub">{v.commissionSub}</span></span>
+              <span className="mini-top"><span className="round"><ArrowIcon /></span></span>
+              <span className="mini-body"><b>{v.commission}</b><span className="sub">{v.commissionSub}</span></span>
             </Link>
             {showing ? (
               <div className="mini mini--show lift">
-                <span className="ph"><img src={showing.img} alt="" /></span>
-                <span className="txt">
+                <Link href="/v2/izstades" className="mini-top" aria-label={t.shows}>
+                  <img src={showing.img} alt="" />
                   <span className="tag">{t.now}</span>
+                  <span className="round"><ArrowIcon /></span>
+                </Link>
+                <span className="mini-body">
+                  <span className="tag tag--inline">{t.now}</span>
                   <b><Link href="/v2/izstades">{lang === "en" ? showing.titleEn : showing.title}</Link></b>
-                  <span className="muted" style={{ fontSize: "var(--fs-small)" }}><PlaceLink show={showing} lang={lang} /> · {showing.dates}</span>
+                  <span className="sub"><PlaceLink show={showing} lang={lang} />{showing.dates ? <> · {showing.dates}</> : null}</span>
                 </span>
               </div>
             ) : null}
