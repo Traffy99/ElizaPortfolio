@@ -16,6 +16,8 @@ export default async function V2Page() {
   const featured = site.hero.map((id) => site.works.find((work) => work.id === id)).find((work) => work && isShown(work)) ?? site.works.find(isShown);
   const showing = currentShow(site);
   const past = pastShows(site);
+  const businessOffer = site.offers.find((item) => item.id === "business");
+  const businessLead = businessOffer ? pick(businessOffer.text, businessOffer.textEn, lang) : "";
 
   return (
     <>
@@ -90,15 +92,27 @@ export default async function V2Page() {
         </div>
       </section>
 
-      <section id="uznemumiem" className="container block biz">
-        <div className="biz-intro">
-          <p className="kicker">{t.business}</p>
-          <h2 className="h2" style={{ fontSize: "clamp(30px, 3.2vw, 44px)" }}>{v.forWork}</h2>
-          <Link href="/v2/piedavajums/business" className="more-link">{v.learn} →</Link>
+      <section id="uznemumiem" className="container block">
+        <div className="commission">
+          <div className="copy">
+            <p className="kicker">{t.business}</p>
+            <h2 className="h2">{v.forWork}</h2>
+            {businessLead ? <p className="lead">{businessLead}</p> : null}
+            <Link href="/v2/piedavajums/business" className="pill pill--btn">{v.apply} →</Link>
+          </div>
+          <div className="steps">
+            {site.business.map((card) => {
+              const title = pick(card.title, card.titleEn, lang);
+              const text = pick(card.text, card.textEn, lang);
+              return (
+                <div className="step step--photo" key={card.id}>
+                  <img src={card.img} alt="" />
+                  <span>{title ? <b>{title}</b> : null}{text ? <span className="d">{text}</span> : null}</span>
+                </div>
+              );
+            })}
+          </div>
         </div>
-        {site.business.map((card) => (
-          <div className="biz-card lift zoom" key={card.id}><span className="ph"><img src={card.img} alt="" /></span><div className="txt">{pick(card.title, card.titleEn, lang) ? <b>{pick(card.title, card.titleEn, lang)}</b> : null}{pick(card.text, card.textEn, lang) ? <p>{pick(card.text, card.textEn, lang)}</p> : null}</div></div>
-        ))}
       </section>
 
       <section id="izstades" className="container block">
