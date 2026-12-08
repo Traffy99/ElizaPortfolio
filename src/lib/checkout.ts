@@ -1,7 +1,7 @@
 import "server-only";
 import { headers } from "next/headers";
 import { getWork } from "@/lib/content";
-import type { Work } from "@/lib/site";
+import { isShown, type Work } from "@/lib/site";
 
 const ID = /^[a-z0-9-]{1,40}$/;
 
@@ -27,7 +27,7 @@ export function payableWorks(ids: string[]): Work[] {
     if (!ID.test(id) || seen.has(id)) continue;
     seen.add(id);
     const work = getWork(id);
-    if (!work || work.sold || work.price == null) continue;
+    if (!work || !isShown(work) || work.sold || work.price == null) continue;
     works.push(work);
   }
   return works;

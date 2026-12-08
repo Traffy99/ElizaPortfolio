@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { V2Buy } from "@/components/v2/buy";
 import { ScrollRail } from "@/components/v2/scroll-rail";
 import { getWork, readSite } from "@/lib/content";
-import { canBuy, categoryName, formatPrice, pick, similarWorks, workTitle } from "@/lib/site";
+import { canBuy, categoryName, formatPrice, isShown, pick, similarWorks, workTitle } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { v2copy } from "@/lib/v2-copy";
@@ -13,12 +13,12 @@ type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const work = getWork((await params).id);
-  return { title: work ? work.title : "Darbs" };
+  return { title: work && isShown(work) ? work.title : "Darbs" };
 }
 
 export default async function Page({ params }: Props) {
   const work = getWork((await params).id);
-  if (!work) notFound();
+  if (!work || !isShown(work)) notFound();
   const lang = await getLang();
   const site = readSite();
   const t = copy[lang];

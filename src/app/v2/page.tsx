@@ -3,7 +3,7 @@ import { PlaceLink } from "@/components/place-link";
 import { ArrowIcon } from "@/components/v2/frame";
 import { WorkRail } from "@/components/v2/rail";
 import { readSite } from "@/lib/content";
-import { canBuy, categoryName, currentShow, formatPrice, pastShows, pick, workTitle } from "@/lib/site";
+import { canBuy, categoryName, currentShow, formatPrice, isShown, pastShows, pick, workTitle } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { v2copy } from "@/lib/v2-copy";
@@ -13,7 +13,7 @@ export default async function V2Page() {
   const site = readSite();
   const t = copy[lang];
   const v = v2copy[lang];
-  const featured = site.works.find((work) => work.id === site.hero[0]) ?? site.works[0];
+  const featured = site.hero.map((id) => site.works.find((work) => work.id === id)).find((work) => work && isShown(work)) ?? site.works.find(isShown);
   const showing = currentShow(site);
   const past = pastShows(site);
 
@@ -69,7 +69,7 @@ export default async function V2Page() {
 
       <section className="container block tiles">
         {site.categories.map((item) => {
-          const group = site.works.filter((work) => work.cat === item.id);
+          const group = site.works.filter((work) => work.cat === item.id && isShown(work));
           const image = item.img || group[0]?.img;
           if (!image) return null;
           return (

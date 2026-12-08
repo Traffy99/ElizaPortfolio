@@ -603,7 +603,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
                 {grip("works", item.id)}
                 <button type="button" onClick={() => setWorkId(item.id)}>
                   <img src={item.img} alt="" />
-                  <span>{item.title || item.id}</span>
+                  <span>{item.title || item.id}{item.shown === false ? " · paslēpts" : ""}</span>
                 </button>
               </div>
             ))}
@@ -638,6 +638,10 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
               <Field label="Apraksts" value={work.text} onChange={(text) => patchWork(work.id, { text })} area />
               <Field label="Description" value={work.textEn} onChange={(textEn) => patchWork(work.id, { textEn })} area />
               <div className="adm-actions">
+                <label className="adm-check">
+                  <input type="checkbox" checked={work.shown !== false} onChange={(event) => patchWork(work.id, { shown: event.target.checked })} />
+                  Rādīt lapā
+                </label>
                 <label className="adm-check">
                   <input type="checkbox" checked={work.fresh === true} onChange={(event) => patchWork(work.id, { fresh: event.target.checked })} />
                   Jauns

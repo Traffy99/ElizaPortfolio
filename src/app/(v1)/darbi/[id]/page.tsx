@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BuyBox } from "@/components/buy-box";
 import { getWork, readSite } from "@/lib/content";
-import { canBuy, categoryName, formatPrice, pick, similarWorks, workTitle } from "@/lib/site";
+import { canBuy, categoryName, formatPrice, isShown, pick, similarWorks, workTitle } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 
@@ -11,13 +11,13 @@ type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const work = getWork((await params).id);
-  return { title: work ? work.title : "Darbs" };
+  return { title: work && isShown(work) ? work.title : "Darbs" };
 }
 
 export default async function WorkPage({ params }: Props) {
   const { id } = await params;
   const work = getWork(id);
-  if (!work) notFound();
+  if (!work || !isShown(work)) notFound();
   const lang = await getLang();
   const site = readSite();
   const t = copy[lang];

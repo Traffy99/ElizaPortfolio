@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArtCard } from "@/components/v2/art-card";
 import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
-import { canBuy, categoryName, formatPrice, line, pick, type GalleryTab, type Work } from "@/lib/site";
+import { canBuy, categoryName, formatPrice, isShown, line, pick, type GalleryTab, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 import { v2copy } from "@/lib/v2-copy";
 
@@ -29,9 +29,10 @@ export function GalleryGrid({ lang, tab: initial = "visi" }: { lang: Lang; tab?:
     router.replace(id === "visi" ? path : `${path}?kat=${id}`, { scroll: false });
   }
   const [openId, setOpenId] = useState<string | null>(null);
+  const visible = useMemo(() => site.works.filter(isShown), [site.works]);
   const list = useMemo(
-    () => (tab === "visi" ? site.works : site.works.filter((work) => work.cat === tab)),
-    [site.works, tab],
+    () => (tab === "visi" ? visible : visible.filter((work) => work.cat === tab)),
+    [visible, tab],
   );
   const open = list.find((work) => work.id === openId) ?? null;
 
@@ -53,7 +54,7 @@ export function GalleryGrid({ lang, tab: initial = "visi" }: { lang: Lang; tab?:
         </div>
       <div className="tabs" role="tablist">
         {tabsIds.map((id) => {
-          const count = id === "visi" ? site.works.length : site.works.filter((work) => work.cat === id).length;
+          const count = id === "visi" ? visible.length : visible.filter((work) => work.cat === id).length;
           return (
             <button key={id} className="tab" type="button" role="tab" aria-selected={tab === id} onClick={() => choose(id)}>
               {id === "visi" ? t.all : categoryName(site.categories, id, lang)} <span className="count">{count}</span>

@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { ArtCard } from "@/components/v2/art-card";
 import { ScrollRail } from "@/components/v2/scroll-rail";
 import { useSite } from "@/components/site-provider";
-import { categoryName, orderedWorks } from "@/lib/site";
+import { categoryName, isShown, orderedWorks } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function WorkRail({ lang }: { lang: Lang }) {
@@ -14,7 +14,7 @@ export function WorkRail({ lang }: { lang: Lang }) {
   const tabs = ["visi", ...site.categories.map((item) => item.id)];
   const [tab, setTab] = useState("visi");
   const list = useMemo(() => {
-    const newest = orderedWorks(site.works, site.newest);
+    const newest = orderedWorks(site.works.filter(isShown), site.newest);
     return tab === "visi" ? newest : newest.filter((work) => work.cat === tab);
   }, [site.works, site.newest, tab]);
 

@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSite } from "@/components/site-provider";
-import { canBuy, formatPrice, line, pick, workTitle, type Work } from "@/lib/site";
+import { canBuy, formatPrice, isShown, line, pick, workTitle, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function Hero({ lang }: { lang: Lang }) {
   const t = copy[lang];
   const site = useSite();
   const byId = new Map(site.works.map((work) => [work.id, work]));
-  const works = site.hero.map((id) => byId.get(id)).filter((work): work is Work => Boolean(work));
+  const works = site.hero.map((id) => byId.get(id)).filter((work): work is Work => work != null && isShown(work));
   const [first, ...rest] = site.artist.name.split(" ");
   const [index, setIndex] = useState(0);
   const [mobile, setMobile] = useState(false);

@@ -21,6 +21,7 @@ export type Work = {
   ar: number;
   sold?: boolean;
   fresh?: boolean;
+  shown?: boolean;
   similar: string[];
 };
 
@@ -100,6 +101,10 @@ export function formatPrice(price: number | null): string {
   return price == null ? "" : `€${price}`;
 }
 
+export function isShown(work: Work): boolean {
+  return work.shown !== false;
+}
+
 export function canBuy(work: Work): boolean {
   return work.sold !== true && work.price != null;
 }
@@ -130,7 +135,7 @@ export function pastShows(site: Site): Show[] {
 
 export function similarWorks(site: Site, work: Work): Work[] {
   const byId = new Map(site.works.map((item) => [item.id, item]));
-  return work.similar.map((id) => byId.get(id)).filter((item): item is Work => Boolean(item));
+  return work.similar.map((id) => byId.get(id)).filter((item): item is Work => item != null).filter(isShown);
 }
 
 export function workTitle(work: Work, lang: "lv" | "en"): string {

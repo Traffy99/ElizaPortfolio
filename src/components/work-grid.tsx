@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
-import { canBuy, categoryName, formatPrice, line, orderedWorks, workTitle, type GalleryTab, type Work } from "@/lib/site";
+import { canBuy, categoryName, formatPrice, isShown, line, orderedWorks, workTitle, type GalleryTab, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function WorkGrid({ lang, variant, tab: initial = "visi" }: { lang: Lang; variant: "home" | "gallery"; tab?: GalleryTab }) {
@@ -28,10 +28,11 @@ export function WorkGrid({ lang, variant, tab: initial = "visi" }: { lang: Lang;
   }
   const counts = variant === "gallery";
 
+  const visible = useMemo(() => site.works.filter(isShown), [site.works]);
   const list = useMemo(() => {
-    const pool = variant === "home" ? orderedWorks(site.works, site.newest) : site.works;
+    const pool = variant === "home" ? orderedWorks(visible, site.newest) : visible;
     return tab === "visi" ? pool : pool.filter((work) => work.cat === tab);
-  }, [site.works, site.newest, tab, variant]);
+  }, [visible, site.newest, tab, variant]);
 
   const columns: Work[][] = [[], [], []];
   list.forEach((work, index) => columns[index % 3].push(work));
@@ -41,7 +42,7 @@ export function WorkGrid({ lang, variant, tab: initial = "visi" }: { lang: Lang;
       {tabsIds.map((id) => (
         <button key={id} role="tab" className="tab" type="button" aria-selected={tab === id} onClick={() => choose(id)}>
           {id === "visi" ? t.all : categoryName(site.categories, id, lang)}
-          {counts ? <span className="count"> {id === "visi" ? site.works.length : site.works.filter((work) => work.cat === id).length}</span> : null}
+          {counts ? <span className="count"> {id === "visi" ? visible.length : visible.filter((work) => work.cat === id).length}</span> : null}
         </button>
       ))}
       {variant === "home" ? <Link className="all" href="/galerija">{t.allWorks} →</Link> : null}

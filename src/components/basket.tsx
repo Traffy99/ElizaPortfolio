@@ -5,7 +5,7 @@ import { useState } from "react";
 import { beginCheckout } from "@/app/actions";
 import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
-import { canBuy, formatPrice, workTitle } from "@/lib/site";
+import { canBuy, formatPrice, isShown, workTitle, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function Basket({ lang }: { lang: Lang }) {
@@ -13,7 +13,7 @@ export function Basket({ lang }: { lang: Lang }) {
   const site = useSite();
   const { ids, remove } = useCart();
   const [message, setMessage] = useState<string | null>(null);
-  const works = ids.map((id) => site.works.find((work) => work.id === id)).filter((work) => work != null);
+  const works = ids.map((id) => site.works.find((work) => work.id === id)).filter((work): work is Work => work != null).filter(isShown);
   const payable = works.some((work) => canBuy(work));
 
   async function pay() {
