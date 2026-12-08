@@ -126,7 +126,7 @@ export default async function V2Page() {
         <div className="quote">
           <p className="kicker" style={{ margin: 0 }}>{t.about}</p>
           <p className="q">{pick(site.home.quote, site.home.quoteEn, lang)}</p>
-          <div className="sig"><span>{site.artist.name}</span><a href="#par-mani" className="more-link">{t.readMore} →</a></div>
+          <div className="sig"><span>{site.artist.name}</span></div>
         </div>
       </section>
     </>

@@ -51,7 +51,6 @@ export default async function HomePage() {
         <div className="about-card reveal">
           <h2 className="label" style={{ marginBottom: 18 }}>{t.about}</h2>
           <p>{pick(site.home.about, site.home.aboutEn, lang)}</p>
-          <a href="#par-mani" className="link-u">{t.readMore}</a>
         </div>
       </section>
       <section id="kontakti" className="container section reveal">
