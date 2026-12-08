@@ -293,15 +293,24 @@ main.inner{padding-top:40px}
 .offers{display:flex;flex-wrap:wrap;gap:64px;align-items:center}
 .offers-list{flex:1 1 560px;min-width:0}
 .offer-row{display:flex;align-items:center;gap:28px;padding:32px 0;border-top:1px solid var(--line);opacity:.5;transition:padding-left .3s,opacity .3s}
-.offer-row.is-active,.offer-row:hover,.offer-row:focus-visible{opacity:1;padding-left:16px}
+.offer-row:hover,.offer-row:focus-visible,.offers:not(:has(.offer-row:hover)):not(:has(.offer-row:focus-visible)) .offer-row:first-of-type{opacity:1;padding-left:16px}
 .offer-num{font-size:var(--fs-meta);color:var(--muted);width:28px}
 .offer-body{flex:1}
 .offer-body b{display:block;font-size:var(--fs-row);letter-spacing:-0.02em}
 .offer-body span{display:block;margin-top:8px;font-size:var(--fs-small);color:var(--muted)}
 .offer-arrow{font-size:22px;transition:transform .35s var(--ease)}
-.offer-row:hover .offer-arrow,.offer-row.is-active .offer-arrow{transform:translateX(6px)}
-.offer-img{flex:0 1 420px;height:520px;overflow:hidden;background:var(--panel)}
-.offer-img img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.offer-row:hover .offer-arrow,.offers:not(:has(.offer-row:hover)):not(:has(.offer-row:focus-visible)) .offer-row:first-of-type .offer-arrow{transform:translateX(6px)}
+.offer-img{position:relative;flex:0 1 420px;height:520px;overflow:hidden;background:var(--panel)}
+.offer-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.offers:not(:has(.offer-row:hover)):not(:has(.offer-row:focus-visible)) .offer-img img:first-child{opacity:1}
+.offers:has(.offer-row[data-offer="0"]:hover) .offer-img img[data-offer="0"],
+.offers:has(.offer-row[data-offer="0"]:focus-visible) .offer-img img[data-offer="0"],
+.offers:has(.offer-row[data-offer="1"]:hover) .offer-img img[data-offer="1"],
+.offers:has(.offer-row[data-offer="1"]:focus-visible) .offer-img img[data-offer="1"],
+.offers:has(.offer-row[data-offer="2"]:hover) .offer-img img[data-offer="2"],
+.offers:has(.offer-row[data-offer="2"]:focus-visible) .offer-img img[data-offer="2"],
+.offers:has(.offer-row[data-offer="3"]:hover) .offer-img img[data-offer="3"],
+.offers:has(.offer-row[data-offer="3"]:focus-visible) .offer-img img[data-offer="3"]{opacity:1}
 @media (max-width:900px){ .offer-img{display:none} }
 
 /* ---------- exhibitions timeline ---------- */
