@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
+import { VersionSwitch } from "@/components/version-switch";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function Header({ lang }: { lang: Lang }) {
@@ -37,6 +38,7 @@ export function Header({ lang }: { lang: Lang }) {
         ))}
       </nav>
       <div className="header-tools">
+        <VersionSwitch />
         <span className="lang">
           <a href={`/api/lang?to=lv&next=${next}`} aria-current={lang === "lv" ? "true" : undefined} lang="lv">LV</a>
           {" / "}

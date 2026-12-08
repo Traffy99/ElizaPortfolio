@@ -184,6 +184,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
 .nav a:hover::after,.nav a[aria-current="page"]::after{transform:scaleX(1)}
 .header-tools{display:flex;align-items:center;gap:8px}
+.ver{display:inline-flex;align-items:center;gap:0;font-size:12px;letter-spacing:.08em}
+.ver a[aria-current="page"]{border-bottom:1px solid currentColor}
 .lang{padding-right:8px}
 .lang a[aria-current="true"]{opacity:1}
 .lang a{opacity:.55}
