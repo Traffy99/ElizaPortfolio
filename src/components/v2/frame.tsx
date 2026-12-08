@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
-import { categoryName, isShown, thumbImage } from "@/lib/site";
+import { isShown, thumbImage } from "@/lib/site";
 import { ContactForm } from "@/components/contact-form";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { StudioDock } from "@/components/studio-dock";
@@ -96,7 +96,6 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
         <footer className="site-footer">
           <Link href="/v2" className="logo logo--mark logo--footer" aria-label={site.artist.name} />
           <div className="footer-cols">
-            <div className="footer-col"><b>{t.gallery}</b>{site.categories.map((item) => <Link key={item.id} href={`/v2/galerija?kat=${item.id}`}>{categoryName(site.categories, item.id, lang)}</Link>)}</div>
             <div className="footer-col"><b>{t.info}</b><Link href="/piegade">{t.shipping}</Link><Link href="/noteikumi">{t.terms}</Link><Link href="/privatums">{t.privacy}</Link></div>
             <div className="footer-col">
               <b>{t.contactMe}</b>

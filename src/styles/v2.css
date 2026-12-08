@@ -391,7 +391,7 @@ html:has(.v2-root){scrollbar-gutter:stable}
 .v2-root .site-footer{padding:56px 8px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;font-size:var(--fs-body)}
 .v2-root .site-footer .name{margin:0;font-size:40px;font-weight:700;letter-spacing:var(--ls-tight)}
 .v2-root .site-footer .contact{margin:12px 0 0;color:var(--muted)}
-.v2-root .footer-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;flex:0 1 640px}
+.v2-root .footer-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;flex:0 1 480px}
 .v2-root .footer-col{display:flex;flex-direction:column;gap:10px}
 .v2-root .footer-col a,.v2-root .footer-col span{color:var(--muted)}
 .v2-root .site-footer > a.logo{color:var(--fg)}
