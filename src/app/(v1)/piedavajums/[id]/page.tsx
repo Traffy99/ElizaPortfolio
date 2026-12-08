@@ -20,14 +20,22 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
   const title = pick(offer.title, offer.titleEn, lang);
   const story = pick(offer.story, offer.storyEn, lang) || pick(offer.text, offer.textEn, lang);
   const photos = offer.photos.length > 0 ? offer.photos : [offer.img];
+  const [cover, ...rest] = photos;
   return (
     <article className="container offer-page">
-      <p className="eyebrow">{copy[lang].offer}</p>
-      {title ? <h1 className="display">{title}</h1> : null}
-      {story ? <p className="offer-story">{story}</p> : null}
-      <div className="offer-photos">
-        {photos.map((src, index) => <img key={`${src}-${index}`} src={src} alt="" />)}
+      <div className="offer-head">
+        <div>
+          <p className="eyebrow">{copy[lang].offer}</p>
+          {title ? <h1 className="display">{title}</h1> : null}
+          {story ? <p className="offer-story">{story}</p> : null}
+        </div>
+        {cover ? <img className="offer-side" src={cover} alt="" /> : null}
       </div>
+      {rest.length > 0 ? (
+        <div className="offer-photos">
+          {rest.map((src, index) => <img key={`${src}-${index}`} src={src} alt="" />)}
+        </div>
+      ) : null}
       <ContactBlock lang={lang} line={copy[lang].contactPage} />
     </article>
   );
