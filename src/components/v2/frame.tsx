@@ -8,6 +8,7 @@ import { useSite } from "@/components/site-provider";
 import { categoryName, isShown } from "@/lib/site";
 import { ContactForm } from "@/components/contact-form";
 import { ThemeSwitch } from "@/components/theme-switch";
+import { ToTop } from "@/components/to-top";
 import { VersionSwitch } from "@/components/version-switch";
 import { copy, type Lang } from "@/lib/i18n";
 import { v2copy } from "@/lib/v2-copy";
@@ -113,6 +114,7 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
           <span><b>{lang === "lv" ? "LV" : "EN"}</b> / {lang === "lv" ? "EN" : "LV"}</span>
         </div>
       </div>
+      <ToTop lang={lang} />
       <ThemeSwitch />
     </div>
   );
