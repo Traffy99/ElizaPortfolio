@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContactButton } from "@/components/contact-form";
 import { Hero } from "@/components/hero";
 import { Offers } from "@/components/offers";
 import { WorkGrid } from "@/components/work-grid";
@@ -48,12 +49,12 @@ export default async function HomePage() {
       </section>
       <section id="kontakti" className="container contact reveal">
         <p className="muted" style={{ margin: "0 0 20px", fontSize: "var(--fs-small)" }}>{t.contactLine}</p>
-        <a href="mailto:" className="mega">
+        <ContactButton lang={lang} className="mega">
           {t.writeMe}
           <span className="round">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
           </span>
-        </a>
+        </ContactButton>
       </section>
     </>
   );

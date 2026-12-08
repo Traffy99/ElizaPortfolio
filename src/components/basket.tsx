@@ -39,7 +39,7 @@ export function Basket({ lang }: { lang: Lang }) {
             <Link href={`/darbi/${work.id}`}>{lang === "en" ? work.titleEn : work.title}</Link>
             <p className="muted" style={{ margin: "6px 0 0" }}>{formatPrice(work.price)}</p>
           </div>
-          <button type="button" className="link-u" style={{ background: "none", border: 0 }} onClick={() => remove(work.id)}>×</button>
+          <button type="button" className="remove-btn" onClick={() => remove(work.id)}>{t.remove}</button>
         </div>
       ))}
       <button type="button" className="cta-link" style={{ marginTop: 32 }} onClick={pay}>

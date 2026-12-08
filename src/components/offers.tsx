@@ -6,8 +6,8 @@ import { copy, type Lang } from "@/lib/i18n";
 
 const ROWS = [
   { href: "/galerija", img: "/img/chamois.jpg", title: "offer1", text: "offer1s" },
-  { href: "/#kontakti", img: "/img/squirrel.jpg", title: "offer2", text: "offer2s" },
-  { href: "/#kontakti", img: "/img/owl.jpg", title: "offer3", text: "offer3s" },
+  { href: "/kontakti", img: "/img/squirrel.jpg", title: "offer2", text: "offer2s" },
+  { href: "/kontakti", img: "/img/owl.jpg", title: "offer3", text: "offer3s" },
 ] as const;
 
 export function Offers({ lang }: { lang: Lang }) {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
+import { ContactButton } from "@/components/contact-form";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { VersionSwitch } from "@/components/version-switch";
 import { copy, type Lang } from "@/lib/i18n";
@@ -26,10 +27,8 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
   const next = encodeURIComponent(path);
   const links = [
     { href: "/v2/galerija", label: t.gallery },
-    { href: "/v2#pasutijumi", label: v.orders },
-    { href: "/v2#uznemumiem", label: t.business },
     { href: "/v2/izstades", label: t.shows },
-    { href: "/v2#kontakti", label: t.contact },
+    { href: "/v2/kontakti", label: t.contact },
   ];
 
   return (
@@ -65,12 +64,14 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
         </header>
       </div>
       <main>{children}</main>
-      <section id="kontakti" className="container">
-        <div className="cta-band">
-          <div><h2>{v.missed}</h2><p>{v.missedSub}</p></div>
-          <a className="pill" href="mailto:">{v.write} →</a>
-        </div>
-      </section>
+      {path === "/v2/kontakti" ? null : (
+        <section className="container">
+          <div className="cta-band">
+            <div><h2>{v.missed}</h2><p>{v.missedSub}</p></div>
+            <ContactButton lang={lang} className="pill">{v.write} →</ContactButton>
+          </div>
+        </section>
+      )}
       <div className="container">
         <footer className="site-footer">
           <div><p className="name">Elīza Skutāne</p><p className="contact">{t.contactMail} · {t.contactPhone}</p></div>

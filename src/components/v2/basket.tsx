@@ -39,7 +39,7 @@ export function V2Basket({ lang }: { lang: Lang }) {
               <Link className="art-frame" href={`/v2/darbi/${work.id}`}><img src={work.img} alt={title} /></Link>
               <div className="art-row">
                 <div><p className="t">{title}</p><p className="m">{formatPrice(work.price)}</p></div>
-                <button className="add-btn" type="button" onClick={() => remove(work.id)} aria-label={t.basket}>×</button>
+                <button className="remove-btn" type="button" onClick={() => remove(work.id)}>{t.remove}</button>
               </div>
             </article>
           );

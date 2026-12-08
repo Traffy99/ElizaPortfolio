@@ -16,10 +16,8 @@ export function Header({ lang }: { lang: Lang }) {
 
   const links = [
     { href: "/galerija", label: t.gallery },
-    { href: "/#piedavajums", label: t.orders },
-    { href: "/#piedavajums", label: t.business },
     { href: "/izstades", label: t.shows },
-    { href: "/#kontakti", label: t.contact },
+    { href: "/kontakti", label: t.contact },
   ];
 
   return (

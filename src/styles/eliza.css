@@ -301,7 +301,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ---------- big contact CTA ---------- */
 .contact{padding-top:280px}
-.mega{display:inline-flex;align-items:center;gap:32px;font-size:var(--fs-mega);line-height:1;font-weight:700;letter-spacing:-0.05em}
+.mega{display:inline-flex;align-items:center;gap:32px;font-size:var(--fs-mega);line-height:1;font-weight:700;letter-spacing:-0.05em;background:none;border:0;padding:0;color:inherit;cursor:pointer;text-align:left}
+.remove-btn{flex:0 0 auto;background:none;border:0;padding:0;color:var(--muted);font:inherit;font-size:var(--fs-small);text-decoration:underline;text-underline-offset:4px;cursor:pointer;white-space:nowrap}
+.remove-btn:hover{color:var(--fg)}
+.contact-page{padding-top:48px;padding-bottom:80px}
+.contact-page h1{font-size:var(--fs-h1);margin:0 0 12px}
+.mail-form{display:flex;flex-direction:column;gap:14px;max-width:520px;margin-top:28px}
+.mail-form label{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-small)}
+.mail-form input,.mail-form textarea{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);padding:12px 14px}
+.mail-form textarea{min-height:140px;resize:vertical}
+.mail-send{align-self:flex-start;background:none;border:1px solid var(--line);color:var(--fg);font:inherit;padding:12px 18px;cursor:pointer}
+.mail-send:hover{border-color:var(--fg)}
+.mail-note{margin-top:16px;max-width:520px}
+.mail-trap{position:absolute;left:-9999px;height:0;overflow:hidden}
+.modal-back{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.55)}
+.modal{width:min(560px,100%);background:var(--bg);color:var(--fg);padding:28px;border:1px solid var(--line)}
+.modal-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:8px}
+.modal-head h2{margin:0;font-size:clamp(28px,4vw,40px);letter-spacing:-0.04em}
+.modal-x{background:none;border:0;color:var(--muted);font:inherit;font-size:var(--fs-small);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .mega .round{width:1em;height:1em;background:var(--btn);color:var(--btnfg)}
 .mega svg{width:.36em;height:.36em}
 @media (max-width:900px){ .contact{padding-top:var(--section-gap)} .mega{flex-wrap:wrap;gap:20px} }
