@@ -26,11 +26,12 @@ export function ArtCard({
   const badge = work.fresh && !work.sold ? <span className="tag">{v.fresh}</span> : null;
 
   return (
-    <article className={`art-card lift ${className}`}>
-      <Link className="art-frame zoom" href={`/v2/darbi/${work.id}`}>
-        <img src={work.img} alt={title} />
+    <article className={`art-card lift zoom ${className}`}>
+      <Link className="art-hit" href={`/v2/darbi/${work.id}`} aria-label={title} />
+      <span className="art-frame">
+        <img src={work.img} alt="" />
         {badge}
-      </Link>
+      </span>
       <div className="art-row">
         <div style={{ minWidth: 0 }}>
           <p className="t">{title}</p>

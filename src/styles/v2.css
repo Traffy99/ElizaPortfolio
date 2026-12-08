@@ -189,7 +189,7 @@ html[data-theme="steel"] .v2-root{
 .v2-root .tag{display:inline-block;align-self:flex-start;background:var(--badge);color:var(--onbadge);border-radius:var(--r-pill);padding:6px 12px;font-size:var(--fs-tiny);font-weight:700;letter-spacing:.08em}
 .v2-root .tag--outline{background:transparent;color:var(--fg);border:1.5px solid var(--line);padding:4px 12px;font-size:var(--fs-meta);letter-spacing:0}
 .v2-root .round{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:0 0 auto}
-.v2-root .add-btn{width:48px;height:48px;border:0;border-radius:50%;background:var(--btn);color:var(--btnfg);font-size:22px;font-weight:700;line-height:1;flex:0 0 48px;transition:background-color .2s,color .2s}
+.v2-root .add-btn{position:relative;z-index:2;width:48px;height:48px;border:0;border-radius:50%;background:var(--btn);color:var(--btnfg);font-size:22px;font-weight:700;line-height:1;flex:0 0 48px;transition:background-color .2s,color .2s}
 .v2-root .add-btn[aria-pressed="true"]{background:var(--bg);color:var(--fg)}
 .v2-root .header-wrap{padding-top:20px;padding-bottom:16px}
 .v2-root main.inner{padding-top:56px}
@@ -315,7 +315,8 @@ html[data-theme="steel"] .v2-root{
 .v2-root .rail-arrow:disabled{opacity:.35;cursor:default}
 .v2-root .rail::-webkit-scrollbar{display:none}
 .v2-root .rail>*{scroll-snap-align:start}
-.v2-root .art-card{flex:0 0 300px;background:var(--alt);border-radius:var(--r-md);padding:12px;display:flex;flex-direction:column;min-width:0}
+.v2-root .art-card{position:relative;flex:0 0 300px;background:var(--alt);border-radius:var(--r-md);padding:12px;display:flex;flex-direction:column;min-width:0}
+.v2-root .art-hit{position:absolute;inset:0;z-index:1;border-radius:inherit}
 .v2-root .art-frame{position:relative;height:340px;border-radius:var(--r-sm);background:var(--panel);display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden;border:0;width:100%}
 .v2-root .art-frame img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:var(--shadow-art)}
 .v2-root .art-frame .tag{position:absolute;top:12px;left:12px}
