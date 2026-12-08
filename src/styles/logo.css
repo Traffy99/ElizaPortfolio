@@ -16,7 +16,7 @@
   mask-image: url(/logo/mark.png);
 }
 .logo--mark.logo--footer {
-  width: min(660px, 92vw);
+  width: min(264px, 36.8vw);
   height: auto;
   aspect-ratio: 532 / 653;
 }
