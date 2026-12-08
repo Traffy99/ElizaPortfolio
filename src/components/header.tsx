@@ -41,6 +41,11 @@ export function Header({ lang }: { lang: Lang }) {
             {link.label}
           </Link>
         ))}
+        <span className="nav-lang">
+          <a href={`/api/lang?to=lv&next=${next}`} aria-current={lang === "lv" ? "true" : undefined} lang="lv">LV</a>
+          {" / "}
+          <a href={`/api/lang?to=en&next=${next}`} aria-current={lang === "en" ? "true" : undefined} lang="en">EN</a>
+        </span>
       </nav>
       <div className="header-tools">
         <VersionSwitch />

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSite } from "@/components/site-provider";
 import { canBuy, formatPrice, isShown, line, pick, workTitle, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
@@ -13,27 +13,33 @@ export function Hero({ lang }: { lang: Lang }) {
   const works = site.hero.map((id) => byId.get(id)).filter((work): work is Work => work != null && isShown(work));
   const [first, ...rest] = site.artist.name.split(" ");
   const [index, setIndex] = useState(0);
-  const [mobile, setMobile] = useState(false);
+  const [shift, setShift] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const media = window.matchMedia("(max-width: 900px)");
-    const apply = () => setMobile(media.matches);
-    apply();
-    media.addEventListener("change", apply);
-    return () => media.removeEventListener("change", apply);
-  }, []);
+    const track = trackRef.current;
+    if (!track) return;
+    const measure = () => {
+      const slides = [...track.children] as HTMLElement[];
+      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
+      const next = slides.slice(0, index).reduce((total, slide) => total + slide.getBoundingClientRect().width + gap, 0);
+      setShift(next);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, [index, works.length]);
 
-  const height = mobile ? 420 : 600;
-  const shift = works.slice(0, index).reduce((total, work) => total + Math.round(height * work.ar) + 40, 0);
   const current = works[index];
 
   return (
     <section className="hero container" aria-label={lang === "lv" ? "Ievads" : "Introduction"}>
       <div className="hero-track-wrap">
-        <div className="hero-track" style={{ transform: `translateX(${-shift}px)` }}>
+        <div className="hero-track" ref={trackRef} style={{ transform: `translateX(${-shift}px)` }}>
           {works.map((work, position) => (
             <Link key={work.id} className="hero-slide" href={`/darbi/${work.id}`} style={{ opacity: position === index ? 1 : position > index ? 0.45 : 0 }}>
-              <img src={work.img} alt={lang === "en" ? work.titleEn : work.title} width={Math.round(height * work.ar)} height={height} />
+              <img src={work.img} alt={lang === "en" ? work.titleEn : work.title} width={Math.round(600 * work.ar)} height={600} />
             </Link>
           ))}
         </div>
