@@ -9,8 +9,8 @@ export default async function V2ContactsPage() {
     <section className="container contact-page">
       <div className="cta-band">
         <div>
-          <h1>{v.missed}</h1>
-          <p>{v.missedSub}</p>
+          <h1>{v.contactTitle}</h1>
+          <p>{v.contactLead}</p>
         </div>
         <ContactForm lang={lang} />
       </div>

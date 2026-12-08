@@ -1,11 +1,12 @@
 import { ContactBlock } from "@/components/contact-block";
+import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 
 export default async function ContactsPage() {
   const lang = await getLang();
   return (
     <section className="container contact-page">
-      <ContactBlock lang={lang} titleAs="h1" />
+      <ContactBlock lang={lang} titleAs="h1" line={copy[lang].contactPage} />
     </section>
   );
 }
