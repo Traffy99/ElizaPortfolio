@@ -262,6 +262,7 @@ html[data-theme="steel"] .v2-root{
 .v2-root .tab .count{opacity:.6}
 .v2-root .tabs .more-link{margin-left:12px}
 .v2-root .rail{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px max(var(--gutter), calc((100% - var(--container) + 2 * var(--gutter)) / 2)) 12px}
+.v2-root .rail.rail--contained{max-width:var(--container);margin-left:auto;margin-right:auto;padding-left:var(--gutter);padding-right:var(--gutter)}
 .v2-root .rail::-webkit-scrollbar{display:none}
 .v2-root .rail>*{scroll-snap-align:start}
 .v2-root .art-card{flex:0 0 300px;background:var(--alt);border-radius:var(--r-md);padding:12px;display:flex;flex-direction:column;min-width:0}

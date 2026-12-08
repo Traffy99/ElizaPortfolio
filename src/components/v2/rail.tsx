@@ -30,7 +30,7 @@ export function WorkRail({ lang }: { lang: Lang }) {
           <Link className="more-link" href="/v2/galerija">{t.allWorks} →</Link>
         </div>
       </div>
-      <div className="rail">
+      <div className="rail rail--contained">
         {list.map((work, index) => (
           <ArtCard key={work.id} work={work} lang={lang} isNew={index < 2 && !work.sold} />
         ))}
