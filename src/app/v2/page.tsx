@@ -53,20 +53,6 @@ export default async function V2Page() {
         </div>
       </section>
 
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee-track">
-          {[0, 1].map((copyIndex) => (
-            <span key={copyIndex} style={{ display: "inline-flex", gap: 48 }}>
-              {site.categories.map((item) => (
-                <span key={item.id} style={{ display: "contents" }}><span>{categoryName(site.categories, item.id, lang)}</span><span className="star">✦</span></span>
-              ))}
-              <span>{v.orders}</span><span className="star">✦</span>
-              <span>{t.shows}</span><span className="star">✦</span>
-            </span>
-          ))}
-        </div>
-      </div>
-
       <section className="container block tiles">
         {site.categories.map((item) => {
           const group = site.works.filter((work) => work.cat === item.id && isShown(work));
