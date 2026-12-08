@@ -14,7 +14,7 @@ export function Offers({ lang }: { lang: Lang }) {
   const t = copy[lang];
   const [active, setActive] = useState(0);
   return (
-    <section id="piedavajums" className="container section offers">
+    <section id="piedavajums" className="container section offers reveal">
       <div className="offers-list">
         <h2 className="label" style={{ marginBottom: 40 }}>{t.offer}</h2>
         {ROWS.map((row, index) => (

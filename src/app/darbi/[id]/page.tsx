@@ -26,10 +26,10 @@ export default async function WorkPage({ params }: Props) {
   return (
     <>
       <section className="container work">
-        <div className="work-stage">
+        <div className="work-stage reveal">
           <img src={work.img} alt={title} />
         </div>
-        <div className="work-info">
+        <div className="work-info reveal">
           <p className="eyebrow" style={{ margin: 0 }}>
             <Link href="/galerija">{t.gallery.toUpperCase()}</Link> / {t.kind[work.cat].toUpperCase()}
           </p>
@@ -51,7 +51,7 @@ export default async function WorkPage({ params }: Props) {
           </dl>
         </div>
       </section>
-      <section className="container section" style={{ paddingBottom: 160 }}>
+      <section className="container section reveal" style={{ paddingBottom: 160 }}>
         <div className="section-head" style={{ marginBottom: 64 }}>
           <h2 className="label">{t.similar}</h2>
           <Link href="/galerija" style={{ fontSize: "var(--fs-small)" }}>{t.allWorks} →</Link>

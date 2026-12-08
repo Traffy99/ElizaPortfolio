@@ -16,7 +16,7 @@ export function PastShows({ lang }: { lang: Lang }) {
   const t = copy[lang];
   const [active, setActive] = useState(0);
   return (
-    <section className="container section past">
+    <section className="container section past reveal">
       <div className="past-list">
         <h2 className="label" style={{ marginBottom: 40 }}>{t.past}</h2>
         {ROWS.map((row, index) => (

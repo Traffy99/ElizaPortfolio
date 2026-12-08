@@ -4,6 +4,7 @@ import { CartProvider } from "@/components/cart-provider";
 import { CookieBanner } from "@/components/cookie-banner";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { getLang } from "@/lib/lang";
 import "@/styles/eliza.css";
@@ -40,6 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Header lang={lang} />
           <main>{children}</main>
           <Footer lang={lang} />
+          <ScrollReveal />
           <ThemeSwitch />
           <CookieBanner lang={lang} />
         </CartProvider>

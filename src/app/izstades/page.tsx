@@ -10,13 +10,13 @@ export default async function ShowsPage() {
   const t = copy[lang];
   return (
     <>
-      <section className="container" style={{ paddingTop: 72 }}>
+      <section className="container reveal" style={{ paddingTop: 72 }}>
         <p className="eyebrow">{t.showsEyebrow}</p>
         <h1 className="display">{t.showsTitle1}<br />{t.showsTitle2}</h1>
       </section>
       <section className="container current">
-        <div className="zoom"><img src="/img/lowtide.jpg" alt={t.showName} /></div>
-        <div className="current-info">
+        <div className="zoom reveal"><img src="/img/lowtide.jpg" alt={t.showName} /></div>
+        <div className="current-info reveal">
           <p className="now">{t.onView}</p>
           <h2>{t.showName}</h2>
           <p className="desc">{t.showNowText}</p>

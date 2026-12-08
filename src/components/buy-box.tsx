@@ -8,7 +8,7 @@ import { copy, type Lang } from "@/lib/i18n";
 function allowed(url: string) {
   try {
     const next = new URL(url, window.location.origin);
-    return next.origin === window.location.origin || (next.protocol === "https:" && next.hostname === "checkout.stripe.com");
+    return next.origin === window.location.origin;
   } catch {
     return false;
   }

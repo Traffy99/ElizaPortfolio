@@ -44,7 +44,7 @@ export function WorkGrid({ lang, variant }: { lang: Lang; variant: "home" | "gal
               const title = lang === "en" ? work.titleEn : work.title;
               const pressed = has(work.id);
               return (
-                <article className="card" key={work.id}>
+                <article className="card reveal" key={work.id}>
                   <Link href={`/darbi/${work.id}`} className="zoom">
                     <img src={work.img} alt={title} width={Math.round(600 * work.ar)} height={600} />
                   </Link>
@@ -72,7 +72,7 @@ export function WorkGrid({ lang, variant }: { lang: Lang; variant: "home" | "gal
   if (variant === "gallery") {
     return (
       <>
-        <div className="page-head">
+        <div className="page-head reveal">
           <div><p className="eyebrow">{t.gallery}</p><h1 className="display">{t.allWorks}</h1></div>
           {tabs}
         </div>
@@ -83,7 +83,7 @@ export function WorkGrid({ lang, variant }: { lang: Lang; variant: "home" | "gal
 
   return (
     <>
-      <div className="section-head">
+      <div className="section-head reveal">
         <h2 className="label">{t.latest}</h2>
         {tabs}
       </div>

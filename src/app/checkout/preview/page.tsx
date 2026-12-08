@@ -21,8 +21,8 @@ export default async function PreviewPage({ searchParams }: Props) {
       </h1>
       <p style={{ marginTop: 24 }}>
         {lang === "lv"
-          ? "Stripe konts vēl nav pievienots. Šis ir pasūtījuma kopsavilkums, karte netiek prasīta."
-          : "A Stripe account is not connected yet. This is the order summary. A card is not requested."}
+          ? "EveryPay konts vēl nav pievienots. Šis ir pasūtījuma kopsavilkums, karte netiek prasīta."
+          : "The EveryPay account is not connected yet. This is the order summary. A card is not requested."}
       </p>
       <div className="basket-list">
         {works.map((work) => (

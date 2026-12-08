@@ -4,7 +4,7 @@ import { copy, type Lang } from "@/lib/i18n";
 export function Footer({ lang }: { lang: Lang }) {
   const t = copy[lang];
   return (
-    <footer className="site-footer container">
+    <footer className="site-footer container reveal">
       <div className="footer-top">
         <div className="footer-col">
           <b>Elīza Skutāne</b>

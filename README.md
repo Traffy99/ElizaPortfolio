@@ -19,9 +19,4 @@ Add `?preview=1` to show the colour swatches. `?theme=green` (or any of the nine
 
 ## Payments
 
-Checkout uses the studio's Stripe account.
-
-- `STRIPE_SECRET_KEY`
-- `STRIPE_WEBHOOK_SECRET`
-
-Until those are set, **Maksāt** opens a preview and does not charge a card. The webhook endpoint is `/api/stripe/webhook`, listening for `checkout.session.completed`.
+Checkout will use the studio's existing EveryPay account. The account details are not connected yet, so **Maksāt** opens an order summary and does not charge a card.

@@ -21,7 +21,7 @@ export function Basket({ lang }: { lang: Lang }) {
       return;
     }
     const next = new URL(result.url, window.location.origin);
-    const allowed = next.origin === window.location.origin || next.hostname === "checkout.stripe.com";
+    const allowed = next.origin === window.location.origin;
     if (!allowed) return;
     window.location.assign(next.toString());
   }
