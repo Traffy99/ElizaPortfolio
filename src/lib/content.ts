@@ -1,7 +1,7 @@
 import "server-only";
 import fs from "fs";
 import path from "path";
-import type { Category, Show, Site, Work } from "@/lib/site";
+import type { Block, Category, Home, Show, Site, Step, Work } from "@/lib/site";
 
 const file = path.join(process.cwd(), "content", "site.json");
 const imageDir = path.join(process.cwd(), "public", "img");
@@ -76,7 +76,8 @@ export function normalizeSite(value: unknown): Site | null {
       const id = text(row.id, 48);
       if (!idRe.test(id) || seenCats.has(id)) continue;
       seenCats.add(id);
-      categories.push({ id, lv: text(row.lv, 60) || id, en: text(row.en, 60) || id });
+      const img = text(row.img, 180);
+      categories.push({ id, lv: text(row.lv, 60) || id, en: text(row.en, 60) || id, img: imgRe.test(img) ? img : "" });
     }
   }
   if (categories.length === 0) return null;
@@ -109,9 +110,8 @@ export function normalizeSite(value: unknown): Site | null {
     if (show.current && !marked) marked = true;
     else show.current = false;
   }
-  const hero = Array.isArray(raw.hero)
-    ? [...new Set(raw.hero.filter((id): id is string => typeof id === "string" && seenWorks.has(id)))]
-    : [];
+  const hero = idList(raw.hero, seenWorks);
+  const newest = idList(raw.newest, seenWorks);
   return {
     artist: {
       name: text(artistRaw.name, 80) || "Elīza Skutāne",
@@ -124,6 +124,81 @@ export function normalizeSite(value: unknown): Site | null {
     works,
     shows,
     hero,
+    newest: newest.length > 0 || Array.isArray(raw.newest) ? newest : works.map((work) => work.id),
+    offers: blocksOf(raw.offers),
+    business: blocksOf(raw.business),
+    home: homeOf(raw.home),
+  };
+}
+
+function idList(value: unknown, seen: Set<string>): string[] {
+  if (!Array.isArray(value)) return [];
+  return [...new Set(value.filter((id): id is string => typeof id === "string" && seen.has(id)))];
+}
+
+function localPath(value: unknown): string {
+  const href = text(value, 140);
+  if (!href.startsWith("/") || href.includes("..") || href.includes("//")) return "/";
+  return href;
+}
+
+function blocksOf(value: unknown): Block[] {
+  if (!Array.isArray(value)) return [];
+  const blocks: Block[] = [];
+  const seen = new Set<string>();
+  for (const item of value) {
+    if (!item || typeof item !== "object") continue;
+    const row = item as Record<string, unknown>;
+    const id = text(row.id, 48);
+    const img = text(row.img, 180);
+    if (!idRe.test(id) || seen.has(id) || !imgRe.test(img)) continue;
+    seen.add(id);
+    blocks.push({
+      id,
+      title: text(row.title, 120),
+      titleEn: text(row.titleEn, 120),
+      text: text(row.text, 400),
+      textEn: text(row.textEn, 400),
+      img,
+      href: localPath(row.href),
+    });
+  }
+  return blocks;
+}
+
+function stepsOf(value: unknown): Step[] {
+  const rows = Array.isArray(value) ? value : [];
+  return [0, 1, 2].map((index) => {
+    const row = rows[index] && typeof rows[index] === "object" ? (rows[index] as Record<string, unknown>) : {};
+    return {
+      title: text(row.title, 80),
+      titleEn: text(row.titleEn, 80),
+      text: text(row.text, 240),
+      textEn: text(row.textEn, 240),
+    };
+  });
+}
+
+function homeOf(value: unknown): Home {
+  const row = value && typeof value === "object" ? (value as Record<string, unknown>) : {};
+  const portrait = text(row.portrait, 180);
+  return {
+    eyebrow: text(row.eyebrow, 120),
+    eyebrowEn: text(row.eyebrowEn, 120),
+    lead: text(row.lead, 400),
+    leadEn: text(row.leadEn, 400),
+    title: text(row.title, 160),
+    titleEn: text(row.titleEn, 160),
+    about: text(row.about, 2000),
+    aboutEn: text(row.aboutEn, 2000),
+    quote: text(row.quote, 400),
+    quoteEn: text(row.quoteEn, 400),
+    portrait: imgRe.test(portrait) ? portrait : "/img/eliza.jpg",
+    commissionTitle: text(row.commissionTitle, 160),
+    commissionTitleEn: text(row.commissionTitleEn, 160),
+    commissionLead: text(row.commissionLead, 400),
+    commissionLeadEn: text(row.commissionLeadEn, 400),
+    steps: stepsOf(row.steps),
   };
 }
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowIcon } from "@/components/v2/frame";
 import { WorkRail } from "@/components/v2/rail";
 import { readSite } from "@/lib/content";
-import { categoryName, currentShow, formatPrice, workTitle } from "@/lib/site";
+import { categoryName, currentShow, formatPrice, pick, workTitle } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { v2copy } from "@/lib/v2-copy";
@@ -30,8 +30,8 @@ export default async function V2Page() {
         ) : null}
         <div className="hero-side">
           <div className="intro card-alt">
-            <p className="kicker" style={{ margin: 0 }}>{t.eyebrow}</p>
-            <div><h1>{v.heroTitle}</h1><p className="lead">{v.heroLead}</p></div>
+            <p className="kicker" style={{ margin: 0 }}>{pick(site.home.eyebrow, site.home.eyebrowEn, lang)}</p>
+            <div><h1>{pick(site.home.title, site.home.titleEn, lang)}</h1><p className="lead">{pick(site.home.lead, site.home.leadEn, lang)}</p></div>
             <Link href="/v2/galerija" className="pill pill--btn">{t.toGallery} →</Link>
           </div>
           <div className="mini-row">
@@ -70,7 +70,7 @@ export default async function V2Page() {
       <section className="container block tiles">
         {site.categories.map((item) => {
           const group = site.works.filter((work) => work.cat === item.id);
-          const image = group[0]?.img;
+          const image = item.img || group[0]?.img;
           if (!image) return null;
           return (
             <Link key={item.id} href={`/v2/galerija?kat=${item.id}`} className="tile zoom lift">
@@ -88,14 +88,14 @@ export default async function V2Page() {
         <div className="commission">
           <div className="copy">
             <p className="kicker">{v.orders}</p>
-            <h2 className="h2">{v.madeForYou}</h2>
-            <p className="lead">{v.commissionLead}</p>
+            <h2 className="h2">{pick(site.home.commissionTitle, site.home.commissionTitleEn, lang)}</h2>
+            <p className="lead">{pick(site.home.commissionLead, site.home.commissionLeadEn, lang)}</p>
             <a href="#kontakti" className="pill pill--btn">{v.apply} →</a>
           </div>
           <div className="steps">
-            <div className="step"><span className="n">01</span><span><b>{v.idea}</b><span className="d">{v.ideaD}</span></span></div>
-            <div className="step"><span className="n">02</span><span><b>{v.sketch}</b><span className="d">{v.sketchD}</span></span></div>
-            <div className="step"><span className="n">03</span><span><b>{v.painting}</b><span className="d">{v.paintingD}</span></span></div>
+            {site.home.steps.map((step, index) => (
+              <div className="step" key={index}><span className="n">0{index + 1}</span><span><b>{pick(step.title, step.titleEn, lang)}</b><span className="d">{pick(step.text, step.textEn, lang)}</span></span></div>
+            ))}
           </div>
         </div>
       </section>
@@ -106,9 +106,9 @@ export default async function V2Page() {
           <h2 className="h2" style={{ fontSize: "clamp(30px, 3.2vw, 44px)" }}>{v.forWork}</h2>
           <a href="#kontakti" className="more-link">{v.learn} →</a>
         </div>
-        <div className="biz-card lift zoom"><span className="ph"><img src="/img/owl.jpg" alt="" /></span><div className="txt"><b>{v.office}</b><p>{v.short}</p></div></div>
-        <div className="biz-card lift zoom"><span className="ph"><img src="/img/squirrel.jpg" alt="" /></span><div className="txt"><b>{v.gifts}</b><p>{v.short}</p></div></div>
-        <div className="biz-card lift zoom"><span className="ph"><img src="/img/dragon.jpg" alt="" /></span><div className="txt"><b>{v.collab}</b><p>{v.short}</p></div></div>
+        {site.business.map((card) => (
+          <div className="biz-card lift zoom" key={card.id}><span className="ph"><img src={card.img} alt="" /></span><div className="txt"><b>{pick(card.title, card.titleEn, lang)}</b><p>{pick(card.text, card.textEn, lang)}</p></div></div>
+        ))}
       </section>
 
       <section id="izstades" className="container block">
@@ -122,10 +122,10 @@ export default async function V2Page() {
       </section>
 
       <section id="par-mani" className="container about">
-        <img src="/img/eliza.jpg" alt={lang === "en" ? "Elīza Skutāne with her paintings" : "Elīza Skutāne pie savām gleznām"} />
+        <img src={site.home.portrait} alt={site.artist.name} />
         <div className="quote">
           <p className="kicker" style={{ margin: 0 }}>{t.about}</p>
-          <p className="q">{v.quote}</p>
+          <p className="q">{pick(site.home.quote, site.home.quoteEn, lang)}</p>
           <div className="sig"><span>{site.artist.name}</span><a href="#par-mani" className="more-link">{t.readMore} →</a></div>
         </div>
       </section>

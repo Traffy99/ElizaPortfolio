@@ -10,17 +10,20 @@
     {
       "id": "gleznas",
       "lv": "Gleznas",
-      "en": "Paintings"
+      "en": "Paintings",
+      "img": "/img/pelicans.jpg"
     },
     {
       "id": "printi",
       "lv": "Printi",
-      "en": "Prints"
+      "en": "Prints",
+      "img": "/img/flamingo.jpg"
     },
     {
       "id": "citi",
       "lv": "Citi",
-      "en": "Other"
+      "en": "Other",
+      "img": "/img/squirrels.jpg"
     }
   ],
   "works": [
@@ -450,5 +453,118 @@
     "flamingo",
     "owl",
     "deer"
-  ]
+  ],
+  "newest": [
+    "stag",
+    "pelicans",
+    "chamois",
+    "flamingo",
+    "squirrel",
+    "owl",
+    "deer",
+    "lowtide",
+    "dragon",
+    "cotton",
+    "clownfish",
+    "p-stag",
+    "p-pelicans",
+    "p-flamingo",
+    "squirrels",
+    "gecko"
+  ],
+  "offers": [
+    {
+      "id": "gallery",
+      "title": "Galerija un veikals",
+      "titleEn": "Gallery and shop",
+      "text": "Oriģinālgleznas, printi un citi darbi",
+      "textEn": "Original paintings, prints and other works",
+      "img": "/img/chamois.jpg",
+      "href": "/galerija"
+    },
+    {
+      "id": "commission",
+      "title": "Individuālie pasūtījumi",
+      "titleEn": "Private commissions",
+      "text": "Glezna pēc tava stāsta vai fotogrāfijas",
+      "textEn": "A painting from your story or photograph",
+      "img": "/img/squirrel.jpg",
+      "href": "/#kontakti"
+    },
+    {
+      "id": "business",
+      "title": "Uzņēmumiem un organizācijām",
+      "titleEn": "For businesses and organisations",
+      "text": "Darbi birojiem, dāvanas, sadarbības",
+      "textEn": "Works for offices, gifts, collaborations",
+      "img": "/img/owl.jpg",
+      "href": "/#kontakti"
+    }
+  ],
+  "business": [
+    {
+      "id": "office",
+      "title": "Darbi birojiem un telpām",
+      "titleEn": "Works for offices and rooms",
+      "text": "[Īss apraksts.]",
+      "textEn": "[A short note.]",
+      "img": "/img/owl.jpg",
+      "href": "/"
+    },
+    {
+      "id": "gifts",
+      "title": "Korporatīvās dāvanas",
+      "titleEn": "Corporate gifts",
+      "text": "[Īss apraksts.]",
+      "textEn": "[A short note.]",
+      "img": "/img/squirrel.jpg",
+      "href": "/"
+    },
+    {
+      "id": "collab",
+      "title": "Sadarbības projekti",
+      "titleEn": "Collaborations",
+      "text": "[Īss apraksts.]",
+      "textEn": "[A short note.]",
+      "img": "/img/dragon.jpg",
+      "href": "/"
+    }
+  ],
+  "home": {
+    "eyebrow": "Gleznas · Printi · Pasūtījumi",
+    "eyebrowEn": "Paintings · Prints · Commissions",
+    "lead": "[Viena rinda par viņas darbiem un to, kur tie top.]",
+    "leadEn": "[One line about her work and where it is made.]",
+    "title": "Gleznas, printi un pasūtījuma darbi",
+    "titleEn": "Paintings, prints and commissions",
+    "about": "[Īss stāsts pirmajā personā — kur glezno, kas iedvesmo.]",
+    "aboutEn": "[A short first-person note — where she paints, what moves her.]",
+    "quote": "„[Citāts par to, kāpēc viņa glezno dabu un dzīvniekus.]”",
+    "quoteEn": "“[A line about why she paints nature and animals.]”",
+    "portrait": "/img/eliza.jpg",
+    "commissionTitle": "Glezna, kas radīta tieši tev",
+    "commissionTitleEn": "A painting made for you",
+    "commissionLead": "[Aptuvenie termiņi un cenas — viena vai divas rindas.]",
+    "commissionLeadEn": "[Rough timings and prices — one or two lines.]",
+    "steps": [
+      {
+        "title": "Ideja",
+        "titleEn": "Idea",
+        "text": "Pastāsti, ko vēlies redzēt, un atsūti foto.",
+        "textEn": "Tell me what you want to see, and send a photo."
+      },
+      {
+        "title": "Skice",
+        "titleEn": "Sketch",
+        "text": "Vienojamies par izmēru, kompozīciju un cenu.",
+        "textEn": "We agree the size, the composition and the price."
+      },
+      {
+        "title": "Glezna",
+        "titleEn": "Painting",
+        "text": "Uzgleznoju un nogādāju tev.",
+        "textEn": "I paint it and bring it to you."
+      }
+    ]
+  }
 }

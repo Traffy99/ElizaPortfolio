@@ -2,6 +2,7 @@ export type Category = {
   id: string;
   lv: string;
   en: string;
+  img: string;
 };
 
 export type Work = {
@@ -44,12 +45,52 @@ export type Artist = {
   facebook: string;
 };
 
+export type Step = {
+  title: string;
+  titleEn: string;
+  text: string;
+  textEn: string;
+};
+
+export type Block = {
+  id: string;
+  title: string;
+  titleEn: string;
+  text: string;
+  textEn: string;
+  img: string;
+  href: string;
+};
+
+export type Home = {
+  eyebrow: string;
+  eyebrowEn: string;
+  lead: string;
+  leadEn: string;
+  title: string;
+  titleEn: string;
+  about: string;
+  aboutEn: string;
+  quote: string;
+  quoteEn: string;
+  portrait: string;
+  commissionTitle: string;
+  commissionTitleEn: string;
+  commissionLead: string;
+  commissionLeadEn: string;
+  steps: Step[];
+};
+
 export type Site = {
   artist: Artist;
   categories: Category[];
   works: Work[];
   shows: Show[];
   hero: string[];
+  newest: string[];
+  offers: Block[];
+  business: Block[];
+  home: Home;
 };
 
 export type GalleryTab = string;
@@ -86,4 +127,13 @@ export function workTitle(work: Work, lang: "lv" | "en"): string {
 
 export function showTitle(show: Show, lang: "lv" | "en"): string {
   return lang === "en" ? show.titleEn : show.title;
+}
+
+export function pick(lv: string, en: string, lang: "lv" | "en"): string {
+  return lang === "en" ? en : lv;
+}
+
+export function orderedWorks(works: Work[], ids: string[]): Work[] {
+  const byId = new Map(works.map((work) => [work.id, work]));
+  return ids.map((id) => byId.get(id)).filter((work): work is Work => Boolean(work));
 }

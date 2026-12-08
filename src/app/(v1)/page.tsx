@@ -4,7 +4,7 @@ import { Hero } from "@/components/hero";
 import { Offers } from "@/components/offers";
 import { WorkGrid } from "@/components/work-grid";
 import { readSite } from "@/lib/content";
-import { currentShow } from "@/lib/site";
+import { currentShow, pick } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 
@@ -46,10 +46,10 @@ export default async function HomePage() {
         </div>
       </section>
       <section id="par-mani" className="container section about">
-        <img className="about-photo reveal" src="/img/eliza.jpg" alt="Elīza Skutāne pie savām gleznām" />
+        <img className="about-photo reveal" src={site.home.portrait} alt={site.artist.name} />
         <div className="about-card reveal">
           <h2 className="label" style={{ marginBottom: 18 }}>{t.about}</h2>
-          <p>{t.aboutText}</p>
+          <p>{pick(site.home.about, site.home.aboutEn, lang)}</p>
           <a href="#par-mani" className="link-u">{t.readMore}</a>
         </div>
       </section>

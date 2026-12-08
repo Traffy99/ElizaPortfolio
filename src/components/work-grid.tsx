@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
-import { categoryName, formatPrice, type GalleryTab, type Work } from "@/lib/site";
+import { categoryName, formatPrice, orderedWorks, type GalleryTab, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 
 export function WorkGrid({ lang, variant, tab: initial = "visi" }: { lang: Lang; variant: "home" | "gallery"; tab?: GalleryTab }) {
@@ -26,13 +26,12 @@ export function WorkGrid({ lang, variant, tab: initial = "visi" }: { lang: Lang;
     if (variant !== "gallery") return;
     router.replace(id === "visi" ? path : `${path}?kat=${id}`, { scroll: false });
   }
-  const limit = variant === "home" ? 6 : undefined;
   const counts = variant === "gallery";
 
   const list = useMemo(() => {
-    const filtered = tab === "visi" ? site.works : site.works.filter((work) => work.cat === tab);
-    return limit ? filtered.slice(0, limit) : filtered;
-  }, [site.works, tab, limit]);
+    const pool = variant === "home" ? orderedWorks(site.works, site.newest) : site.works;
+    return tab === "visi" ? pool : pool.filter((work) => work.cat === tab);
+  }, [site.works, site.newest, tab, variant]);
 
   const columns: Work[][] = [[], [], []];
   list.forEach((work, index) => columns[index % 3].push(work));
