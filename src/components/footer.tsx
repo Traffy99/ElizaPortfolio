@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FooterLang } from "@/components/footer-lang";
 import { readSite } from "@/lib/content";
 import { copy, type Lang } from "@/lib/i18n";
 
@@ -29,7 +30,7 @@ export function Footer({ lang }: { lang: Lang }) {
       </div>
       <div className="footer-bottom">
         <span>{t.payline}</span>
-        <span>LV / EN</span>
+        <FooterLang lang={lang} />
       </div>
     </footer>
   );

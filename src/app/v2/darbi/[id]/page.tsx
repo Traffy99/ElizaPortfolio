@@ -53,7 +53,7 @@ export default async function Page({ params }: Props) {
           ) : null}
           <div className="delivery">
             <span><b>{v.ship}</b> · {v.shipValue}</span>
-            <Link href="/piegade">{v.more} →</Link>
+            <Link href="/v2/piegade">{v.more} →</Link>
           </div>
         </div>
       </section>

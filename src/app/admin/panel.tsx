@@ -559,7 +559,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
       <p className={`adm-status${bad ? " bad" : ""}`}>{status}</p>
 
       {section === "categories" ? (
-        <div className="adm-wrap" style={{ gridTemplateColumns: "1fr" }}>
+        <div className="adm-wrap adm-wrap--single">
           <div className="adm-card">
             {site.categories.map((item) => {
               const used = site.works.some((workItem) => workItem.cat === item.id);
@@ -739,7 +739,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
       ) : null}
 
       {section === "hero" ? (
-        <div className="adm-wrap" style={{ gridTemplateColumns: "1fr" }}>
+        <div className="adm-wrap adm-wrap--single">
           <div className="adm-card adm-grid">
             <Field label="Ievada rinda" value={site.home.eyebrow} onChange={(eyebrow) => patchHome({ eyebrow })} />
             <Field label="Eyebrow" value={site.home.eyebrowEn} onChange={(eyebrowEn) => patchHome({ eyebrowEn })} />
@@ -771,7 +771,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
             />
           </div>
           <div className="adm-card">
-            <p className="adm-hint">Jaunākie darbi abās versijās. Cilnes filtrē šo sarakstu.</p>
+            <p className="adm-hint">Jaunākie darbi abās versijās. Cilnes filtrē šo sarakstu. Pirmās versijas sākumlapā redzami pirmie 9, otrajā — visi karuselī.</p>
             <ol className="adm-hero">
               {newestWorks.map((item, index) => (
                 <li key={item.id} className={over === `newest:${item.id}` ? "is-over" : ""} {...rowDrag("newest", item.id, (from, to) => reorderIds("newest", from, to))}>
@@ -796,7 +796,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
       ) : null}
 
       {section === "about" ? (
-        <div className="adm-wrap" style={{ gridTemplateColumns: "1fr" }}>
+        <div className="adm-wrap adm-wrap--single">
           <div className="adm-card adm-grid">
             <Field label="Vārds" value={site.artist.name} onChange={(name) => setSite({ ...site, artist: { ...site.artist, name } })} />
             <Field label="E-pasts" value={site.artist.email} onChange={(email) => setSite({ ...site, artist: { ...site.artist, email } })} />
@@ -821,7 +821,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
       ) : null}
 
       {section === "offers" ? (
-        <div className="adm-wrap" style={{ gridTemplateColumns: "1fr" }}>
+        <div className="adm-wrap adm-wrap--single">
           <div className="adm-card">
             <p className="adm-hint">02 un 03 atver savu lapu. Tur ir apraksts, fotogrāfijas un zem tām kontaktu forma.</p>
             <div className="adm-actions"><button className="adm-ghost" type="button" onClick={() => addBlock("offers")}>Jauna rinda</button></div>

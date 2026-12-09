@@ -7,6 +7,7 @@ import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
 import { isShown, thumbImage } from "@/lib/site";
 import { ContactForm } from "@/components/contact-form";
+import { FooterLang } from "@/components/footer-lang";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { StudioDock } from "@/components/studio-dock";
 import { ToTop } from "@/components/to-top";
@@ -103,13 +104,13 @@ export function V2Frame({ lang, children }: { lang: Lang; children: React.ReactN
               {site.artist.facebook.startsWith("http") ? <a href={site.artist.facebook}>Facebook</a> : null}
               {site.artist.instagram.startsWith("http") ? <a href={site.artist.instagram}>Instagram</a> : null}
             </div>
-            <div className="footer-col"><b>{t.info}</b><Link href="/piegade">{t.shipping}</Link><Link href="/noteikumi">{t.terms}</Link><Link href="/privatums">{t.privacy}</Link></div>
+            <div className="footer-col"><b>{t.info}</b><Link href="/v2/piegade">{t.shipping}</Link><Link href="/v2/noteikumi">{t.terms}</Link><Link href="/v2/privatums">{t.privacy}</Link></div>
           </div>
         </footer>
         <div className="footer-bottom">
           <span>© 2026 {site.artist.name}</span>
           <span>{v.payLine}</span>
-          <span><b>{lang === "lv" ? "LV" : "EN"}</b> / {lang === "lv" ? "EN" : "LV"}</span>
+          <FooterLang lang={lang} />
         </div>
       </div>
       <ToTop lang={lang} />

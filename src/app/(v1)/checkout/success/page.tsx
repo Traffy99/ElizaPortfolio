@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getLang } from "@/lib/lang";
+
+export const metadata: Metadata = { title: "Pasūtījums" };
 
 export default async function SuccessPage() {
   const lang = await getLang();

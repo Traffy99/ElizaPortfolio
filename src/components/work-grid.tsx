@@ -8,6 +8,8 @@ import { useSite } from "@/components/site-provider";
 import { canBuy, categoryName, formatPrice, isShown, line, orderedWorks, thumbImage, workTitle, type GalleryTab, type Work } from "@/lib/site";
 import { copy, type Lang } from "@/lib/i18n";
 
+const HOME_LIMIT = 9;
+
 export function WorkGrid({ lang, variant, tab: initial = "visi" }: { lang: Lang; variant: "home" | "gallery"; tab?: GalleryTab }) {
   const t = copy[lang];
   const site = useSite();
@@ -31,7 +33,8 @@ export function WorkGrid({ lang, variant, tab: initial = "visi" }: { lang: Lang;
   const visible = useMemo(() => site.works.filter(isShown), [site.works]);
   const list = useMemo(() => {
     const pool = variant === "home" ? orderedWorks(visible, site.newest) : visible;
-    return tab === "visi" ? pool : pool.filter((work) => work.cat === tab);
+    const filtered = tab === "visi" ? pool : pool.filter((work) => work.cat === tab);
+    return variant === "home" ? filtered.slice(0, HOME_LIMIT) : filtered;
   }, [visible, site.newest, tab, variant]);
 
   const columns: Work[][] = [[], [], []];

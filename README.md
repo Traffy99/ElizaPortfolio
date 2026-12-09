@@ -15,7 +15,7 @@ npm run dev
 
 Open http://127.0.0.1:3847.
 
-Two designs share the paintings. `/` is version 1, the dark walk. `/v2` is version 2, rounded cards and a bento home. The `v1 / v2` link in the header switches design and stays on the same page. `Admin` next to it opens `/admin`. Notes for version 2 are in `design/v2.md`.
+Two designs share the paintings. `/` is version 1, the dark walk. `/v2` is version 2, rounded cards and a bento home. The pill in the lower-left corner switches design (staying on the same page), picks the colour theme, and opens `/admin`. Notes for version 2 are in `design/v2.md`.
 
 Paintings, exhibitions, categories, the home highlight order, the newest-works row, the about portrait, the offer and business photos, and the artist’s name and contacts live in `content/site.json`. Images live in `public/img`. `/admin` keeps a draft in `content/draft.json` and writes `content/site.json` only when she publishes. There is no database.
 
