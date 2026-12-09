@@ -19,7 +19,7 @@ async function tintedLogo(width: number, shade: number, opacity: number): Promis
 // One logo in the bottom-right corner. Its width follows the painting's area
 // rather than its width, so tall, square and wide works get a similar-looking
 // mark; it never takes more than a third of the width. The mark is white on
-// dark corners and dark on light ones, where white at 20% would vanish.
+// dark corners and dark on light ones, where white at 30% would vanish.
 async function watermark(image: Sharp): Promise<Sharp> {
   const meta = await image.clone().metadata();
   const width = meta.width || 1;
@@ -35,7 +35,7 @@ async function watermark(image: Sharp): Promise<Sharp> {
     .greyscale()
     .stats();
   const light = corner.channels[0].mean > 150;
-  const logo = await tintedLogo(logoW, light ? 20 : 255, 0.2);
+  const logo = await tintedLogo(logoW, light ? 20 : 255, 0.3);
   return image.composite([{ input: logo, left, top }]);
 }
 

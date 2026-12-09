@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { BuyBox } from "@/components/buy-box";
 import { getWork, readSite } from "@/lib/content";
 import { ScrollRail } from "@/components/v2/scroll-rail";
-import { canBuy, categoryName, formatPrice, fullImage, isShown, pick, similarWorks, thumbImage, workTitle } from "@/lib/site";
+import { canBuy, categoryName, formatPrice, fullImage, isShown, neighbourWorks, pick, similarWorks, thumbImage, workTitle } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+import { WorkStage } from "@/components/work-stage";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -27,13 +28,16 @@ export default async function WorkPage({ params }: Props) {
   const text = pick(work.text, work.textEn, lang);
   const price = canBuy(work) ? formatPrice(work.price) : "";
   const similar = similarWorks(site, work);
+  const around = neighbourWorks(site, work);
+  const prev = around.prev ? { href: `/darbi/${around.prev.id}`, label: `${t.prevWork}: ${workTitle(around.prev, lang)}` } : null;
+  const next = around.next ? { href: `/darbi/${around.next.id}`, label: `${t.nextWork}: ${workTitle(around.next, lang)}` } : null;
 
   return (
     <>
       <section className="container work">
-        <div className="work-stage reveal">
+        <WorkStage className="work-stage reveal" prev={prev} next={next}>
           <img src={fullImage(work.img)} alt={title} />
-        </div>
+        </WorkStage>
         <div className="work-info reveal">
           <p className="eyebrow" style={{ margin: 0 }}>
             <Link href="/galerija">{t.gallery.toUpperCase()}</Link> / {categoryName(site.categories, work.cat, lang).toUpperCase()}

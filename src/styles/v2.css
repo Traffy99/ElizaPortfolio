@@ -513,3 +513,9 @@ html:has(.v2-root), html:has(.v2-root) body { margin: 0; background: transparent
 .v2-root .cta-band .mail-form{margin-top:0}
 .v2-root .cta-band .mail-send{align-self:flex-end;margin-top:12px;background:var(--btn);color:var(--btnfg)}
 @media (max-width:560px){.v2-root .mail-row{grid-template-columns:1fr}}
+.v2-root .work-stage.has-steps{position:relative}
+.v2-root .step-btn{position:absolute;top:50%;z-index:2;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--fg);display:grid;place-items:center;transition:border-color .3s}
+.v2-root .step-btn--prev{left:14px}
+.v2-root .step-btn--next{right:14px}
+.v2-root .step-btn:hover{border-color:var(--fg)}
+@media (max-width:900px){.v2-root .step-btn{width:38px;height:38px;margin-top:-19px}.v2-root .step-btn--prev{left:6px}.v2-root .step-btn--next{right:6px}}

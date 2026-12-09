@@ -196,6 +196,16 @@ export function pick(lv: string, en: string, lang: "lv" | "en"): string {
   return primary.trim() || other.trim();
 }
 
+export function neighbourWorks(site: Site, work: Work): { prev: Work | null; next: Work | null } {
+  const shown = site.works.filter(isShown);
+  const index = shown.findIndex((item) => item.id === work.id);
+  if (index < 0 || shown.length < 2) return { prev: null, next: null };
+  return {
+    prev: shown[(index - 1 + shown.length) % shown.length],
+    next: shown[(index + 1) % shown.length],
+  };
+}
+
 export function orderedWorks(works: Work[], ids: string[]): Work[] {
   const byId = new Map(works.map((work) => [work.id, work]));
   return ids.map((id) => byId.get(id)).filter((work): work is Work => Boolean(work));

@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { V2Buy } from "@/components/v2/buy";
 import { ScrollRail } from "@/components/v2/scroll-rail";
 import { getWork, readSite } from "@/lib/content";
-import { canBuy, categoryName, formatPrice, fullImage, isShown, pick, similarWorks, thumbImage, workTitle } from "@/lib/site";
+import { canBuy, categoryName, formatPrice, fullImage, isShown, neighbourWorks, pick, similarWorks, thumbImage, workTitle } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+import { WorkStage } from "@/components/work-stage";
 import { v2copy } from "@/lib/v2-copy";
 
 type Props = { params: Promise<{ id: string }> };
@@ -28,6 +29,9 @@ export default async function Page({ params }: Props) {
   const medium = pick(work.medium, work.mediumEn, lang);
   const price = canBuy(work) ? formatPrice(work.price) : "";
   const similar = similarWorks(site, work);
+  const around = neighbourWorks(site, work);
+  const prev = around.prev ? { href: `/v2/darbi/${around.prev.id}`, label: `${t.prevWork}: ${workTitle(around.prev, lang)}` } : null;
+  const next = around.next ? { href: `/v2/darbi/${around.next.id}`, label: `${t.nextWork}: ${workTitle(around.next, lang)}` } : null;
   const specs = [
     [t.size, work.size],
     [t.medium, medium],
@@ -37,7 +41,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <section className="container work">
-        <div className="work-stage"><img src={fullImage(work.img)} alt={title} /></div>
+        <WorkStage className="work-stage" prev={prev} next={next}><img src={fullImage(work.img)} alt={title} /></WorkStage>
         <div className="work-side">
           <div className="work-main card-alt">
             <p className="crumb"><Link href="/v2/galerija">{t.gallery}</Link> / {categoryName(site.categories, work.cat, lang)}</p>
