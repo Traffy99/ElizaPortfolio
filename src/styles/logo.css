@@ -28,3 +28,8 @@
 }
 .logo--header { width: 188px; }
 @media (max-width: 700px) { .logo--header { width: 140px; } }
+.logo--stacked {
+  aspect-ratio: 504 / 248;
+  -webkit-mask-image: url(/logo/stacked.png);
+  mask-image: url(/logo/stacked.png);
+}
