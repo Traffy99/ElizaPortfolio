@@ -40,8 +40,23 @@ for (let y = ry; y < h - ry; y++) {
     eroded[base * 4 + 3] = m;
   }
 }
+
+// The macrons over Ī and Ā are only 5 px tall in the source and vanish at
+// header size, so they grow upward instead of being thinned.
+const macronEnd = pad + 7 * scale, macronGrow = 3 * scale;
+for (let y = pad - macronGrow; y < macronEnd; y++) {
+  for (let x = 0; x < w; x++) {
+    let m = 0;
+    for (let dy = 0; dy <= macronGrow; dy++) {
+      const yy = y + dy;
+      if (yy >= pad && yy < macronEnd) m = Math.max(m, alpha[yy * w + x]);
+    }
+    eroded[(y * w + x) * 4 + 3] = m;
+  }
+}
+
 const name = await sharp(eroded, { raw: { width: w, height: h, channels: 4 } })
-  .extract({ left: pad, top: pad, width: width * scale, height: (h - 2 * pad) })
+  .extract({ left: pad, top: pad - macronGrow, width: width * scale, height: h - 2 * pad + macronGrow })
   .resize({ width, kernel: "lanczos3" })
   .png()
   .toBuffer();
