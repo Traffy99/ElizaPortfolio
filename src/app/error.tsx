@@ -7,7 +7,7 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
   useEffect(() => setEn(document.documentElement.lang === "en"), []);
   return (
     <section className="container plain">
-      <h1 className="display" style={{ fontSize: "var(--fs-h1-work)" }}>{en ? "This page couldn’t be loaded" : "Lapu neizdevās ielādēt"}</h1>
+      <h1 className="display">{en ? "This page couldn’t be loaded" : "Lapu neizdevās ielādēt"}</h1>
       <button type="button" className="cta-link" onClick={() => reset()}>
         <span className="round round--cta">→</span>
         {en ? "Try again" : "Mēģināt vēlreiz"}

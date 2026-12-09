@@ -340,7 +340,7 @@ main.inner{padding-top:40px}
 .mega{display:inline-flex;align-items:center;gap:32px;font-size:var(--fs-mega);line-height:1;font-weight:700;letter-spacing:-0.05em;background:none;border:0;padding:0;color:inherit;text-align:left}
 .remove-btn{flex:0 0 auto;background:transparent;border:1px solid var(--line);padding:10px 14px;color:var(--muted);font:inherit;font-size:var(--fs-small);cursor:pointer;white-space:nowrap}
 .remove-btn:hover{color:var(--fg);border-color:var(--fg)}
-.contact-page{padding-top:48px;padding-bottom:120px}
+.contact-page{padding-top:72px;padding-bottom:120px}
 .contact-block{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,480px);gap:64px 80px;align-items:start}
 .contact-lead{margin:28px 0 0;max-width:32ch;font-size:var(--fs-lead);line-height:1.35}
 .contact-meta{margin:40px 0 0;color:var(--muted);font-size:var(--fs-small);line-height:1.8}
@@ -376,6 +376,7 @@ main.inner{padding-top:40px}
 .footer-lang a:hover{opacity:1}
 
 /* ---------- gallery page ---------- */
+.page-top{padding-top:72px}
 .page-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:96px;padding-top:72px}
 
 /* ---------- artwork (product) page ---------- */
@@ -441,8 +442,8 @@ main.inner{padding-top:40px}
   *{transition:none!important;animation:none!important}
 }
 
-.offer-page{padding-top:64px;padding-bottom:96px}
-.offer-head{display:flex;align-items:center;justify-content:space-between;gap:48px;margin-bottom:72px}
+.offer-page{padding-top:72px;padding-bottom:96px}
+.offer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:48px;margin-bottom:72px}
 .offer-head > div{min-width:0;flex:1 1 auto}
 .offer-page .display{max-width:14ch;margin:0}
 .offer-story{max-width:640px;margin:20px 0 0;font-size:var(--fs-body);line-height:1.75;color:var(--muted)}
@@ -457,6 +458,7 @@ main.inner{padding-top:40px}
 .plain{padding-top:72px;padding-bottom:80px}
 .plain > *{max-width:720px}
 .plain > .basket-list{max-width:900px}
+.plain .eyebrow{margin:0 0 20px;font-size:var(--fs-meta);line-height:normal}
 .plain h1{margin-bottom:28px}
 .plain h2{margin:36px 0 12px}
 .plain p{margin:0 0 16px;font-size:var(--fs-body);line-height:1.8}

@@ -10,7 +10,7 @@ export async function Legal({ kind }: { kind: LegalKind }) {
   return (
     <article className="container plain">
       <p className="eyebrow">{copy[lang].info}</p>
-      <h1 className="display" style={{ fontSize: "var(--fs-h1-work)" }}>{doc.title}</h1>
+      <h1 className="display">{doc.title}</h1>
       <LegalBody doc={doc} />
     </article>
   );

@@ -20,7 +20,7 @@ export default async function PreviewPage({ searchParams }: Props) {
   return (
     <section className="container plain">
       <p className="eyebrow">{lang === "lv" ? "Priekšskatījums" : "Preview"}</p>
-      <h1 className="display" style={{ fontSize: "var(--fs-h1-work)" }}>
+      <h1 className="display">
         {lang === "lv" ? "Maksājums nav veikts" : "No payment was taken"}
       </h1>
       <p style={{ marginTop: 24 }}>

@@ -14,7 +14,7 @@ export default async function ShowsPage() {
   const showing = currentShow(readSite());
   return (
     <>
-      <section className="container reveal" style={{ paddingTop: 72 }}>
+      <section className="container page-top reveal">
         <p className="eyebrow">{t.showsEyebrow}</p>
         <h1 className="display">{t.showsTitle1}<br />{t.showsTitle2}</h1>
       </section>

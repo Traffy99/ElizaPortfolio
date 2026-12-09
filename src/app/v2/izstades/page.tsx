@@ -18,9 +18,9 @@ export default async function Page() {
   const past = pastShows(site);
   return (
     <>
-      <section className="container" style={{ paddingTop: 24 }}>
+      <section className="container page-top">
         <p className="crumb"><Link href="/v2">{v.home}</Link> / {t.shows}</p>
-        <h1 className="h-page" style={{ marginBottom: 32 }}>{t.shows}</h1>
+        <h1 className="h-page">{t.shows}</h1>
         {showing ? (
           <div className="cta-band">
             <div className="cta-top">

@@ -12,7 +12,7 @@ export default async function Page() {
   const t = copy[lang];
   const v = v2copy[lang];
   return (
-    <section className="container block" style={{ paddingTop: 32 }}>
+    <section className="container block page-top">
       <p className="crumb"><Link href="/v2">{v.home}</Link> / {t.basket}</p>
       <h1 className="h-page">{t.basket}</h1>
       <V2Basket lang={lang} />

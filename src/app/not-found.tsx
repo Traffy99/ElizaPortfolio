@@ -18,7 +18,7 @@ export default async function NotFound() {
       <main className="inner">
         <section className="container plain">
           <p className="eyebrow">404</p>
-          <h1 className="display" style={{ fontSize: "var(--fs-h1-work)" }}>{t.notFound}</h1>
+          <h1 className="display">{t.notFound}</h1>
           <Link href="/" className="link-u">{t.back}</Link>
         </section>
       </main>

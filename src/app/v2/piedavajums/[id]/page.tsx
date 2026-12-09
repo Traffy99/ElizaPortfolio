@@ -1,9 +1,11 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactBand } from "@/components/v2/frame";
 import { readSite } from "@/lib/content";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { fullImage, pick, thumbImage } from "@/lib/site";
+import { v2copy } from "@/lib/v2-copy";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -22,8 +24,8 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
   const photos = offer.photos.length > 0 ? offer.photos : [offer.img];
   return (
     <article className="container offer-page">
-      <p className="kicker">{copy[lang].offer}</p>
-      {title ? <h1>{title}</h1> : null}
+      <p className="crumb"><Link href="/v2">{v2copy[lang].home}</Link> / {copy[lang].offer}</p>
+      {title ? <h1 className="h-page">{title}</h1> : null}
       {story ? <p className="offer-story">{story}</p> : null}
       <div className="offer-photos">
         {photos.map((src, index) => <img key={`${src}-${index}`} src={fullImage(src)} alt="" />)}

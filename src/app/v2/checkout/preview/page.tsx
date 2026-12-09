@@ -20,7 +20,7 @@ export default async function V2PreviewPage({ searchParams }: Props) {
   const total = works.reduce((sum, work) => sum + (work.price ?? 0), 0);
 
   return (
-    <section className="container block legal" style={{ paddingTop: 24 }}>
+    <section className="container block legal page-top">
       <p className="crumb"><Link href="/v2">{v.home}</Link> / <Link href="/v2/grozs">{t.basket}</Link></p>
       <h1 className="h-page">{lang === "lv" ? "Maksājums nav veikts" : "No payment was taken"}</h1>
       <p>
