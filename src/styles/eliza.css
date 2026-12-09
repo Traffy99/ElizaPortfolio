@@ -223,26 +223,25 @@ main.inner{padding-top:40px}
 .cta-link{display:inline-flex;align-items:center;gap:14px;font-size:var(--fs-body);background:none;border:0;padding:0}
 
 /* ---------- home hero: text left, painting carousel bleeding off the right edge ---------- */
-.hero{position:relative;box-sizing:border-box;height:min(780px, calc(100dvh - 104px));padding-top:24px;overflow:hidden}
+.hero{position:relative;box-sizing:border-box;height:min(780px, calc(100dvh - 104px));padding-top:24px;overflow:hidden;container-type:inline-size}
 .hero-text{position:absolute;left:var(--gutter);top:120px;max-width:520px;z-index:2}
 .hero-text .lead{margin:28px 0 0;font-size:var(--fs-body);line-height:1.7;color:var(--muted);max-width:300px}
 .hero-text .cta-link{margin-top:40px}
 .hero-track-wrap{position:absolute;left:44%;top:24px;height:calc(100% - 132px);width:2000px}
 .hero-track{display:flex;gap:40px;height:100%;transition:transform .7s var(--ease)}
-.hero-slide{flex:0 0 auto;height:100%;transition:opacity .5s}
-.hero-slide img{height:100%;width:auto;box-shadow:var(--shadow-art)}
+.hero-slide{flex:0 0 auto;height:100%;display:flex;align-items:center;transition:opacity .5s}
+.hero-slide img{display:block;width:auto;height:auto;max-height:100%;max-width:56cqw;box-shadow:var(--shadow-art)}
 .hero-controls{position:absolute;left:44%;bottom:28px;display:flex;align-items:center;gap:24px;font-size:var(--fs-small)}
 @media (max-width:900px){
-  .hero{height:calc(100dvh - 88px);padding-bottom:16px;display:flex;flex-direction:column;overflow:hidden}
+  .hero{height:auto;padding-bottom:16px;display:flex;flex-direction:column;overflow:hidden}
   .hero-text{order:-1}
   .hero-text{position:static;padding:16px 0 20px;max-width:none}
   .hero-text .lead{margin-top:12px}
   .hero-text .cta-link{margin-top:16px}
-  .hero-track-wrap{position:relative;left:0;top:0;flex:1 1 auto;height:auto;min-height:0;width:auto}
+  .hero-track-wrap{position:relative;left:0;top:0;flex:0 0 auto;height:min(100cqw / var(--ar, 1), 60dvh);min-height:0;width:auto;transition:height .5s var(--ease)}
+  .hero-slide{align-items:flex-end}
+  .hero-slide img{max-width:100cqw}
   .hero-controls{position:static;padding:12px 0 0;flex-wrap:wrap}
-}
-@media (max-width:560px){
-  .hero{height:calc(100dvh - 88px - 64px)}
 }
 @media (max-height:760px) and (min-width:901px){
   .hero-text{top:48px}

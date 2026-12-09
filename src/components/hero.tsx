@@ -35,7 +35,7 @@ export function Hero({ lang }: { lang: Lang }) {
 
   return (
     <section className="hero container" aria-label={lang === "lv" ? "Ievads" : "Introduction"}>
-      <div className="hero-track-wrap">
+      <div className="hero-track-wrap" style={current?.ar ? ({ "--ar": current.ar } as React.CSSProperties) : undefined}>
         <div className="hero-track" ref={trackRef} style={{ transform: `translateX(${-shift}px)` }}>
           {works.map((work, position) => (
             <Link key={work.id} className="hero-slide" href={`/darbi/${work.id}`} style={{ opacity: position === index ? 1 : position > index ? 0.45 : 0 }}>
