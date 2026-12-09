@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { payableWorks } from "@/lib/checkout";
 import { formatPrice } from "@/lib/catalog";
 import { thumbImage } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+
+export const metadata: Metadata = { title: "Pasūtījums" };
 
 type Props = { searchParams: Promise<{ ids?: string }> };
 
@@ -25,6 +28,7 @@ export default async function PreviewPage({ searchParams }: Props) {
           ? "EveryPay konts vēl nav pievienots. Šis ir pasūtījuma kopsavilkums, karte netiek prasīta."
           : "The EveryPay account is not connected yet. This is the order summary. A card is not requested."}
       </p>
+      {works.length === 0 ? <p style={{ marginTop: 24 }}>{t.emptyBasket}</p> : null}
       <div className="basket-list">
         {works.map((work) => (
           <div className="basket-line" key={work.id}>
@@ -36,7 +40,7 @@ export default async function PreviewPage({ searchParams }: Props) {
           </div>
         ))}
       </div>
-      <p style={{ marginTop: 24 }}>{formatPrice(total)}</p>
+      {works.length > 0 ? <p style={{ marginTop: 24 }}>{formatPrice(total)}</p> : null}
       <Link href="/grozs" className="link-u" style={{ display: "inline-block", marginTop: 28 }}>{t.basket}</Link>
     </section>
   );

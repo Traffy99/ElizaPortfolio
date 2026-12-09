@@ -18,7 +18,7 @@ export function V2Basket({ lang }: { lang: Lang }) {
 
   async function pay() {
     setMessage(null);
-    const result = await beginCheckout(works.map((work) => work.id));
+    const result = await beginCheckout(works.map((work) => work.id), "v2");
     if (!result.ok) {
       setMessage(t.priceMissing);
       return;
@@ -29,7 +29,7 @@ export function V2Basket({ lang }: { lang: Lang }) {
   }
 
   if (works.length === 0) {
-    return <p style={{ marginTop: 24 }}>{t.emptyBasket} <Link className="more-link" href="/v2/galerija">{t.gallery}</Link></p>;
+    return <p style={{ marginTop: 24 }}>{t.emptyBasket} <Link className="more-link" href="/v2/galerija">{t.toGallery} →</Link></p>;
   }
 
   return (

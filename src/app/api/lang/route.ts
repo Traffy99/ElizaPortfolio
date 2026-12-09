@@ -17,7 +17,7 @@ export function GET(request: Request) {
   const url = new URL(request.url);
   const to = url.searchParams.get("to") === "en" ? "en" : "lv";
   const next = url.searchParams.get("next") ?? "/";
-  const response = NextResponse.redirect(new URL(safeNext(next, url.origin), url.origin));
+  const response = new NextResponse(null, { status: 303, headers: { Location: safeNext(next, url.origin), "Cache-Control": "no-store" } });
   response.cookies.set("es-lang", to, { path: "/", sameSite: "lax", maxAge: 60 * 60 * 24 * 365 });
   return response;
 }

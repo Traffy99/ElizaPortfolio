@@ -25,7 +25,7 @@ export function BuyBox({ id, lang }: { id: string; lang: Lang }) {
     setError(null);
     const result = await beginCheckout([id]);
     if (!result.ok || !allowed(result.url)) {
-      setError(result.ok ? t.checkout : result.message);
+      setError(t.priceMissing);
       return;
     }
     window.location.assign(new URL(result.url, window.location.origin).toString());

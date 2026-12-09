@@ -30,7 +30,7 @@ export function Basket({ lang }: { lang: Lang }) {
   }
 
   if (works.length === 0) {
-    return <p style={{ marginTop: 32 }}>{t.emptyBasket} <Link href="/galerija" className="link-u">{t.gallery}</Link></p>;
+    return <p style={{ marginTop: 32 }}>{t.emptyBasket} <Link href="/galerija" className="link-u">{t.toGallery}</Link></p>;
   }
 
   return (

@@ -51,7 +51,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const lang = await getLang();
   const site = readSite();
   return (
-    <html lang={lang} data-theme="blue">
+    <html lang={lang} data-theme="blue" suppressHydrationWarning>
       <head>
         <style>{`html:not(.fonts-ready) body{visibility:hidden}`}</style>
         <link rel="preload" href="/fonts/m-latin-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />

@@ -19,9 +19,9 @@ export function V2Buy({ id, lang, sold, buy }: { id: string; lang: Lang; sold?: 
   async function pay() {
     add(id);
     setError(null);
-    const result = await beginCheckout([id]);
+    const result = await beginCheckout([id], "v2");
     if (!result.ok) {
-      setError(result.message);
+      setError(t.priceMissing);
       return;
     }
     const next = new URL(result.url, window.location.origin);
