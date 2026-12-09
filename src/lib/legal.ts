@@ -5,8 +5,7 @@ export type LegalKind = "terms" | "privacy" | "shipping";
 export type Part =
   | { p: string; link?: { href: string; label: string } }
   | { list: string[] }
-  | { rows: [string, string][] }
-  | { form: string[] };
+  | { rows: [string, string][] };
 
 export type LegalDoc = {
   title: string;
@@ -108,7 +107,7 @@ export function legalDoc(kind: LegalKind, lang: "lv" | "en", site: Site, base: "
               { p: "Ja pērkat uzņēmuma vārdā, patērētāju tiesību normas, tostarp atteikuma tiesības, neattiecas. Sadarbības noteikumus šādā gadījumā atrunājam atsevišķi." },
             ],
           },
-          { h: "Piegāde un atteikuma tiesības", parts: [{ p: "Piegādes nosacījumi, 14 dienu atteikuma tiesības un atteikuma veidlapa ir lapā", link: shippingLink }] },
+          { h: "Piegāde un atteikuma tiesības", parts: [{ p: "Piegādes nosacījumi un 14 dienu atteikuma tiesības ir lapā", link: shippingLink }] },
           {
             h: "Atbilstība līgumam un pretenzijas",
             parts: [
@@ -217,30 +216,13 @@ export function legalDoc(kind: LegalKind, lang: "lv" | "en", site: Site, base: "
             {
               list: [
                 "Patērētājs var atteikties no pirkuma 14 dienu laikā no dienas, kad saņēmis darbu, nenorādot iemeslu.",
-                `Lai atteiktos, nosūtiet skaidru paziņojumu uz ${d.email} vai aizpildiet zemāk esošo veidlapu. Pietiek, ja paziņojumu nosūtāt pirms termiņa beigām.`,
+                `Lai atteiktos, nosūtiet skaidru paziņojumu uz ${d.email}. Pietiek, ja paziņojumu nosūtāt pirms termiņa beigām.`,
                 "Darbu nosūtiet vai nogādājiet atpakaļ 14 dienu laikā pēc paziņojuma nosūtīšanas uz adresi, ko norādīsim atbildē. Atpakaļsūtīšanas izmaksas sedz pircējs.",
                 "Darbu sūtiet labi iesaiņotu. Ja tā vērtība samazinājusies tādas apiešanās dēļ, kas nav vajadzīga darba apskatei, atmaksājamo summu varam samazināt.",
                 "Atmaksājam visu samaksāto summu, ieskaitot sākotnējo piegādi (lētākā piedāvātā piegādes veida apmērā), 14 dienu laikā no paziņojuma saņemšanas. Atmaksu varam aizturēt, līdz saņemam darbu vai apliecinājumu, ka tas nosūtīts. Naudu atmaksājam ar to pašu maksāšanas līdzekli, ko izmantojāt pirkumam.",
               ],
             },
             { p: "Atteikuma tiesības neattiecas uz pasūtījuma darbiem, kas gleznoti pēc jūsu norādēm." },
-          ],
-        },
-        {
-          h: "Atteikuma veidlapa",
-          parts: [
-            { p: "Aizpildiet un nosūtiet šo veidlapu tikai tad, ja vēlaties atteikties no līguma." },
-            {
-              form: [
-                `Kam: ${d.seller}, ${d.address}, ${d.email}`,
-                "Es paziņoju, ka atsakos no līguma par šāda darba pirkumu: ______________________",
-                "Pasūtīšanas datums / saņemšanas datums: ______________________",
-                "Pircēja vārds, uzvārds: ______________________",
-                "Pircēja adrese: ______________________",
-                "Paraksts (ja veidlapu iesniedz papīra formā): ______________________",
-                "Datums: ______________________",
-              ],
-            },
           ],
         },
       ],
@@ -286,7 +268,7 @@ export function legalDoc(kind: LegalKind, lang: "lv" | "en", site: Site, base: "
             { p: "If you buy on behalf of a company, consumer protection rules, including the right of withdrawal, do not apply. Terms for such orders are agreed separately." },
           ],
         },
-        { h: "Shipping and right of withdrawal", parts: [{ p: "Shipping terms, the 14-day right of withdrawal and the withdrawal form are on the page", link: shippingLink }] },
+        { h: "Shipping and right of withdrawal", parts: [{ p: "Shipping terms and the 14-day right of withdrawal are on the page", link: shippingLink }] },
         {
           h: "Conformity and complaints",
           parts: [
@@ -395,30 +377,13 @@ export function legalDoc(kind: LegalKind, lang: "lv" | "en", site: Site, base: "
           {
             list: [
               "Consumers may withdraw from the purchase within 14 days of receiving the work, without giving a reason.",
-              `To withdraw, send a clear statement to ${d.email} or fill in the form below. It is enough to send it before the deadline.`,
+              `To withdraw, send a clear statement to ${d.email}. It is enough to send it before the deadline.`,
               "Send or bring the work back within 14 days of notifying us, to the address we give in our reply. The buyer pays for return shipping.",
               "Pack the work well. If its value is reduced by handling beyond what is needed to inspect it, we may reduce the refund accordingly.",
               "We refund the full amount paid, including the original shipping (up to the cheapest standard option offered), within 14 days of receiving your notice. We may hold the refund until we receive the work or proof that it has been sent. Refunds go back to the payment method you used.",
             ],
           },
           { p: "The right of withdrawal does not apply to commissions painted to your specifications." },
-        ],
-      },
-      {
-        h: "Withdrawal form",
-        parts: [
-          { p: "Fill in and send this form only if you wish to withdraw from the contract." },
-          {
-            form: [
-              `To: ${d.seller}, ${d.address}, ${d.email}`,
-              "I hereby give notice that I withdraw from the contract for the purchase of the following work: ______________________",
-              "Ordered on / received on: ______________________",
-              "Name of buyer: ______________________",
-              "Address of buyer: ______________________",
-              "Signature (only if this form is sent on paper): ______________________",
-              "Date: ______________________",
-            ],
-          },
         ],
       },
     ],

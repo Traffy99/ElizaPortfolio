@@ -14,9 +14,6 @@ function Block({ part }: { part: Part }) {
       </dl>
     );
   }
-  if ("form" in part) {
-    return <div className="legal-form">{part.form.map((line) => <p key={line}>{line}</p>)}</div>;
-  }
   return (
     <p>
       {part.p}

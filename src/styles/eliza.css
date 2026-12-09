@@ -475,8 +475,6 @@ main.inner{padding-top:40px}
 .legal-rows div{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
 .legal-rows dt{opacity:.6}
 .legal-rows dd{margin:0;overflow-wrap:anywhere}
-.legal-form{border:1px solid var(--line);border-radius:12px;padding:20px 22px 6px}
-.legal-form p{overflow-wrap:anywhere}
 @media (max-width:560px){.legal-rows div{grid-template-columns:1fr;gap:2px}}
 .basket-list{padding-top:24px}
 .basket-line{display:flex;gap:24px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
