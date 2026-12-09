@@ -13,8 +13,8 @@ export default async function SuccessPage() {
       </h1>
       <p style={{ marginTop: 24 }}>
         {lang === "lv"
-          ? "EveryPay konts vēl nav pievienots, tāpēc maksājumu nevar apstiprināt."
-          : "The EveryPay account is not connected yet, so a payment cannot be confirmed."}
+          ? "EveryPay vēl nav pieslēgts, tāpēc maksājumu nevar apstiprināt."
+          : "EveryPay isn’t connected yet, so the payment can’t be confirmed."}
       </p>
       <Link href="/galerija" className="link-u" style={{ display: "inline-block", marginTop: 28 }}>
         {lang === "lv" ? "Atpakaļ uz galeriju" : "Back to the gallery"}

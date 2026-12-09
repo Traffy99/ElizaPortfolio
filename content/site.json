@@ -68,7 +68,7 @@
     {
       "id": "ronis",
       "title": "Jūras šūpuļdziesma",
-      "titleEn": "A sea lullaby",
+      "titleEn": "Sea lullaby",
       "cat": "gleznas",
       "medium": "",
       "mediumEn": "",
@@ -334,7 +334,7 @@
     {
       "id": "ezers",
       "title": "Atelpa",
-      "titleEn": "A breath",
+      "titleEn": "Breathing space",
       "cat": "gleznas",
       "medium": "",
       "mediumEn": "",
@@ -486,7 +486,7 @@
     {
       "id": "peles",
       "title": "Sapnis vasaras naktī",
-      "titleEn": "A midsummer night's dream",
+      "titleEn": "A Midsummer Night’s Dream",
       "cat": "gleznas",
       "medium": "",
       "mediumEn": "",
@@ -600,7 +600,7 @@
     {
       "id": "lapsa",
       "title": "Diendusa",
-      "titleEn": "A nap",
+      "titleEn": "Afternoon nap",
       "cat": "gleznas",
       "medium": "",
       "mediumEn": "",
@@ -816,7 +816,7 @@
       "title": "Individuālie pasūtījumi",
       "titleEn": "Private commissions",
       "text": "Glezna pēc tava stāsta vai fotogrāfijas",
-      "textEn": "A painting from your story or photograph",
+      "textEn": "A painting based on your story or photo",
       "story": "[Apraksts par individuālo pasūtījumu — kā top glezna, termiņi un kas vajadzīgs no tevis.]",
       "storyEn": "[A note on a private commission — how the painting is made, the timing, and what you send.]",
       "photos": [
@@ -844,7 +844,7 @@
     {
       "id": "office",
       "title": "Darbi birojiem un telpām",
-      "titleEn": "Works for offices and rooms",
+      "titleEn": "Art for offices and interiors",
       "text": "[Īss apraksts.]",
       "textEn": "[A short note.]",
       "story": "",
@@ -899,19 +899,19 @@
         "title": "Ideja",
         "titleEn": "Idea",
         "text": "Pastāsti, ko vēlies redzēt, un atsūti foto.",
-        "textEn": "Tell me what you want to see, and send a photo."
+        "textEn": "Tell me what you’d like to see and send a photo."
       },
       {
         "title": "Skice",
         "titleEn": "Sketch",
         "text": "Vienojamies par izmēru, kompozīciju un cenu.",
-        "textEn": "We agree the size, the composition and the price."
+        "textEn": "We agree on the size, composition and price."
       },
       {
         "title": "Glezna",
         "titleEn": "Painting",
         "text": "Uzgleznoju un nogādāju tev.",
-        "textEn": "I paint it and bring it to you."
+        "textEn": "I paint it and deliver it to you."
       }
     ]
   }

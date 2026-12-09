@@ -73,15 +73,15 @@ export function legalDoc(kind: LegalKind, lang: "lv" | "en", site: Site, base: "
       return {
         title,
         updated,
-        intro: "Šie noteikumi attiecas uz šo vietni un darbu iegādi tajā. Pērkot darbu, jūs apliecināt, ka esat ar tiem iepazinies un tiem piekrītat.",
+        intro: "Šie noteikumi attiecas uz šo vietni un darbu iegādi tajā. Pērkot darbu, jūs piekrītat šiem noteikumiem.",
         sections: [
           { h: "Pārdevējs", parts: [{ rows: sellerRows(d, lang, true) }] },
           {
             h: "Darbi un cenas",
             parts: [
               { p: "Katrs darbs ir oriģināls vienā eksemplārā, ja pie darba nav norādīts citādi. Fotogrāfijās krāsas var nedaudz atšķirties no īstajām — tas atkarīgs no ekrāna iestatījumiem un apgaismojuma." },
-              { p: `Cenas norādītas eiro (EUR). ${d.vatNo ? "Cenās ir iekļauts PVN." : "Pārdevējs nav reģistrēts PVN maksātājs, tāpēc PVN cenām netiek piemērots."}` },
-              { p: "Piegāde darba cenā nav iekļauta. Piegādes cenu redzat pirms apmaksas, un tā aprakstīta lapā", link: shippingLink },
+              { p: `Cenas norādītas eiro (EUR). ${d.vatNo ? "Cenās ir iekļauts PVN." : "Pārdevējs nav reģistrēts kā PVN maksātājs, tāpēc cenām PVN nepiemēro."}` },
+              { p: "Piegāde darba cenā nav iekļauta. Piegādes cenu redzat pirms apmaksas, un sīkāk tā aprakstīta lapā", link: shippingLink },
               { p: "Darbu, kas atzīmēts kā pārdots, iegādāties vairs nevar." },
             ],
           },
@@ -119,7 +119,7 @@ export function legalDoc(kind: LegalKind, lang: "lv" | "en", site: Site, base: "
           {
             h: "Autortiesības",
             parts: [
-              { p: `Visu darbu un vietnes attēlu autortiesības pieder ${d.artist}. Pērkot gleznu, jūs iegūstat īpašumā pašu darbu, bet ne tiesības to reproducēt — piemēram, drukāt kopijas vai izmantot komerciāliem nolūkiem.` },
+              { p: `Visu darbu un vietnes attēlu autore ir ${d.artist}, un autortiesības pieder viņai. Pērkot gleznu, jūs iegūstat īpašumā pašu darbu, bet ne tiesības to reproducēt — piemēram, drukāt kopijas vai izmantot komerciāliem nolūkiem.` },
               { p: "Vietnes attēlus un tekstus bez rakstiskas atļaujas nedrīkst kopēt vai izmantot citur." },
             ],
           },
@@ -146,9 +146,9 @@ export function legalDoc(kind: LegalKind, lang: "lv" | "en", site: Site, base: "
             parts: [
               {
                 list: [
-                  "Pasūtījumi — vārds, uzvārds, e-pasts, tālrunis, piegādes adrese, nopirktie darbi, summa un maksājuma statuss. Tie vajadzīgi līguma izpildei (VDAR 6. panta 1. punkta b) apakšpunkts) un grāmatvedības prasību izpildei (c) apakšpunkts).",
-                  "Saziņa — vārds, e-pasts un ziņa, ko sūtāt caur kontaktu formu vai e-pastu. Tos izmantojam, lai atbildētu un sagatavotu piedāvājumu (b) un f) apakšpunkts).",
-                  "Tehniskie dati — IP adrese, pārlūka veids un apmeklējuma laiks, ko mitināšanas pakalpojums īslaicīgi saglabā servera žurnālos vietnes drošībai un darbībai (f) apakšpunkts — leģitīmās intereses).",
+                  "Pasūtījumi — vārds, uzvārds, e-pasts, tālrunis, piegādes adrese, nopirktie darbi, summa un maksājuma statuss. Tie vajadzīgi līguma izpildei (VDAR 6. panta 1. punkta „b” apakšpunkts) un grāmatvedības prasību izpildei (turpat, „c” apakšpunkts).",
+                  "Saziņa — vārds, e-pasts un ziņa, ko sūtāt caur kontaktu formu vai e-pastu. Tos izmantojam, lai atbildētu un sagatavotu piedāvājumu (turpat, „b” un „f” apakšpunkts).",
+                  "Tehniskie dati — IP adrese, pārlūka veids un apmeklējuma laiks, ko mitināšanas pakalpojums īslaicīgi saglabā servera žurnālos vietnes drošībai un darbībai (turpat, „f” apakšpunkts — leģitīmās intereses).",
                 ],
               },
               { p: "Maksājumu kartes datus mēs neredzam — tos apstrādā maksājumu pakalpojuma sniedzējs EveryPay AS." },
@@ -170,7 +170,7 @@ export function legalDoc(kind: LegalKind, lang: "lv" | "en", site: Site, base: "
             h: "Kam datus nododam",
             parts: [
               { p: "Datus nepārdodam. Tos saņem tikai pakalpojumu sniedzēji, bez kuriem vietne vai pasūtījums nevar darboties:" },
-              { list: ["vietnes mitināšanas pakalpojums;", "EveryPay AS — maksājumu apstrāde;", "pārvadātājs — vārds, tālrunis un piegādes adrese;", "e-pasta pakalpojums;", "grāmatvedis;", "valsts iestādes, ja to prasa likums."] },
+              { list: ["vietnes mitināšanas pakalpojuma sniedzējs;", "EveryPay AS — maksājumu apstrāde;", "pārvadātājs — vārds, tālrunis un piegādes adrese;", "e-pasta pakalpojuma sniedzējs;", "grāmatvedis;", "valsts iestādes, ja to prasa likums."] },
               { p: "Ja kāds pakalpojumu sniedzējs datus apstrādā ārpus Eiropas Ekonomikas zonas, tas notiek ar VDAR paredzētām garantijām, piemēram, Eiropas Komisijas standartlīguma klauzulām." },
             ],
           },
@@ -196,7 +196,7 @@ export function legalDoc(kind: LegalKind, lang: "lv" | "en", site: Site, base: "
     return {
       title,
       updated,
-      intro: "Katru darbu iesaiņojam rūpīgi, lai tas ceļā netiktu bojāts. Šeit — kur, cik ātri un par kādu cenu piegādājam, kā arī kā darbu atdot atpakaļ.",
+      intro: "Katru darbu iesaiņojam rūpīgi, lai tas ceļā netiktu bojāts. Šeit uzzināsiet, kur, cik ātri un par kādu cenu piegādājam un kā darbu atdot atpakaļ.",
       sections: [
         { h: "Kur piegādājam", parts: [{ p: d.area }, ...(d.pickup ? [{ p: `Saņemšana klātienē: ${d.pickup}` }] : [])] },
         { h: "Piegādes cena", parts: [{ p: d.cost }, { p: "Piegādes cenu redzat pirms apmaksas." }] },
@@ -204,7 +204,7 @@ export function legalDoc(kind: LegalKind, lang: "lv" | "en", site: Site, base: "
           h: "Piegādes laiks",
           parts: [
             { p: d.time },
-            { p: "Kad sūtījums ir ceļā, nosūtām izsekošanas informāciju, ja pārvadātājs to nodrošina. Sūtījumiem ārpus Eiropas Savienības var tikt piemēroti muitas nodokļi un maksas, ko sedz saņēmējs." },
+            { p: "Kad sūtījums ir ceļā, nosūtām izsekošanas informāciju, ja pārvadātājs to nodrošina. Sūtījumiem uz valstīm ārpus Eiropas Savienības var tikt piemēroti muitas nodokļi un maksas, ko sedz saņēmējs." },
           ],
         },
         {
@@ -348,7 +348,7 @@ export function legalDoc(kind: LegalKind, lang: "lv" | "en", site: Site, base: "
           h: "Who receives it",
           parts: [
             { p: "We do not sell data. It is shared only with providers the site or your order cannot work without:" },
-            { list: ["the website hosting provider;", "EveryPay AS — payment processing;", "the courier — name, phone number and delivery address;", "the email provider;", "our accountant;", "public authorities where the law requires it."] },
+            { list: ["our website hosting provider;", "EveryPay AS — payment processing;", "the courier — name, phone number and delivery address;", "our email provider;", "our accountant;", "public authorities where the law requires it."] },
             { p: "Where a provider processes data outside the European Economic Area, this is done with GDPR safeguards such as the European Commission's standard contractual clauses." },
           ],
         },
@@ -382,7 +382,7 @@ export function legalDoc(kind: LegalKind, lang: "lv" | "en", site: Site, base: "
         h: "Delivery time",
         parts: [
           { p: d.time },
-          { p: "Once your parcel is on its way we send tracking details where the courier provides them. Parcels outside the European Union may be subject to customs duties and fees, paid by the recipient." },
+          { p: "Once your parcel is on its way we send tracking details where the courier provides them. Parcels sent outside the European Union may be subject to customs duties and fees, paid by the recipient." },
         ],
       },
       {

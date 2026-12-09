@@ -25,8 +25,8 @@ export default async function V2PreviewPage({ searchParams }: Props) {
       <h1 className="h-page">{lang === "lv" ? "Maksājums nav veikts" : "No payment was taken"}</h1>
       <p>
         {lang === "lv"
-          ? "EveryPay konts vēl nav pievienots. Šis ir pasūtījuma kopsavilkums, karte netiek prasīta."
-          : "The EveryPay account is not connected yet. This is the order summary. A card is not requested."}
+          ? "EveryPay vēl nav pieslēgts. Šis ir tikai pasūtījuma kopsavilkums — kartes dati netiek prasīti."
+          : "EveryPay isn’t connected yet. This is only an order summary — no card details are requested."}
       </p>
       {works.length === 0 ? <p>{t.emptyBasket}</p> : (
         <div className="order-lines">
