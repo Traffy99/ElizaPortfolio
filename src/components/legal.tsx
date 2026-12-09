@@ -1,13 +1,15 @@
-import { copy } from "@/lib/i18n";
+import { LegalBody } from "@/components/legal-body";
+import { readSite } from "@/lib/content";
 import { getLang } from "@/lib/lang";
+import { legalDoc, type LegalKind } from "@/lib/legal";
 
-export async function Legal({ titleLv, titleEn }: { titleLv: string; titleEn: string }) {
+export async function Legal({ kind }: { kind: LegalKind }) {
   const lang = await getLang();
-  const t = copy[lang];
+  const doc = legalDoc(kind, lang, readSite(), "");
   return (
     <article className="container plain">
-      <h1 className="display" style={{ fontSize: "var(--fs-h1-work)" }}>{lang === "en" ? titleEn : titleLv}</h1>
-      <p>{t.legalNote}</p>
+      <h1 className="display" style={{ fontSize: "var(--fs-h1-work)" }}>{doc.title}</h1>
+      <LegalBody doc={doc} />
     </article>
   );
 }

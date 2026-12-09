@@ -48,6 +48,24 @@ export type Artist = {
   facebook: string;
 };
 
+export type Company = {
+  legalName: string;
+  regNo: string;
+  vatNo: string;
+  address: string;
+  bank: string;
+  iban: string;
+  swift: string;
+  shipArea: string;
+  shipAreaEn: string;
+  shipCost: string;
+  shipCostEn: string;
+  shipTime: string;
+  shipTimeEn: string;
+  pickup: string;
+  pickupEn: string;
+};
+
 export type Step = {
   title: string;
   titleEn: string;
@@ -89,6 +107,7 @@ export type Home = {
 
 export type Site = {
   artist: Artist;
+  company: Company;
   categories: Category[];
   works: Work[];
   shows: Show[];

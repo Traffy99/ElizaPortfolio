@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
-import type { Block, Category, Home, Show, Site, Work } from "@/lib/site";
+import type { Block, Category, Company, Home, Show, Site, Work } from "@/lib/site";
 
-type Section = "hero" | "works" | "shows" | "categories" | "offers" | "about";
+type Section = "hero" | "works" | "shows" | "categories" | "offers" | "about" | "company";
 
 const placeholder = "/img/placeholder.png";
 
@@ -16,6 +16,7 @@ const sections: { id: Section; label: string }[] = [
   { id: "categories", label: "Kategorijas" },
   { id: "offers", label: "Piedāvājums" },
   { id: "about", label: "Par mani" },
+  { id: "company", label: "Rekvizīti" },
 ];
 
 function slug(value: string): string {
@@ -447,6 +448,10 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
     setSite((current) => ({ ...current, home: { ...current.home, ...patch } }));
   }
 
+  function patchCompany(patch: Partial<Company>) {
+    setSite((current) => ({ ...current, company: { ...current.company, ...patch } }));
+  }
+
   function patchBlock(key: "offers" | "business", id: string, patch: Partial<Block>) {
     setSite((current) => ({
       ...current,
@@ -816,6 +821,37 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
             <Field label="About" value={site.home.aboutEn} onChange={(aboutEn) => patchHome({ aboutEn })} area />
             <Field label="Citāts otrajā versijā" value={site.home.quote} onChange={(quote) => patchHome({ quote })} area />
             <Field label="Quote" value={site.home.quoteEn} onChange={(quoteEn) => patchHome({ quoteEn })} area />
+          </div>
+        </div>
+      ) : null}
+
+      {section === "company" ? (
+        <div className="adm-wrap adm-wrap--single">
+          <div className="adm-card">
+            <p className="adm-hint">Šie dati parādās lapās Noteikumi, Privātums un Piegāde. Tukšs lauks lapā redzams kā [iekavās], lai uzreiz var pamanīt, kas vēl jāaizpilda.</p>
+            <div className="adm-grid">
+              <Field label="Pārdevējs (vārds, uzvārds vai uzņēmuma nosaukums)" value={site.company.legalName} onChange={(legalName) => patchCompany({ legalName })} />
+              <Field label="Reģistrācijas vai nodokļu maksātāja Nr." value={site.company.regNo} onChange={(regNo) => patchCompany({ regNo })} />
+              <Field label="PVN Nr. (tukšs, ja nav PVN maksātājs)" value={site.company.vatNo} onChange={(vatNo) => patchCompany({ vatNo })} />
+              <Field label="Juridiskā adrese" value={site.company.address} onChange={(address) => patchCompany({ address })} />
+              <Field label="Banka" value={site.company.bank} onChange={(bank) => patchCompany({ bank })} />
+              <Field label="Konta Nr. (IBAN)" value={site.company.iban} onChange={(iban) => patchCompany({ iban })} />
+              <Field label="SWIFT / BIC" value={site.company.swift} onChange={(swift) => patchCompany({ swift })} />
+            </div>
+            <p className="adm-hint">E-pastu un tālruni ņem no cilnes “Par mani”.</p>
+          </div>
+          <div className="adm-card">
+            <p className="adm-hint">Piegāde. Raksti tā, kā pircējam jāizlasa, piemēram “Latvijā — ar Omniva pakomātu vai kurjeru”.</p>
+            <div className="adm-grid">
+              <Field label="Kur piegādājat" value={site.company.shipArea} onChange={(shipArea) => patchCompany({ shipArea })} area />
+              <Field label="Shipping area" value={site.company.shipAreaEn} onChange={(shipAreaEn) => patchCompany({ shipAreaEn })} area />
+              <Field label="Piegādes cena" value={site.company.shipCost} onChange={(shipCost) => patchCompany({ shipCost })} area />
+              <Field label="Shipping cost" value={site.company.shipCostEn} onChange={(shipCostEn) => patchCompany({ shipCostEn })} area />
+              <Field label="Piegādes laiks" value={site.company.shipTime} onChange={(shipTime) => patchCompany({ shipTime })} />
+              <Field label="Delivery time" value={site.company.shipTimeEn} onChange={(shipTimeEn) => patchCompany({ shipTimeEn })} />
+              <Field label="Saņemšana klātienē (tukšs, ja nav)" value={site.company.pickup} onChange={(pickup) => patchCompany({ pickup })} />
+              <Field label="Pickup in person (empty if none)" value={site.company.pickupEn} onChange={(pickupEn) => patchCompany({ pickupEn })} />
+            </div>
           </div>
         </div>
       ) : null}

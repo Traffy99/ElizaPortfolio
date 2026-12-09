@@ -1,7 +1,7 @@
 import "server-only";
 import fs from "fs";
 import path from "path";
-import type { Block, Category, Home, Show, Site, Step, Work } from "@/lib/site";
+import type { Block, Category, Company, Home, Show, Site, Step, Work } from "@/lib/site";
 
 const file = path.join(process.cwd(), "content", "site.json");
 const draftFile = path.join(process.cwd(), "content", "draft.json");
@@ -137,6 +137,7 @@ export function normalizeSite(value: unknown): Site | null {
       instagram: text(artistRaw.instagram, 200),
       facebook: text(artistRaw.facebook, 200),
     },
+    company: companyOf(raw.company),
     categories,
     works,
     shows,
@@ -200,6 +201,27 @@ function stepsOf(value: unknown): Step[] {
       textEn: text(row.textEn, 240),
     };
   });
+}
+
+function companyOf(value: unknown): Company {
+  const row = value && typeof value === "object" ? (value as Record<string, unknown>) : {};
+  return {
+    legalName: text(row.legalName, 160),
+    regNo: text(row.regNo, 40),
+    vatNo: text(row.vatNo, 40),
+    address: text(row.address, 240),
+    bank: text(row.bank, 120),
+    iban: text(row.iban, 40),
+    swift: text(row.swift, 20),
+    shipArea: text(row.shipArea, 400),
+    shipAreaEn: text(row.shipAreaEn, 400),
+    shipCost: text(row.shipCost, 400),
+    shipCostEn: text(row.shipCostEn, 400),
+    shipTime: text(row.shipTime, 200),
+    shipTimeEn: text(row.shipTimeEn, 200),
+    pickup: text(row.pickup, 400),
+    pickupEn: text(row.pickupEn, 400),
+  };
 }
 
 function homeOf(value: unknown): Home {

@@ -474,6 +474,23 @@ html:has(.v2-root), html:has(.v2-root) body { margin: 0; background: transparent
 .v2-root .contact-page{padding-bottom:40px}
 .v2-root .legal > p:not(.crumb){max-width:640px;margin:24px 0 0;font-size:var(--fs-lead);line-height:1.6;opacity:.85}
 .v2-root .legal > .more-link{display:inline-block;margin-top:32px}
+.v2-root .legal-doc{max-width:720px;margin-top:28px;font-size:var(--fs-body,16px);line-height:1.75}
+.v2-root .legal-doc section{margin-top:48px}
+.v2-root .legal-doc h2{margin:0 0 14px;font-size:24px;line-height:1.3}
+.v2-root .legal-doc p{margin:0 0 14px}
+.v2-root .legal-doc a{text-decoration:underline;text-underline-offset:3px}
+.v2-root .legal-doc ul{margin:0 0 14px;padding-left:20px}
+.v2-root .legal-doc li{margin-bottom:8px}
+.v2-root .legal-doc .legal-updated{font-size:13px;letter-spacing:.04em;color:var(--muted);margin-bottom:20px}
+.v2-root .legal-doc .legal-intro{font-size:var(--fs-lead);line-height:1.6;opacity:.85}
+.v2-root .legal-rows{margin:0;background:var(--alt);border-radius:var(--r-lg);padding:6px 24px}
+.v2-root .legal-rows div{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.v2-root .legal-rows div:last-child{border-bottom:0}
+.v2-root .legal-rows dt{color:var(--muted)}
+.v2-root .legal-rows dd{margin:0;overflow-wrap:anywhere}
+.v2-root .legal-form{background:var(--alt);border-radius:var(--r-lg);padding:22px 24px 8px}
+.v2-root .legal-form p{overflow-wrap:anywhere}
+@media (max-width:560px){.v2-root .legal-rows div{grid-template-columns:1fr;gap:2px}}
 .v2-root .order-lines{max-width:640px;margin-top:32px;background:var(--alt);border-radius:var(--r-lg);padding:8px 24px}
 .v2-root .order-line{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
 .v2-root .order-line:first-child{border-top:0}

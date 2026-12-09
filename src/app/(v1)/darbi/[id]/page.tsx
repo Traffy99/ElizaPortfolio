@@ -52,7 +52,7 @@ export default async function WorkPage({ params }: Props) {
             {work.size ? <div className="spec"><dt>{t.size}</dt><dd>{work.size}</dd></div> : null}
             {medium ? <div className="spec"><dt>{t.medium}</dt><dd>{medium}</dd></div> : null}
             {work.year ? <div className="spec"><dt>{t.year}</dt><dd>{work.year}</dd></div> : null}
-            <div className="spec"><dt>{t.delivery}</dt><dd><Link href="/piegade">{t.shipValue} →</Link></dd></div>
+            <div className="spec"><dt>{t.delivery}</dt><dd><Link href="/piegade">{pick(site.company.shipTime, site.company.shipTimeEn, lang) || t.shipValue} →</Link></dd></div>
           </dl>
         </div>
       </section>

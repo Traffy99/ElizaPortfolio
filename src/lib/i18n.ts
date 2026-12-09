@@ -85,7 +85,6 @@ export const copy = {
     showName: "[Izstādes nosaukums]",
     showPlace: "[Vieta, pilsēta]",
     showNowText: "[Galerija, pilsēta · no — līdz. Pāris teikumi par izstādi.]",
-    legalNote: "[Teksts vēl tiks iesniegts.]",
   },
   en: {
     gallery: "Gallery",
@@ -171,6 +170,5 @@ export const copy = {
     showName: "[Exhibition title]",
     showPlace: "[Venue, city]",
     showNowText: "[Gallery, city · from — until. A few sentences about the exhibition.]",
-    legalNote: "[The text is still to be supplied.]",
   },
 } as const;
