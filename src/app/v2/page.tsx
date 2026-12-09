@@ -130,7 +130,7 @@ export default async function V2Page() {
       </section>
 
       <section id="par-mani" className="container about">
-        <img src={site.home.portrait} alt={site.artist.name} />
+        <img src={midImage(site.home.portrait)} alt={site.artist.name} />
         <div className="quote">
           <p className="kicker" style={{ margin: 0 }}>{t.about}</p>
           {pick(site.home.quote, site.home.quoteEn, lang) ? <p className="q">{pick(site.home.quote, site.home.quoteEn, lang)}</p> : null}

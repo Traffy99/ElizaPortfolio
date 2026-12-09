@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
-import { isShown, thumbImage } from "@/lib/site";
+import { isShown, midImage, thumbImage } from "@/lib/site";
 import { ContactForm } from "@/components/contact-form";
 import { FooterLang } from "@/components/footer-lang";
 import { ThemeSwitch } from "@/components/theme-switch";
@@ -26,7 +26,7 @@ export function ContactBand({ lang, heading = "h2", image }: { lang: Lang; headi
   const v = v2copy[lang];
   const site = useSite();
   const found = image || site.works.find(isShown)?.img;
-  const photo = found ? thumbImage(found) : site.home.portrait;
+  const photo = found ? thumbImage(found) : midImage(site.home.portrait);
   const Title = heading;
   return (
     <div className="cta-band">

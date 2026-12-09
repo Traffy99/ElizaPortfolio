@@ -7,7 +7,7 @@ const file = path.join(process.cwd(), "content", "site.json");
 const draftFile = path.join(process.cwd(), "content", "draft.json");
 const imageDir = path.join(process.cwd(), "public", "img");
 const idRe = /^[a-z0-9-]{1,48}$/;
-const imgRe = /^\/img\/(?:sm\/|mid\/|full\/)?[a-zA-Z0-9._-]+$/;
+const imgRe = /^\/img\/(?:sm\/|mid\/|full\/|plain\/)?[a-zA-Z0-9._-]+$/;
 
 let cache: { mtime: number; site: Site } | null = null;
 
@@ -75,7 +75,7 @@ function showOf(value: unknown): Show | null {
     dates: text(raw.dates, 80),
     year: text(raw.year, 40),
     map: mapLink(raw.map),
-    img: imgRe.test(text(raw.img, 180)) ? text(raw.img, 180) : "/img/placeholder.png",
+    img: imgRe.test(text(raw.img, 180)) ? text(raw.img, 180) : "/img/plain/placeholder.png",
     current: raw.current === true,
   };
 }
@@ -238,7 +238,7 @@ function homeOf(value: unknown): Home {
     aboutEn: text(row.aboutEn, 2000),
     quote: text(row.quote, 400),
     quoteEn: text(row.quoteEn, 400),
-    portrait: imgRe.test(portrait) ? portrait : "/img/eliza.jpg",
+    portrait: imgRe.test(portrait) ? portrait : "/img/plain/eliza.jpg",
     commissionTitle: text(row.commissionTitle, 160),
     commissionTitleEn: text(row.commissionTitleEn, 160),
     commissionLead: text(row.commissionLead, 400),
@@ -304,22 +304,29 @@ export function getWork(id: string): Work | undefined {
   return readSite().works.find((work) => work.id === id);
 }
 
+// Pictures live only as clean thumbnails (sm) and watermarked copies (mid,
+// full); the originals are kept outside public/. plain/ holds the few images
+// that are not paintings and are served as they are.
 export function listImages(): string[] {
-  if (!fs.existsSync(imageDir)) return [];
-  return fs
-    .readdirSync(imageDir)
-    .filter((name) => /\.(jpe?g|png|webp|gif)$/i.test(name) && !name.includes(".."))
-    .sort()
-    .map((name) => `/img/${name}`);
+  const list = (folder: string) => {
+    const dir = path.join(imageDir, folder);
+    if (!fs.existsSync(dir)) return [];
+    return fs
+      .readdirSync(dir)
+      .filter((name) => /\.(jpe?g|png|webp|gif)$/i.test(name) && !name.includes(".."))
+      .sort()
+      .map((name) => `/img/${folder}/${name}`);
+  };
+  return [...list("sm"), ...list("plain")];
 }
 
-export function saveImage(name: string, bytes: Buffer, folder?: "sm"): string {
+export function saveImage(name: string, bytes: Buffer): string {
   const base = path.basename(name).toLowerCase().replace(/[^a-z0-9.]+/g, "-").replace(/-+/g, "-");
   const match = base.match(/\.(jpe?g|png|webp|gif)$/);
   if (!match) throw new Error("type");
   const stem = base.slice(0, -match[0].length).replace(/[^a-z0-9-]/g, "").slice(0, 40) || "bilde";
   const ext = match[0] === ".jpeg" ? ".jpg" : match[0];
-  const dir = folder ? path.join(imageDir, folder) : imageDir;
+  const dir = path.join(imageDir, "sm");
   let filename = `${stem}${ext}`;
   fs.mkdirSync(dir, { recursive: true });
   let n = 2;
@@ -328,6 +335,6 @@ export function saveImage(name: string, bytes: Buffer, folder?: "sm"): string {
     n += 1;
   }
   fs.writeFileSync(path.join(dir, filename), bytes);
-  return folder ? `/img/${folder}/${filename}` : `/img/${filename}`;
+  return `/img/sm/${filename}`;
 }
 

@@ -6,7 +6,7 @@ const site = JSON.parse(fs.readFileSync("content/site.json", "utf8")) as { works
 const files = [...new Set(site.works.map((work) => work.img))];
 
 for (const src of files) {
-  const file = path.join("public", src);
+  const file = path.join("originals", path.basename(src));
   process.stdout.write(`${src} `);
   await writePaintingVersions(file);
   const name = path.basename(file).replace(/\.\w+$/, ".jpg");

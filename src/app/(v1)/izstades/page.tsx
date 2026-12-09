@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PastShows } from "@/components/past-shows";
 import { PlaceLink } from "@/components/place-link";
 import { readSite } from "@/lib/content";
-import { currentShow, pick } from "@/lib/site";
+import { currentShow, midImage, pick } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 
@@ -20,7 +20,7 @@ export default async function ShowsPage() {
       </section>
       {showing ? (
         <section className="container current">
-          <img className="current-photo reveal" src={showing.img} alt="" />
+          <img className="current-photo reveal" src={midImage(showing.img)} alt="" />
           <div className="current-info reveal">
             <p className="now">{t.onView}</p>
             {pick(showing.title, showing.titleEn, lang) ? <h2>{pick(showing.title, showing.titleEn, lang)}</h2> : null}

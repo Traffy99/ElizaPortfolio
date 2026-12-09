@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import type { Block, Category, Company, Home, Show, Site, Work } from "@/lib/site";
+import { thumbImage } from "@/lib/site";
 
 type Section = "hero" | "works" | "shows" | "categories" | "offers" | "about" | "company";
 
-const placeholder = "/img/placeholder.png";
+const placeholder = "/img/plain/placeholder.png";
 
 const sections: { id: Section; label: string }[] = [
   { id: "hero", label: "Sākumlapa" },
@@ -95,7 +96,7 @@ function Pictures({
 
   return (
     <div className="adm-pic">
-      {value ? <img className="adm-pic-current" src={value} alt="" /> : null}
+      {value ? <img className="adm-pic-current" src={thumbImage(value)} alt="" /> : null}
       <div className="adm-actions">
         <label className="adm-file adm-save">
           Augšupielādēt
@@ -140,7 +141,7 @@ function Pictures({
                       setOpen(false);
                     }}
                   >
-                    <img src={src} alt="" />
+                    <img src={thumbImage(src)} alt="" />
                   </button>
                 ))}
               </div>
@@ -188,7 +189,7 @@ function AddWorks({
               <div className="adm-pick">
                 {works.map((item) => (
                   <button key={item.id} type="button" onClick={() => onAdd(item.id)}>
-                    <img src={item.img} alt="" />
+                    <img src={thumbImage(item.img)} alt="" />
                     <span>{item.title || item.id}</span>
                   </button>
                 ))}
@@ -465,10 +466,9 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
     setSite({ ...site, [key]: [next, ...site[key]] });
   }
 
-  async function upload(file: File, assign: (src: string, ar?: number) => void, kind?: "show") {
+  async function upload(file: File, assign: (src: string, ar?: number) => void) {
     const body = new FormData();
     body.set("file", file);
-    if (kind === "show") body.set("kind", "show");
     const res = await fetch("/api/admin/upload", { method: "POST", body });
     if (res.status === 401) return signedOut();
     const data = (await res.json().catch(() => ({}))) as { path?: string };
@@ -629,7 +629,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
               <div key={item.id} className={`adm-work${item.id === workId ? " on" : ""}${over === `works:${item.id}` ? " is-over" : ""}`} {...rowDrag("works", item.id, reorderWorks)}>
                 {grip("works", item.id)}
                 <button type="button" onClick={() => setWorkId(item.id)}>
-                  <img src={item.img} alt="" />
+                  <img src={thumbImage(item.img)} alt="" />
                   <span>{item.title || item.id}{item.shown === false ? " · paslēpts" : ""}</span>
                 </button>
               </div>
@@ -693,7 +693,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
                   return (
                     <li key={id} className={over === `similar:${id}` ? "is-over" : ""} {...rowDrag("similar", id, reorderSimilar)}>
                       {grip("similar", id)}
-                      <img src={item.img} alt="" />
+                      <img src={thumbImage(item.img)} alt="" />
                       <span style={{ flex: 1 }}>{item.title || item.id}</span>
                       <button className="adm-danger" type="button" onClick={() => confirmDelete("Noņemt līdzīgo darbu?", () => patchWork(work.id, { similar: work.similar.filter((other) => other !== id) }), "Noņemt")}>Noņemt</button>
                     </li>
@@ -732,7 +732,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
                 <Field label="Datumi" value={show.dates} onChange={(dates) => patchShow(show.id, { dates })} />
                 <Field label="Gads" value={show.year} onChange={(year) => patchShow(show.id, { year })} />
               </div>
-              <Pictures images={pics} value={show.img} onPick={(img) => patchShow(show.id, { img })} onUpload={(file) => upload(file, (img) => patchShow(show.id, { img }), "show")} />
+              <Pictures images={pics} value={show.img} onPick={(img) => patchShow(show.id, { img })} onUpload={(file) => upload(file, (img) => patchShow(show.id, { img }))} />
               <Field label="Teksts" value={show.text} onChange={(text) => patchShow(show.id, { text })} area />
               <Field label="Text" value={show.textEn} onChange={(textEn) => patchShow(show.id, { textEn })} area />
               <label className="adm-check">
@@ -773,7 +773,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
               {heroWorks.map((item, index) => (
                 <li key={item.id} className={over === `hero:${item.id}` ? "is-over" : ""} {...rowDrag("hero", item.id, (from, to) => reorderIds("hero", from, to))}>
                   {grip("hero", item.id)}
-                  <img src={item.img} alt="" />
+                  <img src={thumbImage(item.img)} alt="" />
                   <span style={{ flex: 1 }}>{item.title}</span>
                   <span className="adm-actions">
                     <button className="adm-ghost" type="button" disabled={index === 0} onClick={() => moveIds("hero", item.id, -1)}>Augšup</button>
@@ -795,7 +795,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
               {newestWorks.map((item, index) => (
                 <li key={item.id} className={over === `newest:${item.id}` ? "is-over" : ""} {...rowDrag("newest", item.id, (from, to) => reorderIds("newest", from, to))}>
                   {grip("newest", item.id)}
-                  <img src={item.img} alt="" />
+                  <img src={thumbImage(item.img)} alt="" />
                   <span style={{ flex: 1 }}>{item.title}</span>
                   <span className="adm-actions">
                     <button className="adm-ghost" type="button" disabled={index === 0} onClick={() => moveIds("newest", item.id, -1)}>Augšup</button>

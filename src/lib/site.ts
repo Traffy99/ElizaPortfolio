@@ -125,6 +125,7 @@ export function formatPrice(price: number | null): string {
 }
 
 function imageName(src: string): string {
+  if (src.startsWith("/img/plain/")) return "";
   const name = src.split("/").pop() ?? "";
   return /^[a-zA-Z0-9._-]+$/.test(name) ? name : "";
 }

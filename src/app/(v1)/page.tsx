@@ -5,7 +5,7 @@ import { Offers } from "@/components/offers";
 import { PlaceLink } from "@/components/place-link";
 import { WorkGrid } from "@/components/work-grid";
 import { readSite } from "@/lib/content";
-import { currentShow, pastShows, pick, thumbImage } from "@/lib/site";
+import { currentShow, midImage, pastShows, pick, thumbImage } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 
@@ -49,7 +49,7 @@ export default async function HomePage() {
         </div>
       </section>
       <section id="par-mani" className="container section about">
-        <img className="about-photo reveal" src={site.home.portrait} alt={site.artist.name} />
+        <img className="about-photo reveal" src={midImage(site.home.portrait)} alt={site.artist.name} />
         <div className="about-card reveal">
           <h2 className="label" style={{ marginBottom: 18 }}>{t.about}</h2>
           {pick(site.home.about, site.home.aboutEn, lang) ? <p>{pick(site.home.about, site.home.aboutEn, lang)}</p> : null}

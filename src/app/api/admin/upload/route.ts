@@ -20,12 +20,8 @@ export async function POST(request: Request) {
   try {
     const bytes = Buffer.from(await file.arrayBuffer());
     const name = file.name || "bilde.jpg";
-    if (form.get("kind") === "show") {
-      const saved = saveImage(name, bytes);
-      return NextResponse.json({ ok: true, path: saved });
-    }
     const versions = await paintingVersions(bytes);
-    const saved = saveImage(name.replace(/\.\w+$/, ".jpg"), versions.thumb, "sm");
+    const saved = saveImage(name.replace(/\.\w+$/, ".jpg"), versions.thumb);
     const filename = path.basename(saved);
     const root = path.join(process.cwd(), "public", "img");
     fs.mkdirSync(path.join(root, "mid"), { recursive: true });
