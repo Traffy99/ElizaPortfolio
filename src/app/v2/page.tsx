@@ -15,7 +15,7 @@ export default async function V2Page() {
   const v = v2copy[lang];
   const featured = site.hero.map((id) => site.works.find((work) => work.id === id)).find((work) => work && isShown(work)) ?? site.works.find(isShown);
   const showing = currentShow(site);
-  const past = pastShows(site);
+  const past = pastShows(site).slice(0, showing ? 4 : 5);
   const businessOffer = site.offers.find((item) => item.id === "business");
   const businessLead = businessOffer ? pick(businessOffer.text, businessOffer.textEn, lang) : "";
 
@@ -45,7 +45,7 @@ export default async function V2Page() {
             {showing ? (
               <div className="mini mini--show lift">
                 <Link href="/v2/izstades" className="mini-top" aria-label={t.shows}>
-                  <img src={showing.img} alt="" />
+                  <img src={thumbImage(showing.img)} alt="" />
                   <span className="tag">{t.now}</span>
                   <span className="round"><ArrowIcon /></span>
                 </Link>
@@ -102,7 +102,7 @@ export default async function V2Page() {
             <p className="kicker">{t.business}</p>
             <h2 className="h2">{v.forWork}</h2>
             {businessLead ? <p className="lead">{businessLead}</p> : null}
-            <Link href="/v2/piedavajums/business" className="pill pill--btn">{v.apply} →</Link>
+            <Link href="/v2/piedavajums/business" className="pill pill--btn">{v.learn} →</Link>
           </div>
           <div className="steps">
             {site.business.map((card) => {
@@ -121,10 +121,10 @@ export default async function V2Page() {
 
       <section id="izstades" className="container block">
         <div className="head-row"><h2 className="h2">{t.shows}</h2><Link href="/v2/izstades" className="more-link">{t.allShows} →</Link></div>
-        <div className="shows">
-          {showing ? <div className="show is-now lift"><img src={showing.img} alt="" /><span className="when">{t.now}</span><span><b>{lang === "en" ? showing.titleEn : showing.title}</b><span className="place"><PlaceLink show={showing} lang={lang} /></span></span></div> : null}
+        <div className="shows shows--home">
+          {showing ? <div className="show is-now lift"><img src={thumbImage(showing.img)} alt="" /><span className="when">{t.now}</span><span><b>{lang === "en" ? showing.titleEn : showing.title}</b><span className="place"><PlaceLink show={showing} lang={lang} /></span></span></div> : null}
           {past.map((show) => (
-            <div className="show lift" key={show.id}><img src={show.img} alt="" />{show.year ? <span className="when">{show.year}</span> : null}<span>{pick(show.title, show.titleEn, lang) ? <b>{pick(show.title, show.titleEn, lang)}</b> : null}{pick(show.place, show.placeEn, lang) ? <span className="place"><PlaceLink show={show} lang={lang} /></span> : null}</span></div>
+            <div className="show lift" key={show.id}><img src={thumbImage(show.img)} alt="" />{show.year ? <span className="when">{show.year}</span> : null}<span>{pick(show.title, show.titleEn, lang) ? <b>{pick(show.title, show.titleEn, lang)}</b> : null}{pick(show.place, show.placeEn, lang) ? <span className="place"><PlaceLink show={show} lang={lang} /></span> : null}</span></div>
           ))}
         </div>
       </section>

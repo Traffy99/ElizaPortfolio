@@ -5,7 +5,7 @@ import { Offers } from "@/components/offers";
 import { PlaceLink } from "@/components/place-link";
 import { WorkGrid } from "@/components/work-grid";
 import { readSite } from "@/lib/content";
-import { currentShow, pastShows, pick } from "@/lib/site";
+import { currentShow, pastShows, pick, thumbImage } from "@/lib/site";
 import { copy } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 
@@ -30,7 +30,7 @@ export default async function HomePage() {
         <div className="timeline">
           {showing ? (
             <div className="tl-item is-now reveal">
-              <img className="tl-img" src={showing.img} alt="" />
+              <img className="tl-img" src={thumbImage(showing.img)} alt="" />
               <span className="tl-dot" />
               <span className="tl-when">{t.now}</span>
               <span className="tl-title">{lang === "en" ? showing.titleEn : showing.title}</span>
@@ -39,7 +39,7 @@ export default async function HomePage() {
           ) : null}
           {past.map((show) => (
             <div className="tl-item reveal" key={show.id}>
-              <img className="tl-img" src={show.img} alt="" />
+              <img className="tl-img" src={thumbImage(show.img)} alt="" />
               <span className="tl-dot" />
               {show.year ? <span className="tl-when">{show.year}</span> : null}
               <span className="tl-title">{lang === "en" ? show.titleEn : show.title}</span>

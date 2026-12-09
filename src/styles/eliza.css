@@ -455,7 +455,9 @@ main.inner{padding-top:40px}
   .offer-head{flex-wrap:wrap;gap:24px;margin-bottom:48px}
   .offer-side{flex-basis:180px;width:180px;height:136px}
 }
-.plain{max-width:720px;padding-top:72px;padding-bottom:80px}
+.plain{padding-top:72px;padding-bottom:80px}
+.plain > *{max-width:720px}
+.plain > .basket-list{max-width:900px}
 .plain h1{margin-bottom:28px}
 .plain h2{margin:36px 0 12px}
 .plain p{margin:0 0 16px;font-size:var(--fs-body);line-height:1.8}

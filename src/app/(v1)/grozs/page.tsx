@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Grozs" };
 export default async function BasketPage() {
   const lang = await getLang();
   return (
-    <section className="container plain" style={{ maxWidth: 900 }}>
+    <section className="container plain">
       <h1 className="display" style={{ fontSize: "var(--fs-h1-work)" }}>{lang === "lv" ? "Grozs" : "Basket"}</h1>
       <Basket lang={lang} />
     </section>
