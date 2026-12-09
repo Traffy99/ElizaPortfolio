@@ -202,3 +202,8 @@ html:has(.adm) { scrollbar-gutter: stable; }
   .adm-card { padding: 14px; }
   .adm-bar { flex-wrap: wrap; }
 }
+.adm-login { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.adm-login form { width: min(360px, 100%); display: grid; gap: 16px; }
+.adm-login h1 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 650; }
+.adm .adm-login-error { margin: 0; font-size: 14px; color: #e08b80; }
+.adm-login .adm-actions { justify-content: space-between; }

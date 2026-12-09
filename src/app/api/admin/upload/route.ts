@@ -1,13 +1,18 @@
 import { NextResponse } from "next/server";
 import path from "path";
 import fs from "fs";
-import { saveImage } from "@/lib/content";
+import { listImages, saveImage } from "@/lib/content";
 import { paintingVersions } from "@/lib/pictures";
-import { rejectCrossSite } from "@/lib/editor-auth";
+import { requireAdmin } from "@/lib/editor-auth";
+
+const MAX_IMAGES = 1500;
 
 export async function POST(request: Request) {
-  const rejected = rejectCrossSite(request);
-  if (rejected) return rejected;
+  const denied = requireAdmin(request);
+  if (denied) return denied;
+  const length = Number(request.headers.get("content-length") ?? 0);
+  if (length > 8_500_000) return NextResponse.json({ ok: false }, { status: 413 });
+  if (listImages().length >= MAX_IMAGES) return NextResponse.json({ ok: false }, { status: 507 });
   const form = await request.formData();
   const file = form.get("file");
   if (!(file instanceof File)) return NextResponse.json({ ok: false }, { status: 400 });

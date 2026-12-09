@@ -43,7 +43,7 @@ function workOf(value: unknown, categories: Set<string>): Work | null {
     sold,
     ...(raw.fresh === true ? { fresh: true } : {}),
     ...(raw.shown === false ? { shown: false } : {}),
-    similar: Array.isArray(raw.similar) ? raw.similar.filter((item): item is string => typeof item === "string") : [],
+    similar: Array.isArray(raw.similar) ? raw.similar.filter((item): item is string => typeof item === "string").slice(0, 24) : [],
   };
 }
 
@@ -87,7 +87,7 @@ export function normalizeSite(value: unknown): Site | null {
   const categories: Category[] = [];
   const seenCats = new Set<string>();
   if (Array.isArray(raw.categories)) {
-    for (const item of raw.categories) {
+    for (const item of raw.categories.slice(0, 40)) {
       if (!item || typeof item !== "object") continue;
       const row = item as Record<string, unknown>;
       const id = text(row.id, 48);
@@ -102,7 +102,7 @@ export function normalizeSite(value: unknown): Site | null {
   const works: Work[] = [];
   const seenWorks = new Set<string>();
   if (Array.isArray(raw.works)) {
-    for (const item of raw.works) {
+    for (const item of raw.works.slice(0, 1000)) {
       const work = workOf(item, catIds);
       if (!work || seenWorks.has(work.id)) continue;
       seenWorks.add(work.id);
@@ -115,7 +115,7 @@ export function normalizeSite(value: unknown): Site | null {
   const shows: Show[] = [];
   const seenShows = new Set<string>();
   if (Array.isArray(raw.shows)) {
-    for (const item of raw.shows) {
+    for (const item of raw.shows.slice(0, 300)) {
       const show = showOf(item);
       if (!show || seenShows.has(show.id)) continue;
       seenShows.add(show.id);
@@ -151,12 +151,12 @@ export function normalizeSite(value: unknown): Site | null {
 
 function idList(value: unknown, seen: Set<string>): string[] {
   if (!Array.isArray(value)) return [];
-  return [...new Set(value.filter((id): id is string => typeof id === "string" && seen.has(id)))];
+  return [...new Set(value.filter((id): id is string => typeof id === "string" && seen.has(id)))].slice(0, 200);
 }
 
 function localPath(value: unknown): string {
   const href = text(value, 140);
-  if (!href.startsWith("/") || href.includes("..") || href.includes("//")) return "/";
+  if (!/^\/(?![\/\\])/.test(href) || /[\\\s]|\.\.|\/\//.test(href)) return "/";
   return href;
 }
 
@@ -164,7 +164,7 @@ function blocksOf(value: unknown): Block[] {
   if (!Array.isArray(value)) return [];
   const blocks: Block[] = [];
   const seen = new Set<string>();
-  for (const item of value) {
+  for (const item of value.slice(0, 24)) {
     if (!item || typeof item !== "object") continue;
     const row = item as Record<string, unknown>;
     const id = text(row.id, 48);

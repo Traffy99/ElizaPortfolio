@@ -1,19 +1,19 @@
 import { NextResponse } from "next/server";
 import { draftIsPublished, listImages, publishSite, readDraft, writeDraft } from "@/lib/content";
-import { rejectCrossSite } from "@/lib/editor-auth";
-
-export const dynamic = "force-dynamic";
+import { requireAdmin } from "@/lib/editor-auth";
 
 const privateJson = { "cache-control": "private, no-store" };
 
-export async function GET() {
+export async function GET(request: Request) {
+  const denied = requireAdmin(request, false);
+  if (denied) return denied;
   const site = readDraft();
   return NextResponse.json({ site, images: listImages(), published: draftIsPublished(site) }, { headers: privateJson });
 }
 
 export async function POST(request: Request) {
-  const rejected = rejectCrossSite(request);
-  if (rejected) return rejected;
+  const denied = requireAdmin(request);
+  if (denied) return denied;
   let body: unknown;
   try {
     body = await request.json();

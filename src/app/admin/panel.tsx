@@ -470,7 +470,8 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
     body.set("file", file);
     if (kind === "show") body.set("kind", "show");
     const res = await fetch("/api/admin/upload", { method: "POST", body });
-    const data = (await res.json()) as { path?: string };
+    if (res.status === 401) return signedOut();
+    const data = (await res.json().catch(() => ({}))) as { path?: string };
     if (!res.ok || !data.path) {
       setBad(true);
       setStatus("Bildi neizdevās saglabāt. Der jpg, png, webp vai gif līdz 8 MB.");
@@ -485,6 +486,16 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
       assign(path, Math.round((image.naturalWidth / image.naturalHeight) * 100) / 100);
     };
     image.src = path;
+  }
+
+  function signedOut() {
+    setBad(true);
+    setStatus("Ieeja ir beigusies. Pārlādē lapu un ievadi paroli vēlreiz.");
+  }
+
+  async function logout() {
+    await fetch("/api/admin/login", { method: "DELETE" }).catch(() => null);
+    router.refresh();
   }
 
   function confirmDelete(title: string, run: () => void, label = "Dzēst") {
@@ -503,6 +514,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
         body: JSON.stringify({ action: "save", site: snapshot }),
       });
       if (JSON.stringify(siteRef.current) !== json) return;
+      if (res.status === 401) return signedOut();
       if (!res.ok) {
         setBad(true);
         setStatus("Neizdevās saglabāt melnrakstu.");
@@ -532,6 +544,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
       body: JSON.stringify({ action: "publish", site }),
     });
     setBusy(false);
+    if (res.status === 401) return signedOut();
     if (!res.ok) {
       setBad(true);
       setStatus("Neizdevās publicēt. Pārbaudi, vai katram darbam ir nosaukums, kategorija un bilde.");
@@ -557,6 +570,7 @@ export function AdminPanel({ initial, published, images }: { initial: Site; publ
         </nav>
         <span className="grow" />
         <Link href="/">Uz vietni</Link>
+        <button type="button" onClick={logout}>Iziet</button>
         <span className={`adm-state${phase === "published" ? " is-live" : ""}`}>{phase === "saving" ? "Saglabā…" : phase === "published" ? "Publicēts" : "Saglabāts"}</span>
         <button className="adm-save" type="button" disabled={busy || phase === "published"} onClick={publish}>{busy ? "Publicē…" : "Publicēt"}</button>
       </header>
