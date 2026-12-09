@@ -486,7 +486,7 @@ html:has(.v2-root), html:has(.v2-root) body { margin: 0; background: transparent
 .v2-root .legal-doc li{margin-bottom:8px}
 .v2-root .legal-doc .legal-updated{font-size:13px;letter-spacing:.04em;color:var(--muted);margin-bottom:20px}
 .v2-root .legal-doc .legal-intro{font-size:var(--fs-lead);line-height:1.6;opacity:.85}
-.v2-root .legal-rows{margin:0;background:var(--alt);border-radius:var(--r-lg);padding:6px 24px}
+.v2-root .legal-rows{margin:28px 0;background:var(--alt);border-radius:var(--r-lg);padding:6px 24px}
 .v2-root .legal-rows div{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .v2-root .legal-rows div:last-child{border-bottom:0}
 .v2-root .legal-rows dt{color:var(--muted)}

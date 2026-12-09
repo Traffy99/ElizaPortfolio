@@ -471,7 +471,7 @@ main.inner{padding-top:40px}
 .legal-doc li{margin-bottom:8px}
 .legal-doc .legal-updated{font-size:13px;letter-spacing:.04em;opacity:.6;margin-bottom:20px}
 .legal-doc .legal-intro{font-size:1.08em;opacity:.9}
-.legal-rows{margin:0;border-top:1px solid var(--line)}
+.legal-rows{margin:28px 0;border-top:1px solid var(--line)}
 .legal-rows div{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
 .legal-rows dt{opacity:.6}
 .legal-rows dd{margin:0;overflow-wrap:anywhere}
