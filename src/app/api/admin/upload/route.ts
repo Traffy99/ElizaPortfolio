@@ -3,11 +3,11 @@ import path from "path";
 import fs from "fs";
 import { saveImage } from "@/lib/content";
 import { paintingVersions } from "@/lib/pictures";
-import { requireEditor } from "@/lib/editor-auth";
+import { rejectCrossSite } from "@/lib/editor-auth";
 
 export async function POST(request: Request) {
-  const editor = await requireEditor(request);
-  if (editor instanceof Response) return editor;
+  const rejected = rejectCrossSite(request);
+  if (rejected) return rejected;
   const form = await request.formData();
   const file = form.get("file");
   if (!(file instanceof File)) return NextResponse.json({ ok: false }, { status: 400 });
