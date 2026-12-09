@@ -1,32 +1,42 @@
-import sharp from "sharp";
+import sharp, { type Sharp } from "sharp";
 import fs from "fs";
 import path from "path";
 
 const logoPath = path.join(process.cwd(), "public", "logo", "primary.png");
 
-async function whiteLogo(width: number): Promise<Buffer> {
+async function tintedLogo(width: number, shade: number, opacity: number): Promise<Buffer> {
   const resized = await sharp(logoPath).resize({ width }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const data = resized.data;
   for (let i = 0; i < data.length; i += 4) {
-    data[i] = 255;
-    data[i + 1] = 255;
-    data[i + 2] = 255;
-    data[i + 3] = Math.round(data[i + 3] * 0.1);
+    data[i] = shade;
+    data[i + 1] = shade;
+    data[i + 2] = shade;
+    data[i + 3] = Math.round(data[i + 3] * opacity);
   }
   return sharp(data, { raw: { width: resized.info.width, height: resized.info.height, channels: 4 } }).png().toBuffer();
 }
 
-async function watermarkTile(imageWidth: number, imageHeight: number): Promise<Buffer> {
-  const logoW = Math.max(1, Math.min(imageWidth, Math.round(imageWidth * 0.72)));
-  const logo = await whiteLogo(logoW);
-  const logoH = (await sharp(logo).metadata()).height || 1;
-  const tileH = Math.max(1, Math.min(imageHeight, logoH + Math.round(logoH * 0.28)));
-  return sharp({
-    create: { width: imageWidth, height: tileH, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
-  })
-    .composite([{ input: logo, left: Math.round((imageWidth - logoW) / 2), top: Math.max(0, Math.round((tileH - logoH) / 2)) }])
-    .png()
-    .toBuffer();
+// One logo in the bottom-right corner. Its width follows the painting's area
+// rather than its width, so tall, square and wide works get a similar-looking
+// mark; it never takes more than a third of the width. The mark is white on
+// dark corners and dark on light ones, where white at 20% would vanish.
+async function watermark(image: Sharp): Promise<Sharp> {
+  const meta = await image.clone().metadata();
+  const width = meta.width || 1;
+  const height = meta.height || 1;
+  const logoW = Math.max(1, Math.round(Math.min(Math.sqrt(width * height) * 0.24, width / 3)));
+  const logoH = Math.max(1, Math.round((logoW * 389) / 941));
+  const margin = Math.round(Math.min(width, height) * 0.035);
+  const left = Math.max(0, width - logoW - margin);
+  const top = Math.max(0, height - logoH - margin);
+  const corner = await image
+    .clone()
+    .extract({ left, top, width: Math.min(logoW, width - left), height: Math.min(logoH, height - top) })
+    .greyscale()
+    .stats();
+  const light = corner.channels[0].mean > 150;
+  const logo = await tintedLogo(logoW, light ? 20 : 255, 0.2);
+  return image.composite([{ input: logo, left, top }]);
 }
 
 export async function paintingVersions(bytes: Buffer): Promise<{ thumb: Buffer; mid: Buffer; full: Buffer; ar: number }> {
@@ -39,15 +49,10 @@ export async function paintingVersions(bytes: Buffer): Promise<{ thumb: Buffer; 
     .resize({ width: 640, height: 640, fit: "inside", withoutEnlargement: true })
     .jpeg({ quality: 68, mozjpeg: true })
     .toBuffer();
-  const mid = await sharp(bytes, { failOn: "none" })
-    .rotate()
-    .resize({ width: 1280, height: 1280, fit: "inside", withoutEnlargement: true })
+  const mid = await (await watermark(sharp(await sharp(bytes, { failOn: "none" }).rotate().resize({ width: 1280, height: 1280, fit: "inside", withoutEnlargement: true }).toBuffer())))
     .jpeg({ quality: 78, mozjpeg: true })
     .toBuffer();
-  const fitted = sharp(bytes, { failOn: "none" }).rotate().resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true });
-  const fittedMeta = await fitted.clone().metadata();
-  const full = await fitted
-    .composite([{ input: await watermarkTile(fittedMeta.width || 1, fittedMeta.height || 1), tile: true, blend: "over" }])
+  const full = await (await watermark(sharp(await sharp(bytes, { failOn: "none" }).rotate().resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true }).toBuffer())))
     .jpeg({ quality: 82, mozjpeg: true })
     .toBuffer();
   return { thumb, mid, full, ar };
